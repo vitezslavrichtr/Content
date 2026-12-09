@@ -1,0 +1,86 @@
+/* Design Archive — frame tokens and components for 1080×1920 Reels.
+   Black frame = chilldesign.net's invert mode (html[data-invert] { filter: invert(1) }):
+   every neutral is the exact inverse of the light token; accents keep their hue
+   (the site pre-inverts them), so green stays #12A012 and red stays #E5362D.
+   Light theme (.da-light) = the site's default, used only for the "invert flip" beat. */
+
+.da {
+  --ink: #ffffff;          /* inv #000 */
+  --surface: #000000;      /* inv #fff */
+  --raised: #cccccc;       /* inv #333 */
+  --raised-ink: #000000;
+  --muted: #898989;        /* inv #767676 */
+  --soft: #9a9a9a;         /* inv #656565 */
+  --tick: #656565;         /* inv #9a9a9a */
+  --pill: #171717;         /* inv #e8e8e8 */
+  --marker: #191919;       /* inv #e6e6e6 */
+  --glass: rgba(90, 90, 90, .2);
+  --hairline: rgba(51, 54, 54, .5);
+  --card-edge: rgba(255, 255, 255, .06);
+  --live: #12a012;
+  --live-tint: rgba(18, 160, 18, .16);
+  --pin: #e5362d;
+  --cap-up: #5c5c5c;       /* caption words not yet spoken */
+
+  --m: 72px;
+  --r-card: 66px;
+  --r-tag: 14px;
+  --font-inter: "Inter", sans-serif;
+  --font-plex: "IBM Plex Sans", sans-serif;
+  --font-black: "Manufacturing Consent", serif;
+
+  color: var(--ink);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+.da.da-light, .da .da-light {
+  --ink: #000000; --surface: #ffffff; --raised: #333333; --raised-ink: #ffffff;
+  --muted: #767676; --soft: #656565; --tick: #9a9a9a; --pill: #e8e8e8; --marker: #e6e6e6;
+  --glass: rgba(165, 165, 165, .2); --hairline: rgba(204, 201, 201, .5); --card-edge: rgba(0, 0, 0, .04);
+  --live-tint: rgba(18, 160, 18, .1); --cap-up: #b5b5b5;
+  color: var(--ink);
+}
+
+/* ruler */
+.da-ruler { position: absolute; left: 0; width: 1080px; height: 66px; }
+.da-ruler .ticks { position: absolute; left: -72px; width: 1224px; top: 0; height: 22px;
+  background-image: linear-gradient(90deg, transparent 0 16.5px, var(--tick) 16.5px 19.5px, transparent 19.5px 36px);
+  background-size: 36px 22px; background-repeat: repeat-x; }
+.da-ruler .mask { position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+.da-ruler .marker { position: absolute; top: 0; left: 538.5px; width: 3px; height: 66px; background: var(--ink); }
+
+/* episode nav (site: About / Design / Archive) */
+.da-nav { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 44px;
+  font: 500 39px/1 var(--font-inter); color: var(--soft); white-space: nowrap; }
+.da-nav .on { color: var(--ink); background: var(--pill); padding: 16px 30px; border-radius: 999px; }
+.da-nav .dim { opacity: .55; }
+
+.da-row { position: absolute; left: var(--m); right: var(--m); display: flex; gap: 14px; align-items: center; flex-wrap: nowrap; }
+.da-row.center { justify-content: center; }
+.da-tag { display: inline-flex; align-items: center; padding: 11px 22px; border-radius: var(--r-tag); background: var(--glass); font: 400 39px/1.1 var(--font-plex); color: var(--ink); white-space: nowrap; }
+.da-badge { display: inline-flex; align-items: center; gap: 16px; font: 500 39px/1 var(--font-inter); color: var(--ink); white-space: nowrap; }
+.da-badge i { font-style: normal; display: grid; place-items: center; width: 50px; height: 50px; border-radius: var(--r-tag); background: var(--marker); border: 1px solid var(--hairline); font: 600 30px/1 var(--font-inter); color: var(--soft); }
+.da-counter { font: 500 39px/1 var(--font-plex); padding: 11px 22px; border-radius: 999px; background: var(--ink); color: var(--surface); }
+.da-label { font: 600 44px/1.1 var(--font-inter); letter-spacing: -.01em; }
+.da-live { display: inline-flex; align-items: center; gap: 14px; padding: 8px 20px 8px 16px; border-radius: var(--r-tag); background: var(--live-tint); font: 500 44px/1.1 var(--font-inter); }
+.da-live b { width: 20px; height: 20px; border-radius: 50%; background: var(--live); display: block; }
+
+.da-card { position: absolute; overflow: hidden; border-radius: var(--r-card); border: 3px solid var(--card-edge); background: #111; }
+.da-card .corner { position: absolute; left: 26px; bottom: 26px; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 22px;
+  background: rgba(0, 0, 0, .16); border: 1px solid rgba(0, 0, 0, .1); font: 600 32px/1 var(--font-inter); color: #111; }
+.da-card .corner.light { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .35); color: #fff; }
+.da-card .label { position: absolute; left: 26px; top: 26px; }
+
+.da-black { font-family: var(--font-black); font-weight: 400; line-height: .8; letter-spacing: -.015em; }
+.da-micro { font: 400 29px/1.3 var(--font-plex); color: var(--muted); }
+.da-meta-l { font: 500 44px/1.25 var(--font-inter); color: var(--ink); }
+.da-meta-v { font: 400 44px/1.3 var(--font-inter); color: var(--muted); }
+
+/* captions */
+.da-caps { position: absolute; left: var(--m); right: var(--m); bottom: 680px; }
+.da-cap { position: absolute; left: 0; right: 0; bottom: 0; font: 600 60px/1.18 var(--font-inter); letter-spacing: -.012em; color: var(--ink); }
+.da-cap.big { font-size: 80px; line-height: 1.08; letter-spacing: -.026em; }
+.da-cap .w { display: inline-block; color: var(--cap-up); }
+.da-cap .em { padding: 0 .16em; margin: 0 -.04em; border-radius: .18em; }

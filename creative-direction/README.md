@@ -1,16 +1,13 @@
-# Creative Direction — vizuální ukázky
+# Creative Direction — concept boards
 
-- `frames/` — koncepční rámce 1080×1920 (PNG) a mřížka profilu
-- `motion/swiss-hook-ident-preview.mp4` — 10,6s motion ukázka (hook → ruler wipe → ident) se zvukem; `still-*.png` jsou klíčové snímky
-- `sound/` — zvukový kit v0 vygenerovaný v Magnific (tick, thump, pop, swish; varianty a/b)
-- `src/` — HTML/CSS zdroj ukázek postavený z tokenů webu (`system.css`), originální vzorky stylů (`specimens.js`)
+The final look is produced by the HyperFrames pipeline in [`/production`](../production). This folder only keeps
+boards the pipeline does not make:
 
-Vzorky stylů jsou originální koncepční ilustrace, nejde o reprodukce historických děl.
+- `frames/f01-safezones.png` — a real production frame under an approximated Instagram UI, with the Reels text-safe band
+- `frames/f02-cover-guides.png` — the production cover with the 3:4 profile-grid crop
+- `frames/f03-profile-grid.png` — how six black covers read in the profile grid (other styles are concept specimens)
+- `sound/` — sound kit v0 generated in Magnific (tick, thump, pop, swish; takes a/b); copied into `production/template/assets/sfx`
+- `src/` — HTML source of these boards (`node src/render.js`)
 
-## Přegenerování
-
-```bash
-cd creative-direction/src
-node render.js          # všechny rámce → ../frames/*.png
-node render-anim.js     # motion ukázka → ../motion/ (potřebuje ffmpeg a hlasovou ukázku C)
-```
+Specimens are original concept illustrations, not reproductions of historical works.
+The first white "Style Index" concept (v1) is in git history (commit 52539d3).

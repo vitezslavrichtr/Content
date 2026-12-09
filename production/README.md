@@ -1,0 +1,125 @@
+# Design Archive — produkce na HyperFrames
+
+Opakovatelná výroba epizod pro Instagram Reels. Každé video vzniká v **HyperFrames** (HTML + GSAP → deterministické MP4 přes headless Chrome a FFmpeg) a končí **finálním MP4 připraveným k publikování**, ne HTML náhledem.
+
+```
+scénář + data epizody  ──►  voiceover (Magnific, hlas A i C)  ──►  časy slov
+        │                                                            │
+        └──────────────►  build (scény, titulky, zvuky z časů)  ◄────┘
+                                   │
+                     hyperframes check (Reels safe zone)
+                                   │
+                     hyperframes render  ──►  Instagram finishing  ──►  ověření  ──►  MP4 + cover
+```
+
+## Požadavky
+
+- Node.js ≥ 22.19, FFmpeg, Chrome (HyperFrames si najde systémový). Ověření: `npx hyperframes doctor`.
+- Jednou: `cd production && npm install` (HyperFrames je **pevně na verzi 0.10.28**, aby se staré epizody renderovaly stejně).
+- Telemetrie HyperFrames je vypnutá (`npx hyperframes telemetry disable`).
+
+## Struktura
+
+```
+production/
+  template/                     sdílené pro všechny epizody (neupravuje se per epizoda)
+    design-archive.css          tokeny černého rámu (= invert režim webu) + komponenty
+    fonts.css, assets/fonts/    Inter, IBM Plex Sans, Manufacturing Consent, Archivo (lokálně, OFL)
+    assets/vendor/gsap.min.js   GSAP lokálně (render nesahá na síť)
+    assets/brand/mark.svg       hvězda z loga
+    assets/sfx/                 zvukový kit (tick, pop, thump, swish; 2 takes)
+  tools/
+    vo.mjs                      text pro voiceover + import časů slov
+    build.mjs                   epizoda + hlas → HyperFrames projekt (+ cover)
+    render.mjs                  check → render → Instagram finishing → ověření
+    lib/script.mjs              scénář, výslovnost, zarovnání slov, cue, skupiny titulků
+    lib/scenes.mjs              generátory scén (hook, ident, origin, anatomy, contrast, today, outro, chrome, titulky)
+  episodes/
+    _template/                  kostra nové epizody
+    002-swiss-style/            plná 55s epizoda (čeká na voiceover)
+    002-swiss-style-quick/      30s Quick verze — vyrenderovaná pro hlas A i C
+      episode.json              VŠECHNA data epizody
+      fragments/                grafika vzorků (SVG/HTML)
+      vo/A, vo/C                voice.mp3 + timing.json pro každý hlas
+      build/<hlas>/             vygenerovaný HyperFrames projekt (negitovaný, vždy se přegeneruje)
+      out/                      finální MP4, cover, titulky .srt, report
+```
+
+## Postup výroby jedné epizody
+
+| # | Krok | Kdo | Příkaz / nástroj |
+|---|---|---|---|
+| 1 | Zkopírovat `episodes/_template` → `episodes/NNN-styl` | Claude | — |
+| 2 | Research, scénář, cue slova, výslovnost (IPA), zdroje → `episode.json` | Claude, ty schvaluješ | — |
+| 3 | Grafika vzorku, kontrastu a remaku → `fragments/*.html` (SVG z Illustratoru/Figmy) | **ty** (Claude připraví předlohu) | viz kontrakt níže |
+| 4 | Text pro voiceover | Claude | `node tools/vo.mjs text episodes/NNN-styl` |
+| 5 | Voiceover pro **A i C** v Magnific (ElevenLabs v4) + časy slov | Claude | Magnific `audio_tts` + `audio_timing_get` |
+| 6 | Import a kontrola zarovnání | Claude | `node tools/vo.mjs import episodes/NNN-styl C vo/C/timing.json vo/C/voice.mp3` |
+| 7 | (volitelně) hudební podkres → `audio/music.mp3` | Claude | Magnific Lyria, 80 kr. |
+| 8 | Build + kontrola + render + finishing + cover | Claude | `node tools/render.mjs episodes/NNN-styl --voice all` |
+| 9 | Kontrola videa, výběr hlasu, publikace (cover, popisek ze `caption`, **štítek AI**) | **ty** | Instagram / Meta Business Suite |
+
+Rychlý náhled během ladění: `node tools/render.mjs episodes/NNN-styl --voice C --draft` (~40 s).
+Interaktivní náhled v prohlížeči: `cd episodes/NNN-styl/build/C && npx hyperframes preview`. Změny dělej v `episode.json`, `fragments/` nebo `template/`, ne v `build/` (ten se při každém buildu přepíše).
+
+## Synchronizace voiceoveru a titulků
+
+1. **Jeden zdroj textu.** `script[].text` je text na obrazovce i pro hlas. `vo.mjs text` z něj udělá text pro TTS: odstraní `*zvýraznění*`, nahradí jména z `pronunciation` za IPA (`/ˈmʏlɐ ˈbrɔkman/`) a přidá režijní tagy (`vo`, `voAfter`).
+2. **Časy slov z Magnific.** `audio_timing_get` vrátí začátek a konec každého slova. `lib/script.mjs` je zarovná na zobrazovaná slova: přeskočí tagy, spojí IPA zpět na jedno jméno a spojí rozdělená slova („sans-“ + „serif“). Nesoulad nahlásí jako varování.
+3. **Všechno časování se odvodí z hlasu:**
+   - začátky scén (první slovo scény minus náběh),
+   - **cue** v `episode.json` (např. pravítko dosedne na slovo „Swiss“, špendlík na mapě na „Zurich“, pravidlo 2 na „Clean“),
+   - titulky, punch-in kamery na zvýrazněná slova, zvukové efekty (dopadají snímek po obrazu).
+4. **Titulky jsou vypálené do videa** (`compositions/captions.html`, jedna stopa *captions* v HyperFrames):
+   - Skupiny po 3–5 slovech, zlom na konci věty, pauze ≥ 150 ms nebo ~34 znacích.
+   - Inter 600, 60 px (hook 80 px), max. 2 řádky, spodní hrana na y 1240 (bezpečná zóna Reels).
+   - Slova se „rozsvěcí“ přesně v okamžiku vyslovení (šedá → bílá).
+   - `*zvýrazněné*` slovo dostane bílý štítek s černým textem a krátký stisk 0,94 → 1 (v bílém mezidílu inverzně).
+   - V identu a outru se titulky nezobrazují: řečený text je tam přímo grafikou (název stylu, „Next: …“).
+   - Kopie titulků jako `.srt` je v `out/` (pro kontrolu, případně pro titulky v aplikaci).
+
+## Výměna hlasu A ↔ C
+
+Hlasy jsou kandidáti v `episode.json → voice.candidates`. Každý má vlastní `vo/<hlas>/voice.mp3` a `timing.json`. Grafika, scény ani titulky se ručně neupravují: **build všechno přepočítá z časů zvoleného hlasu.**
+
+```bash
+node tools/render.mjs episodes/002-swiss-style-quick --voice A     # jen A
+node tools/render.mjs episodes/002-swiss-style-quick --voice C     # jen C
+node tools/render.mjs episodes/002-swiss-style-quick --voice all   # oba (každý hlas, který má nahrávku)
+```
+
+Výchozí hlas je `voice.default`. Až se rozhodneš, změníš jedno písmeno. Nový kandidát (např. B) = další položka v `candidates` + jeho nahrávka.
+
+## Export pro Instagram Reels
+
+`tools/render.mjs → IG`:
+
+| Parametr | Hodnota | Proč |
+|---|---|---|
+| Rozlišení | 1080 × 1920 (9:16) | Nativní Reels |
+| Snímková frekvence | 30 fps, konstantní | Doporučení Instagramu |
+| Video | H.264 High, yuv420p, **CRF 14** (`--quality delivery`), klíčový snímek každé 2 s | Vysoká kvalita zdroje; Instagram stejně překóduje, takže mu dáváme co nejčistší vstup |
+| Audio | AAC-LC 48 kHz stereo, 256 kb/s | — |
+| Hlasitost | **−14 LUFS** integrovaně, true peak **≤ −1 dBTP** (dvouprůchodový loudnorm) | Standard pro sociální sítě, bez ořezu |
+| Kontejner | MP4, `+faststart` (moov na začátku) | Rychlé načtení a upload |
+| Kontrola obsahu | `hyperframes check --safe-zone reels`: text v pásmu **y 269–1248, x 65–1015**, žádný text pod 28 px | Nic důležitého pod UI Instagramu |
+
+Po renderu se soubor automaticky ověří (`ffprobe` + `ebur128`) a do `out/*.report.json` se zapíše `instagramReady: true/false` s důvody.
+
+**Cover** (`out/*_cover.png` a `.jpg`, 1080×1920): vše podstatné je ve výřezu 3:4 (y 240–1680) pro mřížku profilu. Nahraj ho v Instagramu jako „Cover“. První snímek videa je také kompletní (hook + text), takže funguje i jako náhled ve feedu.
+
+## Kontrakt pro grafiku (fragmenty)
+
+- **`specimen.html`:** SVG/HTML se skupinami `data-reveal="grid|rule1|rule2|rule3"`, které se objeví na cue pravidel, a `data-anno="rule1|2|3"` pro popisky, které se objeví na zvýrazněném slově. ViewBox 1000 × 560 se `slice`; důležité prvky drž v x 110–890.
+- **`contrast-left.html` / `contrast-right.html`:** dvě karty pro bílý invert mezidíl, viewBox 400 × 500.
+- **`today-ui.html`:** dnešní použití; čáry gridu označ `data-draw`.
+- **`remake.html`:** tvůj remake, viewBox 1000 × 576. Fiktivní týmy a značky, pokud klient neschválí jinak.
+- Bez `id` atributů a bez `transform` na animovaných prvcích. Fonty: Archivo, Inter, IBM Plex Sans (lokálně), nebo přibalené fonty HyperFrames (např. Playfair Display). Jiný font = soubor do `template/assets/fonts` + `@font-face`.
+- Žádné AI obrázky vydávané za historické příklady.
+
+## Stav a limity
+
+- ✅ **`002-swiss-style-quick`** je vyrenderovaná pro **A i C** (`out/`), kontrola HyperFrames prošla s 0 chybami a 0 varováními, export je `instagramReady`.
+- ⏸ **`002-swiss-style`** (plná 55s verze) má hotová data i grafiku; projde buildem i kontrolou (otestováno se syntetickým časováním). Čeká jen na voiceover. Magnific aktuálně odmítá generovat kvůli **nezaplacené platbě předplatného**. Po opravě: ~156 kr. za hlas.
+- Hudební podkres zatím chybí (stejný důvod). Pipeline ho přimíchá automaticky z `audio/music.mp3` s duckingem pod hlasem.
+- Záložní přepis řeči (whisper.cpp přes `hyperframes transcribe`) není nainstalovaný. Časy slov bereme z Magnific, což je přesnější.

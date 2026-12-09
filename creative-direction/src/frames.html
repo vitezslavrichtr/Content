@@ -2,207 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Style Index — concept frames</title>
+<title>Design Archive — concept boards</title>
 <link rel="stylesheet" href="system.css">
 <script src="specimens.js"></script>
 <style>
   body { display: flex; flex-wrap: wrap; gap: 60px; padding: 60px; }
-  /* ident ruler: 1 tick = 1 year (24 px), decades taller */
-  .yruler { position: absolute; left: 0; right: 0; height: 150px; }
-  .yruler .span { position: absolute; top: 0; height: 30px; border-radius: 15px; background: var(--pill); }
-  .yruler .yt { position: absolute; top: 4px; width: 3px; height: 22px; background: var(--tick); }
-  .yruler .yt.mid { height: 34px; }
-  .yruler .yt.dec { height: 48px; background: var(--ink-muted); }
-  .yruler .yl { position: absolute; top: 66px; transform: translateX(-50%); font: 400 29px/1 var(--font-plex); color: var(--ink-muted); }
-  .yruler .marker { position: absolute; top: -18px; left: 50%; width: 3px; height: 84px; margin-left: -1.5px; background: var(--ink); }
-  .yruler .mlabel { position: absolute; top: -70px; left: 50%; transform: translateX(-50%); font: 500 34px/1 var(--font-plex); color: var(--ink); white-space: nowrap; }
-  .fade-x { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
-  .center { left: 0 !important; right: 0 !important; justify-content: center; }
-  .grid2 { position: absolute; left: var(--m); right: var(--m); display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; row-gap: 34px; }
-  .dotmap { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.16) 2.4px, transparent 2.6px); background-size: 30px 30px; }
-  .pin { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #e5362d; border: 4px solid #333; box-shadow: 0 0 0 14px rgba(229,54,45,.22); }
-  .pinlabel { position: absolute; font: 500 38px/1.1 var(--font-inter); color: #fff; }
-  .pinlabel small { display: block; font: 400 26px/1.3 var(--font-plex); color: #9a9a9a; }
+  .board-bg { position: absolute; inset: 0; background-size: cover; }
+  .reels-band { position: absolute; z-index: 60; left: 65px; top: 269px; width: 950px; height: 979px; border: 4px dashed #ff2d55; }
+  .guide34 { position: absolute; left: 0; right: 0; top: 240px; height: 1440px; border-top: 4px dashed #ff2d55; border-bottom: 4px dashed #ff2d55; z-index: 40; }
+  .reels-band b { top: -46px; bottom: auto !important; }
+  .guide34 b, .reels-band b { position: absolute; left: 16px; bottom: 12px; font: 600 26px/1 var(--font-plex); color: #ff2d55; background: #fff; padding: 6px 10px; border-radius: 8px; }
   .cover-top { position: absolute; left: var(--m); right: var(--m); top: 262px; display: flex; justify-content: space-between; font: 500 36px/1 var(--font-plex); }
   .cover-top span:last-child { color: var(--ink-muted); }
-  .guide34 { position: absolute; left: 0; right: 0; top: 240px; height: 1440px; border-top: 4px dashed #ff2d55; border-bottom: 4px dashed #ff2d55; z-index: 40; }
-  .guide34 b { position: absolute; left: 16px; bottom: 12px; font: 600 26px/1 var(--font-plex); color: #ff2d55; background: #fff; padding: 6px 10px; border-radius: 8px; }
 </style>
 </head>
 <body>
 
-<!-- 01 HOOK — full-bleed specimen, statement in frame type -->
-<section class="frame" id="f01-hook" style="background:#f1efe9">
-  <div style="position:absolute;left:470px;top:150px;width:860px;height:860px;border-radius:50%;background:#e3251b"></div>
-  <div style="position:absolute;left:64px;top:310px;font:500 36px/1.22 Archivo;color:#111">Gestaltung<br>System<br>Ordnung</div>
-  <div style="position:absolute;left:64px;top:300px;width:10px;height:150px;background:#111;margin-left:-26px"></div>
-  <div style="position:absolute;left:40px;top:640px;font:900 300px/0.78 Archivo;letter-spacing:-.06em;color:#111">raster</div>
-  <div style="position:absolute;left:64px;top:1010px;width:952px;height:12px;background:#111"></div>
-  <div style="position:absolute;left:64px;top:236px;font:500 34px/1 var(--font-plex);color:#111;opacity:.75"><span data-mark="28"></span>&nbsp; Style Index&nbsp;&nbsp;Nº 002</div>
-  <div class="statement" style="position:absolute;left:64px;top:1090px;width:930px;color:#111">You’ve seen this layout a <span style="background:#111;color:#f1efe9;padding:0 12px;border-radius:12px">thousand</span> times.</div>
-</section>
-
-<!-- 02 IDENT — ruler lands on the era, blackletter name -->
-<section class="frame" id="f02-ident">
-  <div class="cover-top"><span>Nº 002</span><span><span data-mark="30"></span>&nbsp; Style Index</span></div>
-  <div class="black" style="position:absolute;left:0;right:0;top:640px;text-align:center;font-size:190px">Swiss Style</div>
-  <div style="position:absolute;left:0;right:0;top:850px;text-align:center;font:400 40px/1 var(--font-plex);color:var(--ink-muted)">aka International Typographic Style</div>
-  <div class="yruler fade-x" id="yr-swiss" data-center="1957" data-from="1950" data-to="1965" data-label="1950s – 60s" style="top:1060px"></div>
-  <div class="row center" style="top:1290px"><span class="badge"><i>M</i>Movement</span><span class="tag">Switzerland</span><span class="tag">Zurich · Basel</span></div>
-</section>
-
-<!-- 03 ORIGIN — map card + case-study meta grid -->
-<section class="frame" id="f03-origin">
-  <div class="ruler" style="top:236px"><div class="ticks"></div><div class="marker"></div></div>
-  <div class="epnav" style="top:330px"><span class="dim">Frutiger Aero</span><span class="on">Swiss Style</span><span class="dim">Memphis</span></div>
-  <div class="card" style="left:64px;top:440px;width:952px;height:460px;background:#333;border-radius:44px;border:0">
-    <div class="dotmap"></div>
-    <div class="pin" style="left:626px;top:232px"></div><div class="pinlabel" style="left:668px;top:206px">Zurich<small>47.37° N, 8.54° E</small></div>
-    <div class="pin" style="left:335px;top:149px"></div><div class="pinlabel" style="left:377px;top:123px">Basel<small>47.56° N, 7.59° E</small></div>
-    <div style="position:absolute;left:40px;bottom:36px;font:500 40px/1 var(--font-inter);color:#fff">Switzerland</div>
-  </div>
-  <div class="grid2" style="top:940px">
-    <div><div class="meta-l">Era</div><div class="meta-v">1950s – 1960s</div></div>
-    <div><div class="meta-l">Origin</div><div class="meta-v">Zurich &amp; Basel</div></div>
-    <div style="grid-column:1/3"><div class="meta-l">Key figures</div><div class="meta-v">Josef Müller-Brockmann, Armin Hofmann, Emil Ruder</div></div>
-  </div>
-  <div class="caption" style="top:1310px">In the 1950s, designers in <span class="up">Zurich and Basel…</span></div>
-  <div class="micro" style="position:absolute;left:64px;top:1470px">Ref — Meggs &amp; Purvis, <i>Meggs’ History of Graphic Design</i></div>
-</section>
-
-<!-- 04 ANATOMY — specimen built live on the stage, term + tooltip -->
-<section class="frame" id="f04-anatomy">
-  <div class="ruler" style="top:236px"><div class="ticks"></div><div class="marker"></div></div>
-  <div class="epnav" style="top:330px"><span class="dim">Frutiger Aero</span><span class="on">Swiss Style</span><span class="dim">Memphis</span></div>
-  <div class="row" style="top:430px"><span class="counter">1 / 3</span><span class="meta-l" style="font-weight:600">The grid</span></div>
-  <div class="card lift" style="left:64px;top:520px;width:952px;height:600px"><div class="spec" data-spec="swiss:grid"></div><div class="corner dark">M</div></div>
-  <div class="tip" style="left:250px;top:1150px;width:680px"><b>Grid</b> — columns and rows that fix the position of every element.</div>
-  <div class="caption" style="top:1310px">A strict <span class="term">grid</span> decides where everything goes.</div>
-  <div class="micro" style="position:absolute;left:64px;top:1460px">Ref — J. Müller-Brockmann, <i>Grid Systems in Graphic Design</i>, 1981</div>
-</section>
-
-<!-- 05 SAFE ZONES — the same frame under an approximated Instagram UI -->
-<section class="frame" id="f05-safezones">
-  <div class="ruler" style="top:236px"><div class="ticks"></div><div class="marker"></div></div>
-  <div class="epnav" style="top:330px"><span class="dim">Frutiger Aero</span><span class="on">Swiss Style</span><span class="dim">Memphis</span></div>
-  <div class="row" style="top:430px"><span class="counter">1 / 3</span><span class="meta-l" style="font-weight:600">The grid</span></div>
-  <div class="card lift" style="left:64px;top:520px;width:952px;height:600px"><div class="spec" data-spec="swiss:grid"></div><div class="corner dark">M</div></div>
-  <div class="tip" style="left:250px;top:1150px;width:680px"><b>Grid</b> — columns and rows that fix the position of every element.</div>
-  <div class="caption" style="top:1310px">A strict <span class="term">grid</span> decides where everything goes.</div>
-  <div class="micro" style="position:absolute;left:64px;top:1460px">Ref — J. Müller-Brockmann, <i>Grid Systems in Graphic Design</i>, 1981</div>
+<!-- 01 SAFE ZONES — a real production frame under an approximated Instagram UI; dashed = Reels text band used by `hyperframes check --safe-zone reels` -->
+<section class="frame" id="f01-safezones">
+  <div class="board-bg" style="background-image:url(img/anatomy-still.png)"></div>
   <div class="igui"><div class="scrim"></div><div class="top"><span>Reels</span><span>◎</span></div>
     <div class="icons"><i></i><i></i><i></i><i></i></div>
     <div class="user"><span class="av"></span>chilldesign<span class="fl">Follow</span></div>
     <div class="cap">Swiss Style, explained. Sources in caption…</div><div class="audio">♫ Original audio</div></div>
-  <div class="safe" style="left:56px;top:228px;width:968px;height:880px"></div>
-  <div class="safe" style="left:56px;top:1108px;width:860px;height:400px;border-top:0"></div>
-  <div class="safe-label" style="left:70px;top:1520px">SAFE AREA (estimate — verify with a trial Reel)</div>
+  <div class="reels-band"><b>Reels text-safe band · y 269–1248 · x 65–1015</b></div>
 </section>
 
-<!-- 06 CONTRAST — invert frame, two cards, glass "vs" -->
-<section class="frame invert" id="f06-contrast">
-  <div class="ruler" style="top:236px"><div class="ticks"></div><div class="marker"></div></div>
-  <div class="epnav" style="top:330px"><span class="dim">Memphis</span><span class="on">Corporate Memphis</span><span class="dim">Y2K</span></div>
-  <div class="card" style="left:64px;top:450px;width:466px;height:720px"><div class="spec" data-spec="memphis"></div><div class="label"><span class="tag" style="background:rgba(255,255,255,.72);color:#111">Milan · 1981</span></div><div class="corner dark">M</div></div>
-  <div class="card" style="left:550px;top:450px;width:466px;height:720px"><div class="spec" data-spec="corpmem"></div><div class="label"><span class="tag" style="background:rgba(255,255,255,.72);color:#111">Tech · 2010s</span></div><div class="corner dark">T</div></div>
-  <div class="gbtn" style="left:488px;top:758px;background:rgba(60,60,60,.6);color:#fff">vs</div>
-  <div class="row" style="top:1200px"><span class="meta-v" style="width:466px">Memphis Design</span><span class="meta-v">Corporate Memphis</span></div>
-  <div class="caption" style="top:1290px">Same name. <span class="up">Opposite intent.</span></div>
+<!-- 02 COVER — production cover with the 3:4 grid crop -->
+<section class="frame" id="f02-cover-guides">
+  <div class="board-bg" style="background-image:url(img/cover-swiss.png)"></div>
+  <div class="guide34"><b>3:4 grid crop</b></div>
 </section>
 
-<!-- 07 TODAY — "still in use" + the remake as the payoff -->
-<section class="frame" id="f07-today">
-  <div class="ruler" style="top:236px"><div class="ticks"></div><div class="marker"></div></div>
-  <div class="epnav" style="top:330px"><span class="dim">Frutiger Aero</span><span class="on">Swiss Style</span><span class="dim">Memphis</span></div>
-  <div class="row" style="top:430px"><span class="live">Still in use</span><span class="tag">Remake — Chilldesign</span></div>
-  <div class="card lift" style="left:64px;top:520px;width:952px;height:700px"><div class="spec" data-spec="remake"></div></div>
-  <div class="caption" style="top:1290px">Same grid. Same type. <span class="up">Today’s brief.</span></div>
-  <div class="micro" style="position:absolute;left:64px;top:1450px">Fictional teams — concept remake</div>
-</section>
-
-<!-- 08 OUTRO — ruler moves on to the next style, site-footer signature -->
-<section class="frame" id="f08-outro">
-  <div class="cover-top"><span>Nº 002</span><span><span data-mark="30"></span>&nbsp; Style Index</span></div>
-  <div style="position:absolute;left:0;right:0;top:470px;text-align:center;font:400 40px/1 var(--font-plex);color:var(--ink-muted)">Next</div>
-  <div style="position:absolute;left:0;right:0;top:530px;text-align:center;font:600 84px/1 var(--font-inter);letter-spacing:-.026em">Memphis Design</div>
-  <div class="yruler fade-x" id="yr-next" data-center="1981" data-from="1981" data-to="1981" data-label="1981" style="top:780px"></div>
-  <div class="row center" style="top:930px"><span class="badge"><i>M</i>Movement</span><span class="tag">Milan</span></div>
-  <div style="position:absolute;left:0;right:0;top:1040px;text-align:center"><span data-mark="84"></span></div>
-  <div class="black" style="position:absolute;left:0;right:0;top:1170px;text-align:center;font-size:232px;line-height:.9">Chill Design</div>
-  <div class="row center" style="top:1420px"><span class="tag">chilldesign.net</span><span class="tag">Behance</span><span class="tag">X</span></div>
-</section>
-
-<!-- 09 ANATOMY, INVERT — a luminous style on the black frame -->
-<section class="frame invert" id="f09-aero-invert">
-  <div class="ruler" style="top:236px"><div class="ticks"></div><div class="marker"></div></div>
-  <div class="epnav" style="top:330px"><span class="dim">Blackletter</span><span class="on">Frutiger Aero</span><span class="dim">Swiss Style</span></div>
-  <div class="row" style="top:430px"><span class="counter" style="background:#fff;color:#000">2 / 3</span><span class="meta-l" style="font-weight:600">Gloss, glass &amp; water</span></div>
-  <div class="card" style="left:64px;top:520px;width:952px;height:680px;border-color:rgba(255,255,255,.08)"><div class="spec" data-spec="aero"></div><div class="corner">A</div></div>
-  <div class="row" style="top:1228px"><span class="tag">#1A9BE6</span><span class="tag">#43C33B</span><span class="tag">#E9F9FF</span></div>
-  <div class="caption" style="top:1320px">Glossy surfaces, bubbles, <span class="up">sky and water.</span></div>
-</section>
-
-<!-- 10 COVER — designed for the 3:4 grid crop -->
-<section class="frame cover" id="f10-cover" data-style="Swiss Style" data-no="002" data-letter="M" data-type="Movement" data-era="1950s–60s" data-cspec="swiss"></section>
-
-<!-- 10b COVER with the 3:4 grid-crop guides -->
-<section class="frame cover" id="f10b-cover-guides" data-style="Swiss Style" data-no="002" data-letter="M" data-type="Movement" data-era="1950s–60s" data-cspec="swiss" data-guides="1"></section>
-
-<!-- 11 PROFILE GRID — covers in the 3:4 crop read like the site's Design grid -->
-<section class="frame" id="f11-profile-grid" style="height:1400px">
+<!-- 03 PROFILE GRID — black covers read like the site's Design grid in invert mode -->
+<section class="frame" id="f03-profile-grid" style="height:1400px">
   <div style="position:absolute;left:48px;top:56px;display:flex;gap:40px;align-items:center">
-    <div style="width:170px;height:170px;border-radius:50%;background:#000;display:grid;place-items:center"><span data-mark="84" data-color="#fff"></span></div>
-    <div><div style="font:600 46px/1.2 var(--font-inter)">chilldesign</div><div style="font:400 36px/1.35 var(--font-inter);color:#333;margin-top:8px">Vítězslav Richtr — designer, sports &amp; esports.<br>Style Index: design styles, explained.<br><span style="color:#767676">Designed by me · voiced by AI</span></div></div>
+    <div style="width:170px;height:170px;border-radius:50%;background:#fff;display:grid;place-items:center"><span data-mark="84" data-color="#000"></span></div>
+    <div><div style="font:600 46px/1.2 var(--font-inter)">chilldesign</div><div style="font:400 36px/1.35 var(--font-inter);color:#ccc;margin-top:8px">Vítězslav Richtr — designer, sports &amp; esports.<br>Design Archive: design styles, explained.<br><span style="color:#898989">Designed by me · voiced by AI</span></div></div>
   </div>
-  <div style="position:absolute;left:48px;right:48px;top:300px;display:flex;gap:16px"><span class="tag">Style Index</span><span class="tag">Work</span><span class="tag">Process</span></div>
+  <div style="position:absolute;left:48px;right:48px;top:300px;display:flex;gap:16px"><span class="tag">Design Archive</span><span class="tag">Work</span><span class="tag">Process</span></div>
   <div id="pgrid" style="position:absolute;left:0;top:400px;width:1080px;display:grid;grid-template-columns:repeat(3,358px);gap:3px"></div>
 </section>
 
 <script>
-  // ---- year ruler builder (ident / outro) ----
-  function buildYearRuler(el) {
-    const c = +el.dataset.center, from = +el.dataset.from, to = +el.dataset.to;
-    const px = 24, W = 1080, mid = W / 2;
-    const x = y => mid + (y - c) * px;
-    let html = '';
-    html += `<div class="span" style="left:${x(from) - 14}px;width:${(to - from) * px + 31}px"></div>`;
-    for (let y = c - 30; y <= c + 30; y++) {
-      const cls = y % 10 === 0 ? 'yt dec' : (y % 5 === 0 ? 'yt mid' : 'yt');
-      html += `<div class="${cls}" style="left:${x(y) - 1.5}px"></div>`;
-      if (y % 10 === 0) html += `<div class="yl" style="left:${x(y)}px">${y}</div>`;
-    }
-    el.innerHTML = html + `<div class="marker"></div>`;
-    el.insertAdjacentHTML('beforebegin', `<div style="position:absolute;left:0;right:0;top:${parseInt(el.style.top) - 76}px;text-align:center;font:500 34px/1 var(--font-plex);color:var(--ink)">${el.dataset.label}</div>`);
-  }
-  document.querySelectorAll('.yruler').forEach(buildYearRuler);
-
-  // ---- cover builder ----
+  // Same layout as production/tools/build.mjs → buildCover()
   function coverHTML(d) {
     const two = d.style.length > 12;
     return `
-      <div class="cover-top"><span>Nº ${d.no}</span><span>${mark(30)}&nbsp; Style Index</span></div>
-      <div class="card" style="left:64px;top:340px;width:952px;height:880px"><div class="spec" data-spec="${d.cspec}"></div><div class="corner ${d.dark ? '' : 'dark'}">${d.letter}</div></div>
-      <div class="black" style="position:absolute;left:64px;right:40px;top:1262px;font-size:${two ? 158 : 190}px;line-height:.84">${two ? d.style.replace(' ', '<br>') : d.style}</div>
-      ${d.guides ? '<div class="guide34"><b>3:4 grid crop</b></div>' : ''}
-      <div class="row" style="top:1590px"><span class="badge"><i>${d.letter}</i>${d.type}</span><span class="tag">${d.era}</span></div>`;
+      <div class="cover-top"><span>Nº ${d.no}</span><span>${mark(30)}&nbsp; Design Archive</span></div>
+      <div class="card" style="left:72px;top:360px;width:936px;height:700px;background:#111"><div class="spec" data-spec="${d.cspec}"></div><div class="corner ${d.dark ? '' : 'dark'}">${d.letter}</div></div>
+      <div class="black" style="position:absolute;left:72px;right:40px;top:1140px;font-size:${two ? 156 : 190}px;line-height:.84">${two ? d.style.replace(' ', '<br>') : d.style}</div>
+      <div class="row" style="top:1440px"><span class="badge"><i>${d.letter}</i>${d.type}</span><span class="tag">${d.era}</span></div>`;
   }
-  document.querySelectorAll('.frame.cover').forEach(el => { el.innerHTML = coverHTML(el.dataset); });
   const covers = [
     { style: 'Grunge Typography', no: '006', letter: 'S', type: 'Style', era: '1990s', cspec: 'grunge', dark: 1 },
     { style: 'Y2K', no: '005', letter: 'A', type: 'Aesthetic', era: 'c. 2000', cspec: 'y2k' },
     { style: 'Corporate Memphis', no: '004', letter: 'T', type: 'Trend', era: '2010s', cspec: 'corpmem' },
     { style: 'Memphis Design', no: '003', letter: 'M', type: 'Movement', era: '1981', cspec: 'memphis' },
-    { style: 'Swiss Style', no: '002', letter: 'M', type: 'Movement', era: '1950s–60s', cspec: 'swiss' },
+    { img: 'img/cover-swiss.png' },
     { style: 'Frutiger Aero', no: '001', letter: 'A', type: 'Aesthetic', era: '2000s', cspec: 'aero', dark: 1 },
   ];
   const pg = document.getElementById('pgrid');
   covers.forEach(c => {
     const cell = document.createElement('div');
-    cell.style.cssText = 'position:relative;width:358px;height:477px;overflow:hidden;background:#fff';
+    cell.style.cssText = 'position:relative;width:358px;height:477px;overflow:hidden;background:#000';
     const f = document.createElement('div');
     f.className = 'frame';
     f.style.cssText = 'position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(' + (358/1080) + ') translateY(-240px)';
-    f.innerHTML = coverHTML(c);
+    f.innerHTML = c.img ? `<div class="board-bg" style="background-image:url(${c.img})"></div>` : coverHTML(c);
     cell.appendChild(f); pg.appendChild(cell);
   });
   mountSpecimens();

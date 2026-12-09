@@ -48,14 +48,16 @@ Screenshoty: [About](assets/web-audit/01-about-desktop.png) · [Design grid](ass
 
 ### Funkční akcenty — jen pro „živé“ věci
 
-| Hodnota | Použití | V invert režimu |
+| Hodnota | Použití | V invert (černém) režimu se zobrazí |
 |---|---|---|
-| `#12A012` (+ tint `rgba(18,160,18,.1)`) | Zelená tečka a podbarvení „Currently available“ | `#ED5FED` (magenta) |
-| `#E5362D` (`--pin`) | Špendlík na mapě (Litoměřice) | `#1AC9D2` (tyrkys) |
-| `#F4C3BF` | Výplň okresu na mapě | `#0B3C40` |
+| `#12A012` (+ tint `rgba(18,160,18,.1)`) | Zelená tečka a podbarvení „Currently available“ | **stále zelená** (v CSS zapsaná předinvertovaně jako `#ED5FED`) |
+| `#E5362D` (`--pin`) | Špendlík na mapě (Litoměřice) | **stále červená** (v CSS `#1AC9D2`) |
+| `#F4C3BF` | Výplň okresu na mapě | stále světle růžová (v CSS `#0B3C40`) |
 | `#8DB5FF` | Focus outline (přístupnost) | — |
 
-Invert režim (tlačítko ◐ vpravo nahoře) prohodí rám na černý; akcenty se „předinvertují“ (zelená → magenta, červená → tyrkys), obrázky zůstávají beze změny.
+**Jak funguje černý režim** *(opraveno 9. 12.: v první verzi auditu jsem chybně uvedl, že se akcenty mění na magentu a tyrkys)*: tlačítko ◐ nastaví `html[data-invert] { filter: invert(1) }`. Celá stránka se matematicky invertuje: pozadí `#FFF` → **`#000`**, černý text → bílý, každá šedá → její inverze. Obrázky prací (`.art`, `.media-file`) dostanou druhý `invert(1)`, takže zůstanou v původních barvách. Akcenty jsou v CSS zapsané předinvertovaně (`#ED5FED`, `#1AC9D2`), aby **po inverzi vyšly zase zelená a červená.** Stín se inverzí mění v jemnou světlou záři. Volba se ukládá do `localStorage`.
+
+→ Design Archive používá právě tento černý režim jako rám (tokeny v [`system/DESIGN-SYSTEM.md`](../system/DESIGN-SYSTEM.md)).
 
 ---
 
@@ -135,7 +137,7 @@ Pozorování: typografie je úsporná — **váhy 400/500/600, žádný bold 700
 
 ## 6. Co z toho plyne pro Instagram
 
-1. **Rám = web.** Bílý (nebo invertovaný černý) rám, Inter + Plex, pravítko, pilulky, badge a karty s radiusem. Přenáším 1:1, jen přeškálované pro telefon.
+1. **Rám = web.** Černý rám (invert režim webu, rozhodnuto 9. 12.; bílý jen pro „invert flip“), Inter + Plex, pravítko, pilulky, badge a karty s radiusem. Přenáším 1:1, jen přeškálované pro telefon.
 2. **Barva = obsah.** Rám nikdy nepřebírá barvy probíraného stylu. Barvu má jen „vzorek“ stylu, plus zelená tečka pro jednu věc, která je „živá“.
 3. **Blackletter = podpis.** Jako na webu: jen pro název stylu (titulní karta, cover) a závěrečné jméno. Nikdy pro běžný text.
 4. **Pravítko = časová osa designu.** Nejsilnější prvek, který web má a Instagram ho může rozvinout: pravítko se roztočí a zastaví na roce vzniku stylu.

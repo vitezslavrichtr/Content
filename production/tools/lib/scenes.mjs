@@ -1,0 +1,372 @@
+// Scene generators: each returns a HyperFrames sub-composition (static HTML) for one beat.
+// Times passed in are ABSOLUTE (voice clock); helpers convert to scene-local seconds.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const TEMPLATE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../template');
+const FONTS = fs.readFileSync(path.join(TEMPLATE, 'fonts.css'), 'utf8');
+const DA = fs.readFileSync(path.join(TEMPLATE, 'design-archive.css'), 'utf8');
+export const MARK = fs.readFileSync(path.join(TEMPLATE, 'assets/brand/mark.svg'), 'utf8').match(/\sd="(M[^"]+)"/)[1];
+export const mark = (size, color = 'currentColor') =>
+  `<svg viewBox="0 0 68.03 68.02" width="${size}" height="${size}" style="display:inline-block;vertical-align:-0.12em"><path fill="${color}" d="${MARK}"/></svg>`;
+
+// The site's --ease-spring linear() stops, as a function GSAP accepts as an ease.
+export const SPRING_STOPS = [[0,0],[.01,.008],[.02,.032],[.044,.13],[.066,.26],[.13,.681],[.171,.891],[.19125,.968],[.2115,1.028],[.23175,1.073],[.252,1.103],[.2675,1.114],[.283,1.119],[.2985,1.12],[.314,1.115],[.344,1.098],[.416,1.042],[.454,1.017],[.495,.998],[.539,.988],[.604,.986],[.809,1.001],[1,1]];
+export function spring(x) { if (x <= 0) return 0; if (x >= 1) return 1;
+  for (let i = 1; i < SPRING_STOPS.length; i++) if (x <= SPRING_STOPS[i][0]) { const [x0, y0] = SPRING_STOPS[i - 1], [x1, y1] = SPRING_STOPS[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return 1; }
+const EASE_JS = `const SP=${JSON.stringify(SPRING_STOPS)};const spring=x=>{if(x<=0)return 0;if(x>=1)return 1;for(let i=1;i<SP.length;i++)if(x<=SP[i][0]){const a=SP[i-1],b=SP[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}return 1;};`;
+
+const f = n => +(+n).toFixed(3);
+
+export function composition({ id, css = '', body, script, light = false }) {
+  return `<template>
+  <style>
+${FONTS}
+${DA}
+#root { position: absolute; inset: 0; }
+#${id}-frame { position: absolute; inset: 0; }
+${css}
+  </style>
+  <div id="root" data-composition-id="${id}" data-width="1080" data-height="1920">
+    <div id="${id}-frame" class="da${light ? ' da-light' : ''}">
+${body}
+    </div>
+  </div>
+  <script>
+    (function () {
+      ${EASE_JS}
+      const tl = gsap.timeline({ paused: true });
+${script}
+      window.__timelines["${id}"] = tl;
+    })();
+  </script>
+</template>
+`;
+}
+
+// Series label row ("Nº 002 … ✦ Design Archive")
+const seriesRow = (id, no, top = 300) =>
+  `<div id="${id}-series" style="position:absolute;left:72px;right:72px;top:${top}px;display:flex;justify-content:space-between;font:500 36px/1 var(--font-plex)"><span>Nº ${no}</span><span style="color:var(--muted)">${mark(30)}&nbsp; Design Archive</span></div>`;
+
+// Year ruler: one tick per year, decades labelled; returns markup + the track id.
+function yearRuler(id, { top, from, to, center, span }) {
+  const px = 24, x = y => (y - from) * px;
+  let t = '';
+  if (span) t += `<div id="${id}-span" style="position:absolute;top:0;left:${x(span[0]) - 14}px;width:${(span[1] - span[0]) * px + 31}px;height:30px;border-radius:15px;background:var(--pill);transform-origin:left center"></div>`;
+  for (let y = from; y <= to; y++) {
+    const h = y % 10 === 0 ? 48 : y % 5 === 0 ? 34 : 22, c = y % 10 === 0 ? 'var(--muted)' : 'var(--tick)';
+    t += `<div style="position:absolute;top:4px;left:${x(y) - 1.5}px;width:3px;height:${h}px;background:${c}"></div>`;
+    if (y % 10 === 0) t += `<div style="position:absolute;top:66px;left:${x(y) - 60}px;width:120px;text-align:center;font:400 29px/1 var(--font-plex);color:var(--muted)">${y}</div>`;
+  }
+  const html = `<div data-layout-ignore style="position:absolute;left:0;width:1080px;top:${top}px;height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)">
+        <div id="${id}-track" style="position:absolute;left:0;top:0;width:${x(to) + 40}px;height:150px">${t}</div>
+      </div>
+      <div style="position:absolute;top:${top - 18}px;left:538.5px;width:3px;height:84px;background:var(--ink)"></div>`;
+  const offset = year => 540 - x(year);
+  return { html, offset };
+}
+
+// ---------------------------------------------------------------- HOOK
+export function hook({ ep, win, frag, cueAbs, emphTimes }) {
+  const L = t => f(t - win.start);
+  const punches = emphTimes.map(t => `tl.set("#hook-punch", { scale: 1.05 }, ${L(t)});`).join('\n');
+  return composition({
+    id: 'hook',
+    css: `#hook-cam, #hook-punch { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 700px; }
+          #hook-spec [data-anno] { opacity: 0; }`,
+    body: `
+      <div id="hook-cam"><div id="hook-punch">
+        <div id="hook-card" class="da-card" style="left:48px;top:350px;width:984px;height:700px"><div id="hook-spec" data-layout-ignore style="position:absolute;inset:0">${frag('specimen.html')}</div></div>
+      </div></div>
+      <div id="hook-label" style="position:absolute;left:72px;top:290px;font:500 34px/1 var(--font-plex)">${mark(28)}&nbsp; Design Archive&nbsp;&nbsp;<span style="color:var(--muted)">Nº ${ep.no}</span></div>`,
+    script: `
+      tl.fromTo("#hook-cam", { scale: 1 }, { scale: 1.035, duration: ${f(win.end - win.start + 0.5)}, ease: "none" }, 0);
+      // frame 0 is the thumbnail: the composition is complete from the first frame, only motion follows
+      tl.fromTo("#hook-card", { scale: 1.03 }, { scale: 1, duration: 0.9, ease: "expo.out" }, 0);
+      tl.fromTo("#hook-spec [data-reveal='rule3']", { scale: 0.9, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.65, ease: spring }, 0);
+      tl.fromTo("#hook-spec [data-reveal='rule2']", { y: 24 }, { y: 0, duration: 0.7, stagger: 0.04, ease: "expo.out" }, 0);
+      tl.fromTo("#hook-spec [data-reveal='grid']", { opacity: 0.35 }, { opacity: 1, duration: 0.6, stagger: 0.04, ease: "expo.out" }, 0);
+      tl.set("#hook-punch", { scale: 1 }, 0);
+${punches}
+    `,
+  });
+}
+
+// ---------------------------------------------------------------- IDENT
+export function ident({ ep, win, c }) {
+  const L = t => f(t - win.start);
+  const center = Math.round((ep.span[0] + ep.span[1]) / 2 - 0.5);
+  const yr = yearRuler('ident-yr', { top: 980, from: ep.span[0] - 80, to: ep.span[1] + 40, center, span: ep.span });
+  const startYear = ep.span[0] - 57;
+  const rulerStart = Math.max(0.42, L(c.title1) - 0.55), rulerDur = 0.75;
+  const titleWords = ep.style.split(' ');
+  const t = [L(c.title1), L(c.title2 ?? c.title1)];
+  const akaWords = ep.aka.split(' ');
+  const akaT = [L(c.aka), L(c.aka1 ?? c.aka), L(c.aka2 ?? c.aka1 ?? c.aka), L(c.aka3 ?? c.aka2 ?? c.aka)];
+  return {
+    rulerStart: win.start + rulerStart, rulerDur, startYear, center,
+    html: composition({
+      id: 'ident',
+      css: `#ident-wipe { position:absolute; top:0; left:0; width:1240px; height:1920px; background:#000; }
+            #ident-wipe::before { content:""; position:absolute; left:0; top:0; bottom:0; width:40px;
+              background-image: linear-gradient(180deg, transparent 0 16.5px, #656565 16.5px 19.5px, transparent 19.5px 36px); background-size: 22px 36px; }
+            #ident-wipe::after { content:""; position:absolute; left:0; top:952px; width:66px; height:3px; background:#fff; }`,
+      body: `
+      <div id="ident-wipe"></div>
+      ${seriesRow('ident', ep.no)}
+      <div style="position:absolute;left:0;right:0;top:590px;height:170px;text-align:center;font-size:190px;white-space:nowrap" class="da-black">
+        ${titleWords.map((w, k) => `<span id="ident-t${k}" style="display:inline-block">${w}</span>`).join(' ')}
+      </div>
+      <div style="position:absolute;left:0;right:0;top:800px;text-align:center;font:400 40px/1 var(--font-plex);color:var(--muted)">
+        <span id="ident-a0" style="display:inline-block">aka</span> ${akaWords.map((w, k) => `<span id="ident-a${k + 1}" style="display:inline-block">${w}</span>`).join(' ')}
+      </div>
+      <div id="ident-spanlabel" style="position:absolute;left:0;right:0;top:902px;text-align:center;font:500 34px/1 var(--font-plex)">${ep.spanLabel}</div>
+      ${yr.html}
+      <div class="da-row center" style="top:1150px">
+        <span id="ident-b0" class="da-badge"><i>${ep.class}</i>${CLASS_NAMES[ep.class]}</span>${ep.tags.map((g, k) => `<span id="ident-b${k + 1}" class="da-tag">${g}</span>`).join('')}
+      </div>`,
+      script: `
+      tl.fromTo("#ident-wipe", { x: 1080 }, { x: -100, duration: 0.42, ease: "expo.out" }, 0);
+      tl.fromTo("#ident-series", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.38);
+      tl.fromTo("#ident-yr-track", { x: ${yr.offset(startYear)} }, { x: ${yr.offset(center)}, duration: ${rulerDur}, ease: spring }, ${f(rulerStart)});
+      tl.fromTo("#ident-yr-span", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, ${f(t[0] + 0.05)});
+      tl.fromTo("#ident-spanlabel", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, ${f(t[0] + 0.1)});
+      ${titleWords.map((w, k) => `tl.fromTo("#ident-t${k}", { opacity: 0, y: 150 }, { opacity: 1, y: 0, duration: 0.65, ease: spring }, ${f(t[Math.min(k, 1)])});`).join('\n      ')}
+      ${['a0', ...akaWords.map((_, k) => 'a' + (k + 1))].map((a, k) => `tl.fromTo("#ident-${a}", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, ${f(akaT[Math.min(k, akaT.length - 1)])});`).join('\n      ')}
+      ${[0, ...ep.tags.map((_, k) => k + 1)].map(k => `tl.fromTo("#ident-b${k}", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${f(t[1] + 0.25 + k * 0.067)});`).join('\n      ')}
+      `,
+    }),
+    badgeTimes: [0, ...ep.tags.map((_, k) => k + 1)].map(k => win.start + t[1] + 0.25 + k * 0.067),
+  };
+}
+
+export const CLASS_NAMES = { M: 'Movement', S: 'Style', A: 'Aesthetic', T: 'Trend', C: 'Craft' };
+
+// ---------------------------------------------------------------- CHROME (ruler + episode nav, over origin → today)
+export function chrome({ ep, win, steps, hide = [] }) {
+  const L = t => f(t - win.start);
+  return composition({
+    id: 'chrome',
+    body: `
+      <div id="chrome-all" style="position:absolute;inset:0"><div id="chrome-ruler" class="da-ruler" data-layout-ignore style="top:282px"><div class="mask" data-layout-allow-overflow><div id="chrome-ticks" class="ticks"></div></div><div class="marker"></div></div>
+      <div id="chrome-nav" class="da-nav" style="top:338px"><span class="dim">${ep.nav.prev}</span><span class="on">${ep.style}</span><span class="dim">${ep.nav.next}</span></div></div>`,
+    script: `
+      ${hide.map(([a, b]) => `tl.fromTo("#chrome-all", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power2.in", immediateRender: false }, ${L(a)});
+      tl.fromTo("#chrome-all", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, ${f(L(b) - 0.05)});`).join('\n      ')}
+      tl.fromTo("#chrome-ruler", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#chrome-nav", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 0.05);
+      tl.set("#chrome-ticks", { x: 0 }, 0);
+      ${steps.map((s, k) => `tl.fromTo("#chrome-ticks", { x: ${-36 * k} }, { x: ${-36 * (k + 1)}, duration: 0.45, ease: "power2.out", immediateRender: false }, ${L(s)});`).join('\n      ')}
+    `,
+  });
+}
+
+// ---------------------------------------------------------------- ORIGIN
+export function origin({ ep, win, words, cueIn }) {
+  const S = ep.scenes.origin, L = t => f(t - win.start);
+  const pins = S.pins.map((p, k) => ({ ...p, t: cueIn(p.cue) }));
+  const meta = S.meta.map(m => ({ ...m, t: cueIn(m.cue) }));
+  const W = 936, H = 330;
+  return {
+    pinTimes: pins.map(p => p.t),
+    html: composition({
+      id: 'origin',
+      css: `#origin-map { background: var(--raised); color: var(--raised-ink); border: 0; border-radius: 44px; }
+            #origin-dots { position:absolute; inset:0; background-image: radial-gradient(rgba(0,0,0,.22) 2.4px, transparent 2.6px); background-size: 30px 30px; }
+            .origin-pin { position:absolute; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; background: var(--pin); border:4px solid var(--raised); box-shadow: 0 0 0 14px rgba(229,54,45,.22); }
+            .origin-pl { position:absolute; font: 500 38px/1.1 var(--font-inter); color: #000; white-space:nowrap; }
+            .origin-wide .da-meta-v { white-space: nowrap; }
+            .origin-pl small { display:block; font: 400 28px/1.3 var(--font-plex); color: #444; }`,
+      body: `
+      <div id="origin-bg" style="position:absolute;inset:0;background:#000"></div>
+      <div id="origin-map" class="da-card" style="left:72px;top:440px;width:${W}px;height:${H}px">
+        <div id="origin-dots"></div>
+        ${pins.map((p, k) => `<div id="origin-pin${k}" class="origin-pin" style="left:${Math.round(p.x * W)}px;top:${Math.round(p.y * H)}px"></div>
+        <div id="origin-pl${k}" class="origin-pl" style="left:${Math.round(p.x * W) + 40}px;top:${Math.round(p.y * H) - 26}px">${p.name}<small>${p.coords}</small></div>`).join('\n        ')}
+        <div style="position:absolute;left:36px;bottom:30px;font:500 40px/1 var(--font-inter);color:#000">${S.region}</div>
+      </div>
+      <div style="position:absolute;left:72px;right:72px;top:812px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:26px">
+        ${meta.map((m, k) => `<div id="origin-m${k}" class="${m.wide ? 'origin-wide' : ''}" style="${m.wide ? 'grid-column:1/3' : ''}"><div class="da-meta-l">${m.label}</div><div class="da-meta-v">${m.value}</div></div>`).join('\n        ')}
+      </div>
+      <div id="origin-src" class="da-micro" style="position:absolute;left:72px;top:1052px">${S.source}</div>`,
+      script: `
+      tl.fromTo("#origin-map", { opacity: 0, y: 160, scale: 1.12 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.05);
+      ${pins.map((p, k) => `tl.fromTo("#origin-pin${k}", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: spring }, ${L(p.t)});
+      tl.fromTo("#origin-pl${k}", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, ${L(p.t + 0.06)});`).join('\n      ')}
+      ${meta.map((m, k) => `tl.fromTo("#origin-m${k}", { opacity: 0, filter: "blur(6px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.45, ease: "expo.out" }, ${L(m.t)});`).join('\n      ')}
+      tl.fromTo("#origin-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.7);
+      `,
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- ANATOMY
+export function anatomy({ ep, win, frag, cueIn }) {
+  const S = ep.scenes.anatomy, L = t => f(t - win.start);
+  const rules = S.rules.map(r => ({ ...r, t: cueIn(r.cue), at: r.annoCue ? cueIn(r.annoCue) : null }));
+  return {
+    ruleTimes: rules.map(r => r.t),
+    html: composition({
+      id: 'anatomy',
+      css: `#anatomy-spec [data-reveal], #anatomy-spec [data-anno], .anatomy-row { opacity: 0; }`,
+      body: `
+      <div id="anatomy-bg" style="position:absolute;inset:0;background:#000"></div>
+      ${rules.map((r, k) => `<div id="anatomy-row${k}" class="da-row anatomy-row" style="top:430px"><span class="da-counter">${k + 1} / ${rules.length}</span><span class="da-label">${r.label}</span></div>`).join('\n      ')}
+      <div id="anatomy-card" class="da-card" style="left:72px;top:520px;width:936px;height:520px">
+        <div id="anatomy-spec" data-layout-ignore style="position:absolute;inset:0">${frag(S.specimen)}</div>
+        <div class="corner">${ep.class}</div>
+      </div>
+      <div id="anatomy-src" class="da-micro" style="position:absolute;left:72px;top:1052px">${S.source}</div>`,
+      script: `
+      tl.fromTo("#anatomy-card", { opacity: 0, y: 160, scale: 1.12 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.05);
+      ${rules.map((r, k) => `
+      tl.fromTo("#anatomy-row${k}", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, ${L(r.t)});
+      ${k < rules.length - 1 ? `tl.fromTo("#anatomy-row${k}", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "power2.in", immediateRender: false }, ${f(L(rules[k + 1].t) - 0.12)});` : ''}
+      tl.fromTo("#anatomy-spec [data-reveal='${r.reveal}']", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: "expo.out" }, ${f(L(r.t) + 0.1)});
+      ${k === 0 ? `tl.fromTo("#anatomy-spec [data-reveal='grid']", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.6, stagger: 0.05, ease: "expo.out" }, ${f(L(r.t) + 0.05)});` : ''}
+      ${r.at != null ? `tl.fromTo("#anatomy-spec [data-anno='${r.reveal}']", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: spring }, ${L(r.at)});` : ''}`).join('')}
+      tl.fromTo("#anatomy-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.7);
+      `,
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- CONTRAST (the invert flip: the site's light theme)
+export function contrast({ ep, win, frag, cueIn }) {
+  const S = ep.scenes.contrast, L = t => f(t - win.start);
+  const dur = win.end - win.start;
+  const l = { card: cueIn(S.left.cue) - 0.9, label: cueIn(S.left.labelCue) };
+  const r = { card: cueIn(S.left.labelCue) + 0.35, label: cueIn(S.right.labelCue) };
+  return {
+    times: { flip: win.start, outFade: win.end - 0.3, l, r },
+    html: composition({
+      id: 'contrast',
+      light: true,
+      body: `
+      <div id="contrast-all" data-layout-allow-overlap style="position:absolute;inset:0">
+        <div style="position:absolute;inset:0;background:#fff"></div>
+        <div class="da-ruler" data-layout-ignore style="top:282px"><div class="mask" data-layout-allow-overflow><div class="ticks" style="left:-180px"></div></div><div class="marker"></div></div>
+        <div class="da-nav" style="top:338px"><span class="dim">${ep.nav.prev}</span><span class="on">${ep.style}</span><span class="dim">${ep.nav.next}</span></div>
+        <div id="contrast-L" class="da-card" style="left:72px;top:470px;width:456px;height:570px;background:#f1efe9"><div data-layout-ignore style="position:absolute;inset:0">${frag(S.left.fragment)}</div>
+          <div class="label"><span id="contrast-Ll" class="da-tag" style="background:#000;color:#fff">${S.left.label}</span></div></div>
+        <div id="contrast-R" class="da-card" style="left:552px;top:470px;width:456px;height:570px;background:#f1efe9"><div data-layout-ignore style="position:absolute;inset:0">${frag(S.right.fragment)}</div>
+          <div class="label"><span id="contrast-Rl" class="da-tag" style="background:#000;color:#fff">${S.right.label}</span></div></div>
+      </div>`,
+      script: `
+      tl.fromTo("#contrast-all", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#contrast-L", { opacity: 0, y: 120, scale: 1.1 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, ${f(Math.max(0.15, L(l.card)))});
+      tl.fromTo("#contrast-Ll", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${L(l.label)});
+      tl.fromTo("#contrast-R", { opacity: 0, y: 120, scale: 1.1 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, ${L(r.card)});
+      tl.fromTo("#contrast-Rl", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${L(r.label)});
+      tl.fromTo("#contrast-all", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, ${f(dur - 0.3)});
+      `,
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- TODAY (+ remake payoff)
+export function today({ ep, win, frag, cueIn, emphTimes }) {
+  const S = ep.scenes.today, L = t => f(t - win.start);
+  const tLive = cueIn(S.live.cue), tEx = cueIn(S.examples.cue), tRem = cueIn(S.remake.cue);
+  return {
+    times: { live: tLive, examples: tEx, remake: tRem },
+    html: composition({
+      id: 'today',
+      css: `#today-cam { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin: 540px 760px; }
+            #today-row2, #today-note { opacity: 0; }`,
+      body: `
+      <div id="today-bg" style="position:absolute;inset:0;background:#000"></div>
+      <div id="today-row" class="da-row" style="top:430px"><span class="da-live"><b></b>${S.live.label}</span></div>
+      <div id="today-row2" class="da-row" style="top:430px"><span class="da-tag">${S.remake.tag}</span></div>
+      <div id="today-ex" class="da-card" style="left:72px;top:520px;width:936px;height:520px;background:#111"><div data-layout-ignore style="position:absolute;inset:0">${frag(S.examples.fragment)}</div></div>
+      <div id="today-cam">
+        <div id="today-rem" class="da-card" style="left:72px;top:500px;width:936px;height:540px"><div data-layout-ignore style="position:absolute;inset:0">${frag(S.remake.fragment)}</div></div>
+      </div>
+      <div id="today-note" class="da-micro" style="position:absolute;left:72px;top:1052px">${S.remake.note}</div>`,
+      script: `
+      tl.fromTo("#today-row", { opacity: 0, scale: 0.7, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${L(tLive)});
+      tl.fromTo("#today-ex", { opacity: 0, y: 160, scale: 1.12 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, ${f(Math.max(0.1, L(tEx) - 0.15))});
+      tl.fromTo("#today-ex [data-draw]", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.6, stagger: 0.05, ease: "expo.out" }, ${f(L(tEx) + 0.3)});
+      tl.fromTo("#today-ex", { opacity: 1, scale: 1, filter: "blur(0px)" }, { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.25, ease: "power3.in", immediateRender: false }, ${f(L(tRem) - 0.1)});
+      tl.fromTo("#today-row", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power2.in", immediateRender: false }, ${f(L(tRem) - 0.1)});
+      tl.fromTo("#today-rem", { opacity: 0, y: 300, scale: 1.5 }, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "expo.out" }, ${L(tRem)});
+      tl.fromTo("#today-row2, #today-note", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, ${f(L(tRem) + 0.3)});
+      tl.set("#today-cam", { scale: 1 }, 0);
+      ${emphTimes.map(t => `tl.set("#today-cam", { scale: 1.035 }, ${L(t)});`).join('\n      ')}
+      `,
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- OUTRO (ruler to the next style, series signature)
+export function outro({ ep, win, cueIn }) {
+  const silent = !!win.silent;
+  const L = t => f(t - win.start);
+  const from = Math.min(ep.span[0], ep.next.year) - 30, to = Math.max(ep.span[1], ep.next.year) + 30;
+  const yr = yearRuler('outro-yr', { top: 700, from, to, center: ep.next.year, span: [ep.next.year, ep.next.year] });
+  const startYear = Math.round((ep.span[0] + ep.span[1]) / 2 - 0.5);
+  const tNext = silent ? win.start + 0.35 : cueIn(ep.scenes.outro.cues.next);
+  const tStyle = silent ? win.start + 0.6 : cueIn(ep.scenes.outro.cues.style);
+  return {
+    ruler: { start: win.start + 0.1, dur: 0.9, from: startYear, to: ep.next.year },
+    times: { next: tNext, style: tStyle },
+    html: composition({
+      id: 'outro',
+      body: `
+      <div id="outro-bg" style="position:absolute;inset:0;background:#000"></div>
+      ${seriesRow('outro', ep.no)}
+      <div id="outro-next" style="position:absolute;left:0;right:0;top:450px;text-align:center;font:400 40px/1 var(--font-plex);color:var(--muted)">Next</div>
+      <div id="outro-style" style="position:absolute;left:0;right:0;top:510px;text-align:center;font:600 84px/1 var(--font-inter);letter-spacing:-.026em">${ep.next.style}</div>
+      <div id="outro-year" style="position:absolute;left:0;right:0;top:622px;text-align:center;font:500 34px/1 var(--font-plex)">${ep.next.year}</div>
+      ${yr.html}
+      <div id="outro-badges" class="da-row center" style="top:860px"><span class="da-badge"><i>${ep.next.class}</i>${CLASS_NAMES[ep.next.class]}</span><span class="da-tag">${ep.next.tag}</span></div>
+      <div id="outro-mark" style="position:absolute;left:0;right:0;top:940px;text-align:center">${mark(72)}</div>
+      <div id="outro-sig" class="da-black" style="position:absolute;left:0;right:0;top:1030px;text-align:center;font-size:136px;line-height:.9;white-space:nowrap">Design Archive</div>
+      <div id="outro-by" class="da-row center" style="top:1180px"><span class="da-tag">by Chilldesign</span><span class="da-tag">chilldesign.net</span></div>`,
+      script: `
+      tl.fromTo("#outro-series", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.05);
+      tl.fromTo("#outro-yr-track", { x: ${yr.offset(startYear)} }, { x: ${yr.offset(ep.next.year)}, duration: 0.9, ease: spring }, 0.1);
+      tl.fromTo("#outro-next", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, ${L(tNext)});
+      tl.fromTo("#outro-style", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.65, ease: spring }, ${L(tStyle)});
+      tl.fromTo("#outro-year", { opacity: 0 }, { opacity: 1, duration: 0.3 }, ${f(L(tStyle) + 0.1)});
+      tl.fromTo("#outro-badges", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${f(L(tStyle) + 0.2)});
+      tl.fromTo("#outro-mark", { opacity: 0, rotation: -90, scale: 0.4 }, { opacity: 1, rotation: 0, scale: 1, duration: 0.9, ease: spring }, ${f(L(tStyle) + 0.5)});
+      tl.fromTo("#outro-sig", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.65, ease: spring }, ${f(L(tStyle) + 0.7)});
+      tl.fromTo("#outro-by", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, ${f(L(tStyle) + 0.95)});
+      `,
+    }),
+  };
+}
+
+// ---------------------------------------------------------------- CAPTIONS (one host on the captions track)
+export function captions({ groups }) {
+  const g = groups.map((grp, k) => {
+    const cls = `da-cap${grp.big ? ' big' : ''}${grp.light ? ' da-light' : ''}`;
+    const words = grp.words.map((w, j) => `<span id="cap${k}w${j}" class="w${w.emph ? ' em' : ''}">${w.text}</span>`).join(' ');
+    return `<div id="cap${k}" class="${cls}" style="${grp.immediate ? '' : 'opacity:0;visibility:hidden'}">${words}</div>`;
+  }).join('\n        ');
+  const s = groups.map((grp, k) => {
+    const ink = grp.light ? '#000' : '#fff', bg = grp.light ? '#fff' : '#000', up = grp.light ? '#b5b5b5' : '#5c5c5c';
+    const lines = grp.immediate ? [] : [
+      `tl.set("#cap${k}", { visibility: "visible" }, ${f(grp.open)});`,
+      `tl.fromTo("#cap${k}", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, ${f(grp.open)});`,
+    ];
+    grp.words.forEach((w, j) => {
+      lines.push(`tl.fromTo("#cap${k}w${j}", { color: "${up}" }, { color: "${w.emph ? bg : ink}", duration: 0.08, ease: "none" }, ${f(w.start)});`);
+      if (w.emph) {
+        lines.push(`tl.fromTo("#cap${k}w${j}", { backgroundColor: "rgba(0,0,0,0)", scale: 0.94 }, { backgroundColor: "${ink}", scale: 1, duration: 0.35, ease: "expo.out" }, ${f(w.start)});`);
+      }
+    });
+    lines.push(`tl.fromTo("#cap${k}", { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "power2.in", immediateRender: false }, ${f(grp.close - 0.12)});`);
+    lines.push(`tl.set("#cap${k}", { opacity: 0, visibility: "hidden" }, ${f(grp.close)});`);
+    return lines.join('\n      ');
+  }).join('\n      ');
+  return composition({
+    id: 'captions',
+    body: `
+      <div class="da-caps">
+        ${g}
+      </div>`,
+    script: s,
+  });
+}

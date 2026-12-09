@@ -1,0 +1,207 @@
+{
+  "id": "002-swiss-style",
+  "no": "002",
+  "status": "pilot — template test; full fact sheet follows in phase 3",
+  "style": "Swiss Style",
+  "aka": "International Typographic Style",
+  "class": "M",
+  "span": [
+    1950,
+    1965
+  ],
+  "spanLabel": "1950s – 60s",
+  "tags": [
+    "Switzerland",
+    "Zurich · Basel"
+  ],
+  "nav": {
+    "prev": "Frutiger Aero",
+    "next": "Memphis"
+  },
+  "next": {
+    "style": "Memphis Design",
+    "year": 1981,
+    "class": "M",
+    "tag": "Milan"
+  },
+  "voice": {
+    "candidates": {
+      "A": {
+        "name": "Weston Doyle King",
+        "voiceId": 1289,
+        "model": "eleven_v4"
+      },
+      "C": {
+        "name": "Nash Clements Horne",
+        "voiceId": 1109,
+        "model": "eleven_v4"
+      }
+    },
+    "default": "C"
+  },
+  "pronunciation": {
+    "Müller-Brockmann": "/ˈmʏlɐ ˈbrɔkman/",
+    "Akzidenz-Grotesk": "/ˌæktsɪˈdɛnts ɡroʊˈtɛsk/"
+  },
+  "script": [
+    {
+      "scene": "hook",
+      "vo": "[curious]",
+      "text": "You’ve seen this layout a *thousand* times. You just never knew its name..."
+    },
+    {
+      "scene": "ident",
+      "text": "This is Swiss Style. Also called the International Typographic Style."
+    },
+    {
+      "scene": "origin",
+      "text": "It took shape in 1950s Switzerland, in Zurich and Basel, with designers like Josef Müller-Brockmann. The goal: *clear,* objective communication."
+    },
+    {
+      "scene": "anatomy",
+      "text": "Rule one: a strict *grid.* Everything locks to columns. Rule two: clean sans-serif type, like Akzidenz-Grotesk, set *flush left.* Rule three: asymmetric layouts, with lots of *white space.*"
+    },
+    {
+      "scene": "contrast",
+      "text": "People call it minimal. But it’s not about less. It’s about *order.*",
+      "voAfter": "[pause 0.6s]"
+    },
+    {
+      "scene": "today",
+      "text": "And it never left. Today’s interfaces and brand systems still run on grids like these.",
+      "voAfter": "[pause 0.4s]"
+    },
+    {
+      "scene": "today",
+      "text": "Here’s a Chilldesign remake. Same rules. Today’s *match day.*"
+    },
+    {
+      "scene": "outro",
+      "text": "Next on Design Archive: Memphis."
+    }
+  ],
+  "scenes": {
+    "hook": {
+      "specimen": "specimen.html"
+    },
+    "ident": {
+      "cues": {
+        "title1": "Swiss",
+        "title2": "Style.",
+        "aka": "Also",
+        "aka1": "International",
+        "aka2": "Typographic",
+        "aka3": "Style."
+      }
+    },
+    "origin": {
+      "pins": [
+        {
+          "name": "Zurich",
+          "coords": "47.37° N, 8.54° E",
+          "x": 0.66,
+          "y": 0.62,
+          "cue": "Zurich"
+        },
+        {
+          "name": "Basel",
+          "coords": "47.56° N, 7.59° E",
+          "x": 0.35,
+          "y": 0.36,
+          "cue": "Basel,"
+        }
+      ],
+      "region": "Switzerland",
+      "meta": [
+        {
+          "label": "Era",
+          "value": "1950s – 1960s",
+          "cue": "1950s"
+        },
+        {
+          "label": "Origin",
+          "value": "Zurich & Basel",
+          "cue": "Zurich"
+        },
+        {
+          "label": "Key figures",
+          "value": "Müller-Brockmann · Hofmann · Ruder",
+          "cue": "Josef",
+          "wide": true
+        }
+      ],
+      "source": "Ref — Meggs & Purvis, Meggs’ History of Graphic Design"
+    },
+    "anatomy": {
+      "specimen": "specimen.html",
+      "rules": [
+        {
+          "cue": "Rule one:",
+          "label": "A strict grid",
+          "reveal": "rule1",
+          "annoCue": "grid."
+        },
+        {
+          "cue": "Rule two:",
+          "label": "Clean sans-serif type",
+          "reveal": "rule2",
+          "annoCue": "flush"
+        },
+        {
+          "cue": "Rule three:",
+          "label": "Asymmetry & white space",
+          "reveal": "rule3",
+          "annoCue": "white"
+        }
+      ],
+      "source": "Ref — Müller-Brockmann, Grid Systems, 1981 · type shown: Archivo"
+    },
+    "contrast": {
+      "left": {
+        "label": "Less",
+        "fragment": "contrast-left.html",
+        "cue": "minimal.",
+        "labelCue": "less."
+      },
+      "right": {
+        "label": "Order",
+        "fragment": "contrast-right.html",
+        "cue": "order.",
+        "labelCue": "order."
+      }
+    },
+    "today": {
+      "live": {
+        "label": "Still in use",
+        "cue": "never"
+      },
+      "examples": {
+        "fragment": "today-ui.html",
+        "cue": "interfaces"
+      },
+      "remake": {
+        "fragment": "remake.html",
+        "cue": "Here’s",
+        "tag": "Remake — Chilldesign",
+        "note": "Fictional teams — concept remake"
+      }
+    },
+    "outro": {
+      "cues": {
+        "next": "Next",
+        "style": "Memphis."
+      }
+    }
+  },
+  "music": {
+    "file": "music.mp3",
+    "underVoice": 0.12,
+    "tail": 0.32
+  },
+  "tail": 3.0,
+  "caption": "Swiss Style, aka the International Typographic Style: grid, sans-serif type, flush left, white space. Design Archive Nº 002.\n\nSources: Meggs & Purvis, Meggs’ History of Graphic Design; J. Müller-Brockmann, Grid Systems in Graphic Design (1981).\n\nVoiceover: AI. Remake uses fictional teams.",
+  "cover": {
+    "specimen": "specimen.html",
+    "align": "xMinYMid"
+  }
+}

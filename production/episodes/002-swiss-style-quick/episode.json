@@ -1,0 +1,173 @@
+{
+  "id": "002-swiss-style-quick",
+  "no": "002",
+  "format": "Quick (≈30 s)",
+  "status": "rendered from the voice-test recordings; full 55 s cut = episodes/002-swiss-style",
+  "style": "Swiss Style",
+  "aka": "International Typographic Style",
+  "class": "M",
+  "span": [
+    1950,
+    1965
+  ],
+  "spanLabel": "1950s – 60s",
+  "tags": [
+    "Switzerland",
+    "Zurich · Basel"
+  ],
+  "nav": {
+    "prev": "Frutiger Aero",
+    "next": "Memphis"
+  },
+  "next": {
+    "style": "Memphis Design",
+    "year": 1981,
+    "class": "M",
+    "tag": "Milan"
+  },
+  "fragmentsDir": "../002-swiss-style/fragments",
+  "voice": {
+    "candidates": {
+      "A": {
+        "name": "Weston Doyle King",
+        "voiceId": 1289,
+        "model": "eleven_v4"
+      },
+      "C": {
+        "name": "Nash Clements Horne",
+        "voiceId": 1109,
+        "model": "eleven_v4"
+      }
+    },
+    "default": "C"
+  },
+  "pronunciation": {
+    "Müller-Brockmann": "/ˈmʏlɐ ˈbrɔkman/",
+    "Akzidenz-Grotesk": "/ˌæktsɪˈdɛnts ɡroʊˈtɛsk/"
+  },
+  "script": [
+    {
+      "scene": "hook",
+      "vo": "[curious]",
+      "text": "You’ve seen this layout a *thousand* times. You just never knew its name..."
+    },
+    {
+      "scene": "ident",
+      "text": "This is Swiss Style, also called the International Typographic Style."
+    },
+    {
+      "scene": "origin",
+      "text": "In the 1950s, designers in Zurich and Basel, like Josef Müller-Brockmann,"
+    },
+    {
+      "scene": "anatomy",
+      "text": "built everything on a strict *grid.* Clean sans-serif type, like Akzidenz-Grotesk. Asymmetric layouts. Objective photography."
+    },
+    {
+      "scene": "contrast",
+      "vo": "[pause 0.5s]",
+      "text": "No decoration. Just *clarity.*"
+    }
+  ],
+  "scenes": {
+    "hook": {
+      "specimen": "specimen.html"
+    },
+    "ident": {
+      "cues": {
+        "title1": "Swiss",
+        "title2": "Style,",
+        "aka": "also",
+        "aka1": "International",
+        "aka2": "Typographic",
+        "aka3": "Style."
+      }
+    },
+    "origin": {
+      "pins": [
+        {
+          "name": "Zurich",
+          "coords": "47.37° N, 8.54° E",
+          "x": 0.66,
+          "y": 0.62,
+          "cue": "Zurich"
+        },
+        {
+          "name": "Basel",
+          "coords": "47.56° N, 7.59° E",
+          "x": 0.35,
+          "y": 0.36,
+          "cue": "Basel,"
+        }
+      ],
+      "region": "Switzerland",
+      "meta": [
+        {
+          "label": "Era",
+          "value": "1950s – 1960s",
+          "cue": "1950s,"
+        },
+        {
+          "label": "Origin",
+          "value": "Zurich & Basel",
+          "cue": "Zurich"
+        },
+        {
+          "label": "Key figures",
+          "value": "Müller-Brockmann · Hofmann · Ruder",
+          "cue": "designers",
+          "wide": true
+        }
+      ],
+      "source": "Ref — Meggs & Purvis, Meggs’ History of Graphic Design"
+    },
+    "anatomy": {
+      "specimen": "specimen.html",
+      "rules": [
+        {
+          "cue": "built",
+          "label": "A strict grid",
+          "reveal": "rule1",
+          "annoCue": "grid."
+        },
+        {
+          "cue": "Clean",
+          "label": "Clean sans-serif type",
+          "reveal": "rule2",
+          "annoCue": "Akzidenz-Grotesk."
+        },
+        {
+          "cue": "Asymmetric",
+          "label": "Asymmetric layouts",
+          "reveal": "rule3",
+          "annoCue": "layouts."
+        }
+      ],
+      "source": "Ref — Müller-Brockmann, Grid Systems, 1981 · type shown: Archivo"
+    },
+    "contrast": {
+      "left": {
+        "label": "Decoration",
+        "fragment": "contrast-left.html",
+        "cue": "No",
+        "labelCue": "decoration."
+      },
+      "right": {
+        "label": "Clarity",
+        "fragment": "contrast-right.html",
+        "cue": "clarity.",
+        "labelCue": "clarity."
+      }
+    },
+    "outro": {
+      "silent": true,
+      "duration": 4.2
+    }
+  },
+  "music": null,
+  "caption": "Swiss Style, aka the International Typographic Style: a strict grid, clean sans-serif type, asymmetric layouts, objective photography. Design Archive Nº 002.\n\nSources: Meggs & Purvis, Meggs’ History of Graphic Design; J. Müller-Brockmann, Grid Systems in Graphic Design (1981).\n\nVoiceover: AI.",
+  "cover": {
+    "specimen": "specimen.html",
+    "align": "xMinYMid"
+  }
+}

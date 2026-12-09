@@ -70,8 +70,16 @@ Všechny zdroje použité ve strategii. U každého je poznamenáno, co z něj v
 - [Zemith — Magnific pricing](https://www.zemith.com/en/learn/magnific-pricing): novější řada plánů (Premium / Plus / Pro), neověřeno
 
 ### Kontrola kolizí názvů (web, bez Instagramu)
-- „Style Index“, „Style Codex“, „Design Lexicon“, „Style Atlas“: žádná přesná shoda jako série o designu; nejbližší „Codex“ = [design system Wikimedie](https://doc.wikimedia.org/codex/latest/style-guide/overview.html)
+- „Style Index“, „Style Codex“, „Design Lexicon“, „Style Atlas“ (kandidáti; finální název je **Design Archive**): žádná přesná shoda jako série o designu; nejbližší „Codex“ = [design system Wikimedie](https://doc.wikimedia.org/codex/latest/style-guide/overview.html)
 - Obecné přehledy stylů pro kontext: [Kittl — graphic design styles name guide](https://kittl.com/article/graphic-design-styles-name-guide), [Noun Project — 17 Graphic Design Styles](https://blog.thenounproject.com/graphic-design-styles/)
 
 ### Značka
 - `https://chilldesign.net/favicon.svg` a `site.webmanifest`: čtyřcípá hvězda, název „Chill Design“
+
+## Doplněno 9. 12. 2026 (2) — HyperFrames a černý rám
+
+- [HyperFrames — oficiální repozitář (HeyGen)](https://github.com/heygen-com/hyperframes) a [hyperframes.heygen.com](https://hyperframes.heygen.com/): HTML → MP4, headless Chrome + FFmpeg
+- npm balíček `hyperframes@0.10.28` (Node ≥ 22.19); přibalená dokumentace a skill (`dist/docs`, `dist/skills/hyperframes`): kontrakt kompozic, titulky, vertikální video, zvuk, render
+- Bezpečná zóna Instagram Reels v `hyperframes check`: text v pásmu 14–65 % výšky a 6–94 % šířky (y 269–1248, x 65–1015 na 1080×1920)
+- Černý režim webu: inline CSS chilldesign.net, `html[data-invert] { filter: invert(1) }`, akcenty předinvertované (`#ED5FED`, `#1AC9D2`)
+- Magnific: generování zablokováno kvůli nezaplacené platbě předplatného (odpověď API, 9. 12. 2026); nic nebylo strženo

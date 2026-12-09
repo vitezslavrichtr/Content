@@ -3,6 +3,42 @@
 > **Stav:** podklad k rozhodnutí · 9. 12. 2026
 > Všechna čísla v tomto dokumentu jsou **změřená nebo spočítaná přímo na tvém Magnific účtu** (generování, časy slov, simulace cen), ne odhadnutá z webu.
 
+> **Aktualizace 9. 12. 2026 (v2):** výroba přešla na **HyperFrames** a hlasy A i C zůstávají kandidáty. Níže jsou upravené počty; původní text dokumentu platí, pokud tu není řečeno jinak.
+
+## v2 — co se změnilo
+
+### Workflow: s HyperFrames se tvůj čas zkrátí
+
+Scény, animace, titulky, zvuky i export generuje pipeline z dat epizody (`production/`). **Animace v After Effects a finalizace v Premiere tak odpadají** (dřív 4–5 h na epizodu).
+
+| Krok | Kdo | Tvůj čas (plná epizoda) | Tvůj čas (Quick) |
+|---|---|---|---|
+| Schválení researche a scénáře | ty | 0,5 h | 0,3 h |
+| Grafika vzorku podle kontraktu (`specimen.html` z Illustratoru/Figmy) | ty | 2–3 h | 1,5–2 h |
+| Kontrast + „today“ grafika | ty | 0,5–1 h | 0,5 h |
+| Remake | ty | 1,5–2 h | — |
+| Kontrola MP4, výběr hlasu, publikace + štítek AI | ty | 0,5 h | 0,3 h |
+| Research, scénář, VO A+C, časy slov, build, check, render, cover, popisek | Claude | — | — |
+| **Celkem tvůj čas** | | **≈ 5–7 h** | **≈ 2,5–3 h** |
+
+**Doporučené tempo při 5–8 h týdně:** střídat **plnou epizodu a Quick epizodu po týdnech** (průměr ~4–5 h týdně), nebo jednu plnou epizodu týdně, pokud ti grafika vzorku půjde rychleji. Pevná týdenní plná epizoda je na horní hraně rozpočtu; první 2–3 epizody ukážou realitu.
+
+### Kredity: dokud nevybereš hlas, generujeme oba
+
+| Položka | Kredity |
+|---|---|
+| Voiceover plné epizody (761 znaků) | ~156 za hlas → **~312 za A + C** |
+| Voiceover Quick (~400 znaků) | ~82 za hlas → ~164 za A + C |
+| Opravy (pickups) | ~20 za větu a hlas |
+| Hudební podkres (Lyria, volitelný) | 80 |
+| Zvukový kit | už hotový (40, utraceno) |
+
+Po výběru hlasu se náklady na voiceover vrátí na polovinu (~156 za plnou epizodu). Essential (8 000 kr./měsíc) stále stačí s velkou rezervou.
+
+### ⚠️ Magnific je teď zablokovaný
+
+Při pokusu o voiceover plné epizody vrátil Magnific: *poslední platba předplatného se nezdařila* a nic se nespustí, dokud se neopraví. **Nic nebylo strženo.** Proto je zatím finálně vyrenderovaná Quick verze (z hlasových ukázek, které už jsme měli); plná 55s verze čeká jen na voiceover.
+
 ---
 
 ## 1. Test hlasů (Magnific / ElevenLabs v4)

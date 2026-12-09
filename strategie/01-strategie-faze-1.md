@@ -3,6 +3,7 @@
 > **Stav:** návrh k odsouhlasení · 9. 12. 2026
 > **Co tu je:** analýza inspirace, analýza tvého webu (shrnutí; detail v [02-audit-vizualni-identity-webu.md](02-audit-vizualni-identity-webu.md)), koncept série, délka a struktura epizod, vizuální a motion systém, AI voiceover, nástroje a plán publikování.
 > **Co tu záměrně není:** scénáře a hotové grafiky. Přijdou až po odsouhlasení konceptu (fáze 2–3).
+> **Aktualizace 9. 12. 2026 (2):** finální název **Design Archive**, **černý rám** podle invert režimu webu, výroba videí v **HyperFrames** (místo After Effects/Premiere), anglické vypálené titulky, hlasy A a C jako kandidáti. Platí [03-creative-direction.md](03-creative-direction.md) a [`production/README.md`](../production/README.md).
 > **Aktualizace 9. 12. 2026:** některé body upřesnil další krok. Platí [03-creative-direction.md](03-creative-direction.md) (sekce 6 „Co se mění“) a [04-hlas-kredity-workflow.md](04-hlas-kredity-workflow.md): frekvence 1 epizoda za 2 týdny, naměřené tempo hlasu ~120 slov/min, sezóna 1 = 6 dílů, logo-hvězda jako prvek značky.
 > U každého faktu rozlišuji: ✅ **ověřeno** (zdroj v [zdroje.md](zdroje.md)) · 🔎 **k ověření** (pracovní údaj, ověříme ve fázi 3).
 
@@ -79,7 +80,7 @@ Pravidlo: **rám nikdy nepřebírá barvy ani efekty stylu.** Acid epizoda můž
 
 | Návrh | Pro | Proti |
 |---|---|---|
-| **Style Index** *(doporučuji)* | Jasný, dobře vyhledatelný, archivní (navazuje na Archive na webu), funguje s číslováním „Nº 001“ | Obecnější, může existovat jinde (ověřit dostupnost) |
+| **Style Index** *(doporučuji; rozhodnuto jinak: finální název je **Design Archive**)* | Jasný, dobře vyhledatelný, archivní (navazuje na Archive na webu), funguje s číslováním „Nº 001“ | Obecnější, může existovat jinde (ověřit dostupnost) |
 | **Specimen** | Designérský termín (type specimen), elegantní, krásný v blackletteru | Laikovi méně srozumitelný |
 | **Field Guide** | Srozumitelný, „průvodce“ | Používaný formát, méně vlastní |
 
@@ -529,7 +530,7 @@ Pozn.: integrace Asana, Atlassian, Linear, Slack a Intercom se v této session n
 1. **Jazyk:** angličtina (doporučuji: globální dosah, web je anglicky, 451 anglických hlasů oproti 3 českým, tvoji klienti jsou mezinárodní), čeština (menší konkurence, ale menší trh), nebo angličtina s českými titulky?
 2. **Instagram účet:** jaký je tvůj handle, kolik má sledujících a je to Creator, nebo Business účet? Používáš ho teď na portfolio?
 3. **Hlas:** audice katalogových hlasů, nebo klon tvého vlastního hlasu (jednorázová nahrávka 2–3 min)?
-4. **Název série:** Style Index / Specimen / Field Guide / vlastní návrh?
+4. **Název série:** Style Index / Specimen / Field Guide / vlastní návrh? → **rozhodnuto: Design Archive**
 5. **Časový rozpočet:** kolik hodin týdně reálně můžeš věnovat výrobě?
 6. **Magnific:** kolik kreditů ti plán měsíčně dobíjí?
 7. **Winterton:** můžeš poslat 2–3 jeho epizody (screen recording) pro měření tempa? (Volitelné.)

@@ -1,62 +1,52 @@
-/* Style Index — frame system for 1080×1920 Reels.
+/* Design Archive — concept frame system for 1080×1920 Reels (production lives in /production).
    Tokens come from chilldesign.net (:root) scaled ×2.77 for phone viewing.
    See strategie/02-audit-vizualni-identity-webu.md for the source values. */
 
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Manufacturing+Consent&family=Archivo:wght@500;700;800;900&family=Anton&family=Special+Elite&family=Michroma&family=Nunito:wght@600;800&family=UnifrakturMaguntia&display=block");
 
 :root {
-  /* frame — light */
-  --ink: #000;
-  --surface: #fff;
-  --ink-raised: #333;
-  --ink-muted: #767676;
-  --ink-soft: #656565;
-  --tick: #9a9a9a;
-  --pill: #e8e8e8;
-  --marker: #e6e6e6;
-  --glass: rgba(165, 165, 165, .2);
-  --button-glass: rgba(205, 205, 205, .5);
-  --hairline: rgba(204, 201, 201, .5);
-  --card-edge: rgba(0, 0, 0, .04);
+  /* Design Archive frame = chilldesign.net invert mode (filter: invert(1)): neutrals inverted, accents keep their hue */
+  --ink: #fff;
+  --surface: #000;
+  --ink-raised: #ccc;
+  --ink-muted: #898989;
+  --ink-soft: #9a9a9a;
+  --tick: #656565;
+  --pill: #171717;
+  --marker: #191919;
+  --glass: rgba(90, 90, 90, .2);
+  --button-glass: rgba(50, 50, 50, .5);
+  --hairline: rgba(51, 54, 54, .5);
+  --card-edge: rgba(255, 255, 255, .06);
   --live: #12a012;
-  --live-tint: rgba(18, 160, 18, .1);
+  --live-tint: rgba(18, 160, 18, .16);
   --pin: #e5362d;
 
   /* scaled geometry (web px × 2.77) */
-  --m: 64px;                 /* side margin */
-  --r-card: 66px;            /* 24px */
-  --r-tag: 14px;             /* 5px */
-  --r-marker: 22px;          /* 8px */
-  --fs-label: 39px;          /* 14px */
-  --fs-text: 44px;           /* 16px */
+  --m: 72px;
+  --r-card: 66px;
+  --r-tag: 14px;
+  --r-marker: 22px;
+  --fs-label: 39px;
+  --fs-text: 44px;
   --fs-micro: 29px;
   --fs-caption: 60px;
-  --fs-statement: 84px;
+  --fs-statement: 80px;
 
   --font-inter: "Inter", system-ui, sans-serif;
   --font-plex: "IBM Plex Sans", system-ui, sans-serif;
   --font-black: "Manufacturing Consent", "UnifrakturMaguntia", serif;
 }
 
-.invert {
-  --ink: #fff;
-  --surface: #000;
-  --ink-raised: #1d1d1d;
-  --ink-muted: #8a8a8a;
-  --ink-soft: #9a9a9a;
-  --tick: #5c5c5c;
-  --pill: #1f1f1f;
-  --marker: #222;
-  --glass: rgba(120, 120, 120, .28);
-  --hairline: rgba(80, 80, 80, .6);
-  --card-edge: rgba(255, 255, 255, .06);
-  --live: #ed5fed;
-  --live-tint: rgba(237, 95, 237, .14);
-  --pin: #1ac9d2;
+/* the site's light theme, used only for the "invert flip" beat */
+.light {
+  --ink: #000; --surface: #fff; --ink-raised: #333; --ink-muted: #767676; --ink-soft: #656565; --tick: #9a9a9a;
+  --pill: #e8e8e8; --marker: #e6e6e6; --glass: rgba(165, 165, 165, .2); --button-glass: rgba(205, 205, 205, .5);
+  --hairline: rgba(204, 201, 201, .5); --card-edge: rgba(0, 0, 0, .04); --live-tint: rgba(18, 160, 18, .1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: #d9d9d9; }
+html, body { background: #2a2a2a; }
 body { font-family: var(--font-inter); -webkit-font-smoothing: antialiased; }
 
 .frame {
