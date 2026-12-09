@@ -1,7 +1,7 @@
 {
   "file": "DA-002-swiss-style-quick_voice-C_review-overlay.mp4",
-  "sizeMB": 4.4,
-  "duration": 33.9,
+  "sizeMB": 4.3,
+  "duration": 31.5,
   "video": {
     "codec": "h264",
     "profile": "Constrained Baseline",
@@ -15,7 +15,7 @@
     "codec": "aac",
     "sample_rate": 48000,
     "channels": 2,
-    "bitrateKbps": 217
+    "bitrateKbps": 228
   },
   "loudness": {
     "integratedLUFS": -14,
@@ -23,19 +23,20 @@
   },
   "instagramReady": true,
   "fails": [],
-  "renderSeconds": 95,
+  "renderSeconds": 84,
   "voice": "C",
   "check": {
     "errors": 0,
     "warnings": [],
     "accepted": [
-      "layout:outside_safe_zone #captions (Figma caption position y 1564)"
+      "layout:outside_safe_zone #captions (Figma caption position y 1564)",
+      "craft:line_unread #contrast-R > div:nth-of-type(2) (ends on the finale montage; closing caption held to the cut)"
     ]
   },
   "build": {
     "episode": "002-swiss-style-quick",
     "voice": "C",
-    "total": 33.797,
+    "total": 31.417,
     "voiceEnd": 29.147,
     "wpm": 109,
     "scenes": [
@@ -67,16 +68,16 @@
       {
         "id": "contrast",
         "start": 26.64,
-        "end": 29.597
+        "end": 29.497
       },
       {
-        "id": "outro",
-        "start": 29.597,
-        "end": 33.797
+        "id": "finale",
+        "start": 29.497,
+        "end": 31.417
       }
     ],
     "captionGroups": 19,
-    "sfx": 24,
+    "sfx": 25,
     "music": false,
     "warnings": []
   }

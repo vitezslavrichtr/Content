@@ -1,7 +1,7 @@
 {
   "file": "DA-002-swiss-style-quick_voice-A.mp4",
-  "sizeMB": 5.6,
-  "duration": 34.7,
+  "sizeMB": 5.8,
+  "duration": 32.4,
   "video": {
     "codec": "h264",
     "profile": "High",
@@ -9,13 +9,13 @@
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "bitrateMbps": 1.1
+    "bitrateMbps": 1.3
   },
   "audio": {
     "codec": "aac",
     "sample_rate": 48000,
     "channels": 2,
-    "bitrateKbps": 215
+    "bitrateKbps": 225
   },
   "loudness": {
     "integratedLUFS": -14.1,
@@ -29,13 +29,14 @@
     "errors": 0,
     "warnings": [],
     "accepted": [
-      "layout:outside_safe_zone #captions (Figma caption position y 1564)"
+      "layout:outside_safe_zone #captions (Figma caption position y 1564)",
+      "craft:line_unread #contrast-R > div:nth-of-type(2) (ends on the finale montage; closing caption held to the cut)"
     ]
   },
   "build": {
     "episode": "002-swiss-style-quick",
     "voice": "A",
-    "total": 34.65,
+    "total": 32.27,
     "voiceEnd": 30,
     "wpm": 106,
     "scenes": [
@@ -67,16 +68,16 @@
       {
         "id": "contrast",
         "start": 27.36,
-        "end": 30.45
+        "end": 30.35
       },
       {
-        "id": "outro",
-        "start": 30.45,
-        "end": 34.65
+        "id": "finale",
+        "start": 30.35,
+        "end": 32.27
       }
     ],
     "captionGroups": 18,
-    "sfx": 24,
+    "sfx": 25,
     "music": false,
     "warnings": []
   }
