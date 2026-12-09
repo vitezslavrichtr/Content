@@ -23,19 +23,19 @@ const SFX = {
   click: { hit: 0.035, len: 0.3, file: 'click-norm' },
 };
 
-// Caption width with the real fonts (Inter wght 600; emphasised words in the blackletter at 1.3 em, no tracking),
+// Caption width with the real font (Inter wght 600; emphasised words wght 800),
 // so a line never leaves the frame.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-let _inter, _black;
+let _inter, _heavy;
 function captionWidth(words, size = 57.306, tracking = -1.7192) {
   try {
     const fontkit = require('fontkit');
     if (!_inter) { _inter = fontkit.openSync(path.join(TEMPLATE, 'assets/fonts/Inter-latin.woff2')); _inter = _inter.getVariation ? _inter.getVariation({ wght: 600 }) : _inter; }
-    if (!_black) _black = fontkit.openSync(path.join(TEMPLATE, 'assets/fonts/ManufacturingConsent-latin.woff2'));
+    if (!_heavy) _heavy = fontkit.openSync(path.join(TEMPLATE, 'assets/fonts/Inter-latin.woff2')).getVariation({ wght: 800 });
     const inter = t => _inter.layout(t).advanceWidth * size / _inter.unitsPerEm + tracking * [...t].length;
-    const black = t => _black.layout(t).advanceWidth * size * 1.3 / _black.unitsPerEm;
-    return words.reduce((a, w, k) => a + (w.emph ? black(w.text) : inter(w.text)) + (k ? inter(' ') : 0), 0) + 2 * 12.627;
+    const heavy = t => _heavy.layout(t).advanceWidth * size / _heavy.unitsPerEm + tracking * [...t].length;
+    return words.reduce((a, w, k) => a + (w.emph ? heavy(w.text) : inter(w.text)) + (k ? inter(' ') : 0), 0) + 2 * 12.627;
   } catch (e) { const t = words.map(w => w.text).join(' '); return [...t].length * 29.5 + 25; }
 }
 
@@ -107,7 +107,6 @@ export function build(epDir, voice, { overlay = false } = {}) {
     return out.slice(0, 4); };
   if (hookItems) hookItems.filter(it => !it.t0).forEach(it => add('click', it.t, 0.32));
   if (INTRO) add('click', W.intro.start + 0.72, 0.42);
-  add('swish', W.ident.start, 0.22);
   decadeTicks(ident.rulerStart, ident.rulerDur, ident.startYear, ident.center).forEach((t, k) => add('tick', t, f(Math.max(0.08, 0.22 - k * 0.025))));
   add('thump', identCues.title1, 0.5);
   ident.badgeTimes.forEach(t => add('pop', t, 0.14));
@@ -142,7 +141,7 @@ export function build(epDir, voice, { overlay = false } = {}) {
 
   const Z = { hook: 10, intro: 11, ident: 12, origin: 13, anatomy: 14, today: 15, contrast: 40, finale: 41 };
   // a scene stays under the next one only while that one transitions in over it
-  const OVERLAP = { ident: 0.45, contrast: 0.32 };
+  const OVERLAP = { contrast: 0.32 };
   const host = (id, start, dur, lane, z, kind = 'graphics') =>
     `      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${f(start)}" data-duration="${f(dur)}" data-track-index="${lane}" data-track-kind="${kind}" data-width="1080" data-height="1920" style="z-index:${z}"></div>`;
   const hosts = wins.map((w, k) => host(w.id, w.start, w.end - w.start + (k < wins.length - 1 ? (OVERLAP[wins[k + 1].id] || 0) : 0), 1 + (k % 2), Z[w.id]));
@@ -232,9 +231,9 @@ ${da}
     <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline>
       <div id="cover-frame" class="da" style="position:absolute;inset:0;background:#000">
         <div style="position:absolute;left:72px;right:72px;top:262px;display:flex;justify-content:space-between;font:500 36px/1 var(--font-plex)"><span>Nº ${ep.no}</span><span style="color:var(--muted)">${S.mark(30)}&nbsp; Design Archive</span></div>
-        <div class="da-card" style="left:72px;top:360px;width:936px;height:700px"><div id="cover-spec" data-layout-ignore style="position:absolute;inset:0">${spec}</div><div class="corner">${ep.class}</div></div>
+        <div class="da-card" style="left:72px;top:360px;width:936px;height:700px"><div id="cover-spec" data-layout-ignore style="position:absolute;inset:0">${spec}</div></div>
         <div class="da-black" style="position:absolute;left:72px;right:40px;top:1140px;font-size:${two ? 156 : 190}px;line-height:.84">${two ? ep.style.replace(' ', '<br>') : ep.style}</div>
-        <div class="da-row" style="top:1440px"><span class="da-badge"><i>${ep.class}</i>${S.CLASS_NAMES[ep.class]}</span><span class="da-tag">${ep.spanLabel}</span></div>
+        <div class="da-row" style="top:1440px"><span class="da-tag">${ep.spanLabel}</span></div>
       </div>
     </div>
   </body>

@@ -11,7 +11,7 @@
 
 1. **Černý rám, barevný vzorek.** Rám je černý invert režim webu; barvy, písma a efekty stylu žijí jen uvnitř karty se vzorkem.
 2. **Archiv.** Každá epizoda je očíslovaný záznam (Nº 001…). Mřížka profilu vypadá jako Design grid webu v černém režimu.
-3. **Pravítko nelže.** Rozpětí místo vymyšlených let, klasifikace M/S/A/T/C. Zdroje jsou v popisku příspěvku, ne v obraze.
+3. **Pravítko nelže.** Rozpětí místo vymyšlených let. Klasifikace M/S/A/T/C zůstává jen v datech epizody (plánování), v obraze se neukazuje. Zdroje jsou v popisku příspěvku, ne v obraze.
 4. **Pohyb jako web.** Křivky a délky z CSS webu; všechno časování podle hlasu.
 
 ---
@@ -31,7 +31,7 @@ Každá neutrální barva je přesná inverze tokenu světlého webu. Akcenty si
 | `soft` | `#9A9A9A` | `#656565` | Neaktivní navigace |
 | `tick` | `#656565` | `#9A9A9A` | Čárky pravítka |
 | `pill` | `#171717` | `#E8E8E8` | Aktivní pilulka, rozpětí na ose |
-| `marker` | `#191919` | `#E6E6E6` | Badge M/S/A/T/C |
+| `marker` | `#191919` | `#E6E6E6` | (rezerva) |
 | `glass` | `rgba(90,90,90,.20)` | `rgba(165,165,165,.20)` | Tagy |
 | `hairline` | `rgba(51,54,54,.50)` | `rgba(204,201,201,.50)` | Tenké okraje |
 | `card-edge` | `rgba(255,255,255,.06)` | `rgba(0,0,0,.04)` | Okraj karet |
@@ -54,7 +54,6 @@ Původní tokeny webu (`#FFF` / `#000` / `#E8E8E8` / …), použité jen pro jed
 | `date` | Inter 600, −0,045em | 210 px | 1 | Origin: datum („1950s“) |
 | `person` | Inter 600 / Plex 400 | 44 / 36 px | 1.1 / 1 | Origin: jméno a roky pod hlavním portrétem |
 | `next` | Inter 600 | 84 px | 1 / −0.026em | „Memphis Design“ v outru |
-| `badge` | Inter 500 | 39 px | 1 | Badge |
 | `tag`, `series` | IBM Plex Sans 400 / 500 | 36–39 px | 1.1 | Tagy, „Nº 002“, „✦ Design Archive“ |
 | `micro` | IBM Plex Sans 400 | 29 px | 1.3 | Zdroje, roky na ose |
 
@@ -75,20 +74,20 @@ V kódu: `SAFE` v `production/tools/lib/scenes.mjs`. Kontrolní render s podklad
 | Prvek | Pozice |
 |---|---|
 | Okraj vlevo | 96 px; obsah pod y 920 končí na x 898 |
-| Řádek badge / počítadla / live | y 466 |
+| Řádek počítadla / live | y 466 |
 | Karta vzorku (Anatomy, Today) | x 96–898, y 556–1076 |
 | Remake | x 96–898, y 572–1032 |
 | Origin | datum y 300, místo y 528; portréty: levý 96/700 (270 × 360), pravý 628/660 (270 × 360), hlavní 318/620 (375 × 500); jméno a roky pod hlavním (končí y ≤ 1248) |
 | Kontrast: dvě karty | x 96–488 a 506–898, y 480–1000 |
 | Hook: koláž obrázků | 6 pozic z Figmy v x 179–901, y 648–1272 |
-| Ident | název y 540, „aka“ y 748, badge y 828, rozpětí y 960, osa y 1038 |
+| Ident | název y 540, „aka“ y 748, tagy y 828, rozpětí y 960, osa y 1038 |
 | Intro | logo 697 × 257 na středu (x 192, y 831) |
 | Titulky (CC) | horní hrana y 1564, vystředěné |
-| Cover: výřez mřížky 3:4 | y 240–1680; karta y 360–1060; název y 1140; badge y 1440 |
+| Cover: výřez mřížky 3:4 | y 240–1680; karta y 360–1060; název y 1140; rozpětí y 1440 |
 
 ### 2.5 Tvary a efekty
 
-Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín světlého webu se v černém režimu mění v záři. Používáme ji minimálně; karty oddělují okraj `card-edge` a kontrast vzorku.
+Radius karty 66 px, mapová karta 44 px, tag 14 px. Stín světlého webu se v černém režimu mění v záři. Používáme ji minimálně; karty oddělují okraj `card-edge` a kontrast vzorku.
 
 ---
 
@@ -97,15 +96,14 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 | Komponenta | Specifikace | Chování |
 |---|---|---|
 | **Časová osa** | 1 čárka = 1 rok, dekády 48 px + rok; rozpětí jako pilulka | Ident: projede od (rozpětí − 57 let) a pružně dosedne (spring 0,75 s) na slovo s názvem stylu |
-| **Badge** | Čtverec 50 px s písmenem + název třídy | Pop spring, stagger 2 snímky |
 | **Počítadlo pravidel** | „1 / 3“ + název pravidla | Přepne se na cue pravidla |
-| **Karta vzorku** | Radius 66, `card-edge`, rohový badge | Nástup: y +160, scale 1,12 → 1, `expo.out` 0,8 s |
+| **Karta vzorku** | Radius 66, `card-edge`, bez rohové ikonky | Nástup: y +160, scale 1,12 → 1, `expo.out` 0,8 s |
 | **Remake** | Karta 936 × 540 | Nástup jako karta na webu: y +300, scale 1,5 → 1, `expo.out` 1,1 s; tag „Remake — Chilldesign“ |
 | **Origin: datum + portréty** | Velké datum, místo (`muted`), max. 3 portréty 3:4 jako koláž; popisek jen u osoby, kterou hlas jmenuje | Datum spring y 60 → 0; portrét naskočí s cvaknutím (opacity + scale 1,08 → 1, 0,14 s); bez fotky zástupný rámeček s iniciálami v blackletteru |
 | **Titulky** | Viz kapitola 5 | — |
 | **Live pill** | Zelená tečka + „Still in use“ | Pop spring |
 | **Hvězda** | `mark.svg` z faviconu webu | Cover |
-| **Cover** | „Nº“ + „✦ Design Archive“, karta, název v blackletteru, badge + rozpětí | Statický snímek z HyperFrames |
+| **Cover** | „Nº“ + „✦ Design Archive“, karta, název v blackletteru, rozpětí | Statický snímek z HyperFrames |
 
 ---
 
@@ -115,14 +113,13 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 |---|---|---|---|
 | `expo` | `cubic-bezier(.16,1,.3,1)` | `expo.out` (shodná křivka easeOutExpo) | Nástupy karet, textu |
 | `pill` | `cubic-bezier(.22,.61,.36,1)` | `power2.out` (easeOutCubic) | Pravítko, posuny |
-| `spring` | `linear(…)` s překmitem 1,12 | vlastní funkce ze stejných bodů (`scenes.mjs → SPRING_STOPS`) | Dosednutí názvu, badge, špendlíky |
+| `spring` | `linear(…)` s překmitem 1,12 | vlastní funkce ze stejných bodů (`scenes.mjs → SPRING_STOPS`) | Dosednutí názvu, tagů, data v origin |
 | `micro` | 160 ms | 0,08–0,13 s | Barva slov titulků, fade skupin |
 
 **Přechody (jen tyto):**
-1. **Ruler wipe** (černý panel s pravítkem na hraně, 0,42 s, `expo.out`): hook → ident.
-2. **Hard cut** mezi kapitolami (+ tick pravítka).
-3. **Invert flip** (0,3 s fade do světlého rámu a zpět): sekce Contrast.
-4. **Card lift**: odhalení remaku.
+1. **Hard cut** mezi kapitolami (i intro → ident). Svislé pravítko ani wipe s pravítkem se už nepoužívají.
+2. **Invert flip** (0,3 s fade do světlého rámu a zpět): sekce Contrast.
+3. **Card lift**: odhalení remaku.
 
 **Kamera:** hook driftuje +3,5 %. Punch-in (+3,5–5 %) jako hard cut na zvýrazněné slovo. Žádné „dýchající“ smyčky.
 
@@ -139,7 +136,7 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 | Pozice | horní hrana **y 1564** (mimo obecné pásmo HyperFrames, záměrně podle Figmy) |
 | Skupiny | 3–5 slov, max. ~30 znaků; šířka měřená fontem, delší řádek se zmenší pod 1000 px |
 | Slova | šedá `#808080` (kontrast 3,9:1) → černá v okamžiku vyslovení (lze vypnout: `captions.karaoke: false`) |
-| **Zvýraznění** | `*slovo*` → jen jiné písmo: **Manufacturing Consent** (blackletter) 1,3 em, bez boxu a bez animace, rozsvítí se jako ostatní slova |
+| **Zvýraznění** | `*slovo*` → stejný Inter, jen silnější řez **ExtraBold 800** (zbytek řádku SemiBold 600). Bez boxu, bez jiného písma, rozsvítí se jako ostatní slova |
 | Animace | nástup 0,16 s (opacity + y 10 → 0, `expo.out`), konec 0,08 s |
 | Výjimky | Intro a ident bez titulků. Poslední věta zůstává přes závěrečnou montáž až do střihu, bez fade |
 
@@ -172,8 +169,8 @@ Bez závěrečné karty, loga, „Next“ i výzvy k akci.
 | Voiceover | `vo.mp3` (hlas A nebo C) | 1.0 | Hodiny celého videa |
 | `tick` (2 takes) | `template/assets/sfx/tick*.mp3` | 0,08–0,22 | Pravítko: dekády (max. 4, ≥ 90 ms od sebe), nová kapitola |
 | `thump` (2) | `thump*.mp3` | 0,35–0,5 | Dosednutí názvu, invert flip, další styl |
-| `pop` (2) | `pop*.mp3` | 0,12–0,16 | Badge, špendlíky, pravidla, live pill |
-| `swish` (2) | `swish*.mp3` | 0,22–0,26 | Ruler wipe, remake |
+| `pop` (2) | `pop*.mp3` | 0,12–0,16 | Tagy, pravidla, live pill |
+| `swish` (2) | `swish*.mp3` | 0,22–0,26 | Remake |
 | **`click` (z webu)** | `click-norm.mp3` (originál `click.mp3` z kódu chilldesign.net, hlasitostně srovnaný) | 0,32–0,42 | **Každé přepnutí obrázku**, dosednutí loga v intru |
 | Hudba | `audio/music.mp3` (volitelně) | 0,12 pod hlasem → 0,32 po konci hlasu | Ducking automaticky |
 | **Master** | — | **−14 LUFS**, true peak ≤ −1 dBTP | Dvouprůchodový loudnorm při exportu |
@@ -184,7 +181,8 @@ Každý efekt dopadá snímek po obrazu; takes se střídají, aby se zvuk neopa
 
 ## 7. Obsahová pravidla v designu
 
-- Klasifikace: **M** Movement · **S** Style · **A** Aesthetic · **T** Trend · **C** Craft.
+- Klasifikace: **M** Movement · **S** Style · **A** Aesthetic · **T** Trend · **C** Craft. Jen v datech a plánu, **nikdy jako ikonka v obraze**.
+- **Nikdy v obraze:** ikonky třídy (M, „M Movement“), svislé pravítko, štítky série „✦ Design Archive Nº“, navigace epizod, zdroje.
 - Časová osa: rozpětí; jeden rok jen u doložené události.
 - Zdroj u každé historické reference (v popisku příspěvku); když vzorek používá jiný font než historický originál, řekneme to („type shown: Archivo“).
 - Remake: fiktivní týmy a značky, pokud klient neschválí jinak.

@@ -152,12 +152,8 @@ export function ident({ ep, win, c }) {
     rulerStart: win.start + rulerStart, rulerDur, startYear, center,
     html: composition({
       id: 'ident',
-      css: `#ident-wipe { position:absolute; top:0; left:0; width:1240px; height:1920px; background:#000; }
-            #ident-wipe::before { content:""; position:absolute; left:0; top:0; bottom:0; width:40px;
-              background-image: linear-gradient(180deg, transparent 0 16.5px, #656565 16.5px 19.5px, transparent 19.5px 36px); background-size: 22px 36px; }
-            #ident-wipe::after { content:""; position:absolute; left:0; top:952px; width:66px; height:3px; background:#fff; }`,
       body: `
-      <div id="ident-wipe"></div>
+      <div id="ident-bg" style="position:absolute;inset:0;background:#000"></div>
       <div style="position:absolute;left:0;right:0;top:540px;height:170px;text-align:center;font-size:190px;white-space:nowrap" class="da-black">
         ${titleWords.map((w, k) => `<span id="ident-t${k}" style="display:inline-block">${w}</span>`).join(' ')}
       </div>
@@ -167,23 +163,21 @@ export function ident({ ep, win, c }) {
       <div id="ident-spanlabel" style="position:absolute;left:0;right:0;top:960px;text-align:center;font:500 34px/1 var(--font-plex)">${ep.spanLabel}</div>
       ${yr.html}
       <div class="da-row center" style="top:828px">
-        <span id="ident-b0" class="da-badge"><i>${ep.class}</i>${CLASS_NAMES[ep.class]}</span>${ep.tags.map((g, k) => `<span id="ident-b${k + 1}" class="da-tag">${g}</span>`).join('')}
+        ${ep.tags.map((g, k) => `<span id="ident-b${k}" class="da-tag">${g}</span>`).join('')}
       </div>`,
       script: `
-      tl.fromTo("#ident-wipe", { x: 1080 }, { x: -100, duration: 0.42, ease: "expo.out" }, 0);
       tl.fromTo("#ident-yr-track", { x: ${yr.offset(startYear)} }, { x: ${yr.offset(center)}, duration: ${rulerDur}, ease: spring }, ${f(rulerStart)});
       tl.fromTo("#ident-yr-span", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, ${f(t[0] + 0.05)});
       tl.fromTo("#ident-spanlabel", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, ${f(t[0] + 0.1)});
       ${titleWords.map((w, k) => `tl.fromTo("#ident-t${k}", { opacity: 0, y: 150 }, { opacity: 1, y: 0, duration: 0.65, ease: spring }, ${f(t[Math.min(k, 1)])});`).join('\n      ')}
       ${['a0', ...akaWords.map((_, k) => 'a' + (k + 1))].map((a, k) => `tl.fromTo("#ident-${a}", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, ${f(akaT[Math.min(k, akaT.length - 1)])});`).join('\n      ')}
-      ${[0, ...ep.tags.map((_, k) => k + 1)].map(k => `tl.fromTo("#ident-b${k}", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${f(t[1] + 0.25 + k * 0.067)});`).join('\n      ')}
+      ${ep.tags.map((_, k) => `tl.fromTo("#ident-b${k}", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${f(t[1] + 0.25 + k * 0.067)});`).join('\n      ')}
       `,
     }),
-    badgeTimes: [0, ...ep.tags.map((_, k) => k + 1)].map(k => win.start + t[1] + 0.25 + k * 0.067),
+    badgeTimes: ep.tags.map((_, k) => win.start + t[1] + 0.25 + k * 0.067),
   };
 }
 
-export const CLASS_NAMES = { M: 'Movement', S: 'Style', A: 'Aesthetic', T: 'Trend', C: 'Craft' };
 
 // ---------------------------------------------------------------- ORIGIN (date, place, the people: photos instead of a map)
 // Minimal text: a big date, the place, and portraits of the key figures clicking in like the hook gallery.
@@ -244,7 +238,6 @@ export function anatomy({ ep, win, frag, cueIn }) {
       ${rules.map((r, k) => `<div id="anatomy-row${k}" class="da-row anatomy-row" style="top:466px;left:96px"><span class="da-counter">${k + 1} / ${rules.length}</span><span class="da-label">${r.label}</span></div>`).join('\n      ')}
       <div id="anatomy-card" class="da-card" style="left:96px;top:556px;width:802px;height:520px">
         <div id="anatomy-spec" data-layout-ignore style="position:absolute;inset:0">${frag(S.specimen)}</div>
-        <div class="corner" data-layout-ignore>${ep.class}</div>
       </div>
 `,
       script: `

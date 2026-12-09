@@ -16,7 +16,7 @@
 |---|---|---|
 | 1 | **Archiv, ne feed** | Očíslované záznamy (Nº 001…). Mřížka profilu = Design grid webu v černém režimu. |
 | 2 | **Černý rám, barevný vzorek** | Rám nikdy nepřebírá barvy ani efekty stylu; barva žije jen v kartě se vzorkem. Přesně jako web: v invert režimu se UI otočí, ale obrázky prací zůstanou barevné. |
-| 3 | **Pravítko nelže** | Rozpětí místo vymyšlených let; klasifikace M/S/A/T/C; zdroje v popisku příspěvku (obraz zůstává čistý). |
+| 3 | **Pravítko nelže** | Rozpětí místo vymyšlených let; klasifikace M/S/A/T/C jen v datech; zdroje v popisku příspěvku (obraz zůstává čistý). |
 | 4 | **Ukázat, ne vyprávět** | Vzorek se staví živě přesně na slovech hlasu. |
 | 5 | **Remake jako odměna** | Vrchol plné epizody je tvůj remake. |
 
@@ -33,7 +33,7 @@ Snímky jsou z testovací verze `002-swiss-style-quick-test`. Obrázky v ní jso
 | | | | |
 |---|---|---|---|
 | ![0 s](assets/production-stills/A_000.0s.png) | ![2,3 s](assets/production-stills/A_002.3s.png) | ![5,6 s](assets/production-stills/A_005.6s.png) | ![9,8 s](assets/production-stills/A_009.8s.png) |
-| **0,0 s — snímek 0.** První obrázek a hook titulek už na obrazovce, bez štítku série. | **2,3 s — hook.** Obrázky cvakají do pozic z tvé Figmy; zvýrazněné slovo jen v blackletteru. | **5,6 s — intro.** Logo Design Archive přijede zprava s křivkou z Figmy. | **9,8 s — ident.** Osa dosedne na 1950s–60s; blackletter, „aka“, badge. |
+| **0,0 s — snímek 0.** První obrázek a hook titulek už na obrazovce, bez štítku série. | **2,3 s — hook.** Obrázky cvakají do pozic z tvé Figmy; zvýrazněné slovo silnějším řezem Interu. | **5,6 s — intro.** Logo Design Archive přijede zprava s křivkou z Figmy. | **9,8 s — ident.** Osa dosedne na 1950s–60s; blackletter, „aka“, badge. |
 | ![16,6 s](assets/production-stills/A_016.6s.png) | ![25,5 s](assets/production-stills/A_025.5s.png) | ![29,6 s](assets/production-stills/A_029.6s.png) | ![31,2 s](assets/production-stills/A_031.2s.png) |
 | **16,6 s — origin.** Datum, místo a portréty, které cvakají. Jméno a roky jen u Müller-Brockmanna. | **25,5 s — anatomy 3/3.** Vrstvy vzorku se odkryjí na cue, bez zdroje v obraze. | **29,6 s — invert flip.** Světlý režim webu: „Decoration“ vs „Clarity“, bez horní lišty. | **31,2 s — finale.** Montáž a tvrdý střih; na konci 8 snímků prvního obrázku → smyčka. |
 
@@ -48,7 +48,7 @@ Plná epizoda (~55 s) má 7 scén, Quick (~30 s) jich má 6 (bez Today). Všechn
 | Scéna | Obsah | Přechod dovnitř |
 |---|---|---|
 | **Hook** | Koláž obrázků cvaká do pozic z Figmy, hook titulek od snímku 0, punch-in na zvýrazněném slově. Bez štítku série | — |
-| **Ident** | Časová osa, název v blackletteru, „aka“, badge, tagy (bez titulků) | Ruler wipe |
+| **Ident** | Časová osa, název v blackletteru, „aka“, tagy (bez titulků) | Hard cut |
 | **Origin** | Velké datum, místo, portréty klíčových lidí (cvaknutí). Jméno a roky jen u toho, koho hlas jmenuje | Hard cut |
 | **Anatomy** | 3 pravidla, vzorek se staví po vrstvách, anotace na zvýrazněném slově | Hard cut |
 | **Contrast** | Světlý režim webu, dvě karty (s čím se styl plete vs. styl) | Invert flip |
@@ -100,9 +100,9 @@ Každé video má **anglické titulky vypálené do obrazu**, generované automa
 
 ## 7. Pravidla systému
 
-**Vždy:** černý rám (světlý jen v invert flipu) · Inter + IBM Plex Sans + hvězda · blackletter pro název stylu a zvýrazněná slova v titulcích · badge M/S/A/T/C · rozpětí na ose · titulky z časů hlasu · zdroj v popisku příspěvku · text v pásmu Reels · min. 28 px.
+**Vždy:** černý rám (světlý jen v invert flipu) · Inter + IBM Plex Sans + hvězda · blackletter jen pro název stylu · rozpětí na ose · titulky z časů hlasu · zdroj v popisku příspěvku · text v pásmu Reels · min. 28 px.
 
-**Nikdy:** barvy či efekty stylu v rámu · štítky série, navigace a zdroje v obraze · AI obrázek jako historický příklad · první osoba v hlase · ruční časování titulků.
+**Nikdy:** barvy či efekty stylu v rámu · štítky série, navigace a zdroje v obraze · ikonky třídy (M) · svislé pravítko · jiné písmo v titulcích · AI obrázek jako historický příklad · první osoba v hlase · ruční časování titulků.
 
 ---
 
@@ -118,7 +118,8 @@ Každé video má **anglické titulky vypálené do obrazu**, generované automa
 | Bezpečná zóna | odhad (14 % / 35 %) | **ověřená `hyperframes check` (Reels)** |
 | Hlas | doporučen C | **A i C jako kandidáti, výměna jedním přepínačem** |
 | Konec | end card (osa k dalšímu stylu, podpis) | **montáž prací + tvrdý střih podle `ref1`, smyčka do snímku 0** |
-| Zvýraznění v titulcích | černý štítek | **jen blackletter Manufacturing Consent**, bez boxu |
+| Zvýraznění v titulcích | černý štítek | **stejný Inter, jen ExtraBold 800**, bez boxu |
+| Ikonky třídy, přechod do identu | „M Movement“, rohové „M“, wipe se svislým pravítkem | **odstraněno, hard cut** |
 | Origin | mapa, Era / Origin / Key figures, zdroj | **datum + portréty lidí**, popisek jen u jmenovaného |
 | Horní lišta, štítky série | pravítko + navigace, „✦ Design Archive Nº“ | **odstraněno** |
 | Vybraný hlas | A nebo C | **A** (Weston Doyle King) |
@@ -128,7 +129,7 @@ Každé video má **anglické titulky vypálené do obrazu**, generované automa
 ## 9. K odsouhlasení
 
 1. Černý rám a celkový vzhled podle snímků v kapitole 2 a finálních MP4.
-2. Styl titulků (rozsvěcení slov, zvýraznění blackletterem, pozice).
+2. Styl titulků (rozsvěcení slov, zvýraznění tloušťkou písma, pozice).
 3. Struktura scén a přechody.
 4. ✅ Hlas: vybrán **A**.
 5. Portréty pro origin: zdroj a licence fotek (do té doby zástupné rámečky).

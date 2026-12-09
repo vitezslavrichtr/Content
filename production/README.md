@@ -84,7 +84,7 @@ Interaktivní náhled v prohlížeči: `cd episodes/NNN-styl/build/C && npx hype
    - Skupiny po 3–5 slovech na jeden řádek, zlom na konci věty, pauze ≥ 150 ms nebo ~30 znacích; šířka se měří skutečným fontem Inter a delší řádek se zmenší, aby nepřetekl.
    - Styl je **CC box z tvé Figmy** (viz níže): bílý box, Inter SemiBold 57,3 px, horní hrana y 1564.
    - Slova se „rozsvěcí“ přesně v okamžiku vyslovení (šedá → černá).
-   - `*zvýrazněné*` slovo má jen jiné písmo: blackletter **Manufacturing Consent** (1,3 em, výška písmen srovnaná s Interem), žádný box. Šířka řádku se měří i s ním.
+   - `*zvýrazněné*` slovo je stejný Inter, jen silnější řez **ExtraBold 800** (zbytek řádku SemiBold 600). Žádný box ani jiné písmo. Šířka řádku se měří i s ním.
    - V identu se titulky nezobrazují: řečený název stylu je tam přímo grafikou.
    - Poslední věta zůstává na obrazovce přes závěrečnou montáž až do střihu (jako v `ref1`).
    - Kopie titulků jako `.srt` je v `out/` (pro kontrolu, případně pro titulky v aplikaci).
@@ -125,7 +125,7 @@ Figma je zdroj pravdy pro tyto prvky. Hodnoty jsou převzaté přesně z `get_de
 
 | Prvek | Figma | V šabloně |
 |---|---|---|
-| **Titulky (CC)** | node 1226:44 / 1229:61 | Bílý box, Inter SemiBold **57,306 px**, tracking **−1,7192 px**, padding 1,07 × 12,627 px, radius 2,14 px, vystředěný, **horní hrana y 1564**. Slova se rozsvěcí z šedé do černé, zvýraznění = jen blackletter Manufacturing Consent (bez boxu) (`captions.karaoke: false` vypne rozsvěcení). |
+| **Titulky (CC)** | node 1226:44 / 1229:61 | Bílý box, Inter SemiBold **57,306 px**, tracking **−1,7192 px**, padding 1,07 × 12,627 px, radius 2,14 px, vystředěný, **horní hrana y 1564**. Slova se rozsvěcí z šedé do černé, zvýraznění = Inter ExtraBold 800 (bez boxu) (`captions.karaoke: false` vypne rozsvěcení). |
 | **Intro s logem** | node 1226:13 (animace) | Logo `template/assets/brand/design-archive-logo.svg` přijede z +924 px na střed za **1,4476 s** s křivkou exportovanou z Figmy (`FIGMA_INTRO_EASE`), drží do 2 s. Navíc se „Design“ složí po písmenech a „Archive“ vyjede zespodu; při dosednutí zazní **cvaknutí z webu**. |
 | **Bezpečné zóny** | node 1229:52 | Podklad `template/assets/review/ig-safezones.png` (22 %) jen pro kontrolní render `--overlay`. |
 | **Obrázky v safe zóně** | node 1229:65 | 6 pozic `FIGMA_SLOTS` (koláž v x 179–901, y 648–1272). Každé přepnutí obrázku = **cvaknutí z webu** (`template/assets/sfx/click*.mp3`, vytažené přímo z kódu chilldesign.net). |
