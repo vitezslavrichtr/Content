@@ -6,5 +6,6 @@
    - `specimen.html` — groups with `data-reveal="grid|rule1|rule2|rule3"` and labels with `data-anno="rule1|rule2|rule3"`
    - `contrast-left.html`, `contrast-right.html`, `today-ui.html` (lines to draw: `data-draw`), `remake.html`
    - no `id` attributes and no CSS/SVG `transform` on animated elements
-4. Voiceover: `node tools/vo.mjs text episodes/<id>` → generate in Magnific for voice A and C → import each.
-5. Render: `node tools/render.mjs episodes/<id> --voice all`.
+4. Fotky a obrázky (ze složky `video` na ploše) dej do `media/` a v `episode.json → scenes.hook.gallery` jim urči pozici (`slot` 0–5 z Figmy) a slovo, na které cvaknou (`cue`).
+5. Voiceover: `node tools/vo.mjs text episodes/<id>` → generate in Magnific for voice A and C → import each.
+6. Render: `node tools/render.mjs episodes/<id> --voice all`.

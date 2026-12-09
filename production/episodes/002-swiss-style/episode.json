@@ -82,7 +82,39 @@
   ],
   "scenes": {
     "hook": {
-      "specimen": "specimen.html"
+      "specimen": "specimen.html",
+      "gallery": [
+        {
+          "src": "swiss-04-poster.png",
+          "slot": 3,
+          "cue": "You’ve"
+        },
+        {
+          "src": "swiss-03-remake.png",
+          "slot": 2,
+          "cue": "seen"
+        },
+        {
+          "src": "swiss-02-specimen.png",
+          "slot": 1,
+          "cue": "this"
+        },
+        {
+          "src": "swiss-05-strip.png",
+          "slot": 4,
+          "cue": "layout"
+        },
+        {
+          "src": "swiss-01-banner.png",
+          "slot": 0,
+          "cue": "a"
+        },
+        {
+          "src": "swiss-06-tall.png",
+          "slot": 5,
+          "cue": "thousand"
+        }
+      ]
     },
     "ident": {
       "cues": {
@@ -154,7 +186,7 @@
           "annoCue": "white"
         }
       ],
-      "source": "Ref — Müller-Brockmann, Grid Systems, 1981 · type shown: Archivo"
+      "source": "Ref — Müller-Brockmann, Grid Systems, 1981 · type: Archivo"
     },
     "contrast": {
       "left": {
@@ -203,5 +235,12 @@
   "cover": {
     "specimen": "specimen.html",
     "align": "xMinYMid"
+  },
+  "intro": {
+    "position": "afterHook",
+    "duration": 2.0
+  },
+  "captions": {
+    "karaoke": true
   }
 }

@@ -61,18 +61,30 @@ Původní tokeny webu (`#FFF` / `#000` / `#E8E8E8` / …), použité jen pro jed
 
 ### 2.4 Rozvržení (1080 × 1920)
 
+**Bezpečná plocha podle tvé Figmy** (podklad Workplace 1229:52, změřeno z průhledné oblasti):
+
+| Pásmo | Bezpečně pro obsah |
+|---|---|
+| y 290–920 | x 92–988 |
+| y 920–1440 | x 92–898 (vpravo sloupec ikon) |
+| pod y 1440 | UI Instagramu; tam jsou záměrně jen titulky (CC box, y 1564) |
+
+V kódu: `SAFE` v `production/tools/lib/scenes.mjs`. Kontrolní render s podkladem: `render.mjs --overlay`.
+
 | Prvek | Pozice |
 |---|---|
-| **Bezpečné pásmo textu Reels** | **y 269–1248, x 65–1015** (`hyperframes check --safe-zone reels`) |
-| Okraj stran | 72 px |
-| Pravítko epizody | y 282 (čárky 3 × 22 px po 36 px, střed 3 × 66 px) |
-| Navigace epizod | y 338 (pilulka) |
-| Řádek badge / počítadla / live | y 430 |
-| Karta vzorku | x 72–1008, y 520–1040 (radius 66) |
-| Řádek zdroje | y 1052 |
-| Titulky | spodní hrana y 1240 |
-| Hook: karta | x 48–1032, y 350–1050; štítek série y 290 |
-| Ident: název | y 590; „aka“ y 800; rozpětí y 902; osa y 980; badge y 1150 |
+| Okraj vlevo | 96 px; obsah pod y 920 končí na x 898 |
+| Pravítko epizody / navigace | y 300 / y 356 |
+| Řádek badge / počítadla / live | y 466 |
+| Karta vzorku (Anatomy, Today) | x 96–898, y 556–1076 |
+| Remake | x 96–898, y 572–1032 |
+| Mapová karta (Origin) | x 96–984, y 466–846; meta mřížka od y 880 |
+| Kontrast: dvě karty | x 96–488 a 506–898, y 480–1000 |
+| Zdroj | y 1092 (Origin 1176) |
+| Hook: koláž obrázků | 6 pozic z Figmy v x 179–901, y 648–1272; štítek série y 296 |
+| Ident | název y 540, „aka“ y 748, badge y 828, rozpětí y 960, osa y 1038 |
+| Intro | logo 697 × 257 na středu (x 192, y 831) |
+| Titulky (CC) | horní hrana y 1564, vystředěné |
 | Cover: výřez mřížky 3:4 | y 240–1680; karta y 360–1060; název y 1140; badge y 1440 |
 
 ### 2.5 Tvary a efekty
@@ -122,22 +134,26 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 
 ---
 
-## 5. Titulky (vypálené, anglicky)
+## 5. Titulky (vypálené, anglicky) — CC komponenta z Figmy
 
-| Vlastnost | Hodnota |
+| Vlastnost | Hodnota (Figma, Workplace 1229:61) |
 |---|---|
-| Zdroj | Časy slov z voiceoveru (Magnific `audio_timing_get`) zarovnané na text scénáře |
-| Skupiny | 3–5 slov; zlom na konci věty, pauze ≥ 150 ms, změně scény nebo ~34 znacích |
-| Font | Inter 600, 60 px (hook 80 px), max. 2 řádky, zarovnání vlevo jako na webu, šířka 936 px |
-| Pozice | Spodní hrana y 1240 (nad UI Instagramu) |
-| Animace skupiny | Nástup: blur 6 → 0 a opacity za 0,13 s; konec: fade 0,12 s + tvrdé skrytí |
-| Slova | `cap-up` šedá → bílá přesně v okamžiku vyslovení (0,08 s) |
-| **Zvýraznění** | `*slovo*` ve scénáři → bílý štítek (radius 0,18em), černý text, stisk 0,94 → 1 (`expo.out` 0,35 s); max. 1 na skupinu |
-| Světlý mezidíl | Inverzní barvy (černý text, černý štítek) |
-| Výjimky | Ident a outro bez titulků: řečený text je tam grafikou |
-| Hook | První skupina je na obrazovce od snímku 0 (náhled ve feedu) |
+| Box | bílý `#FFF`, padding 1,07 × 12,627 px, radius 2,14 px, šířka podle textu, vystředěný |
+| Text | Inter SemiBold (600) **57,306 px**, tracking **−1,7192 px** (−0,03em), černý, jeden řádek |
+| Pozice | horní hrana **y 1564** (mimo obecné pásmo HyperFrames, záměrně podle Figmy) |
+| Skupiny | 3–5 slov, max. ~30 znaků; šířka měřená fontem, delší řádek se zmenší pod 1000 px |
+| Slova | šedá `#808080` (kontrast 3,9:1) → černá v okamžiku vyslovení (lze vypnout: `captions.karaoke: false`) |
+| **Zvýraznění** | `*slovo*` → černý box, bílý text, stisk 0,94 → 1 |
+| Animace | nástup 0,16 s (opacity + y 10 → 0, `expo.out`), konec 0,08 s |
+| Výjimky | Intro, ident a outro bez titulků |
 
----
+### 5.1 Intro (Figma 1226:13)
+
+Logo Design Archive („Design“ Inter + „Archive“ blackletter, 697 × 257 px) na černé, vystředěné. Pohyb z Figmy: posun **+924 px → 0** za **1,4476 s** (72,381 % ze 2 s) s exportovanou `linear()` křivkou, pak drží. Doplněno: písmena „Design“ se staggerem 35 ms, „Archive“ vyjede o 34 px se staggerem 50 ms; cvaknutí z webu při dosednutí. Pozice ve videu: po hooku (výchozí) nebo na začátku.
+
+### 5.2 Obrázky (Figma 1229:65)
+
+Koláž v bezpečné ploše, 6 pozic (x, y, w × h): (389, 706, 209 × 118) · (482, 1011, 419 × 236) · (179, 1037, 419 × 236) · (549, 648, 352 × 447) · (206, 882, 393 × 173) · (343, 789, 118 × 209). Ostré rohy, vrstvení podle Figmy. Každé přepnutí = cvaknutí z webu + nástup 0,14 s (opacity, scale 1,08 → 1).
 
 ## 6. Zvuk
 
@@ -148,6 +164,7 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 | `thump` (2) | `thump*.mp3` | 0,35–0,5 | Dosednutí názvu, invert flip, další styl |
 | `pop` (2) | `pop*.mp3` | 0,12–0,16 | Badge, špendlíky, pravidla, live pill |
 | `swish` (2) | `swish*.mp3` | 0,22–0,26 | Ruler wipe, remake |
+| **`click` (z webu)** | `click-norm.mp3` (originál `click.mp3` z kódu chilldesign.net, hlasitostně srovnaný) | 0,32–0,42 | **Každé přepnutí obrázku**, dosednutí loga v intru |
 | Hudba | `audio/music.mp3` (volitelně) | 0,12 pod hlasem → 0,32 po konci hlasu | Ducking automaticky |
 | **Master** | — | **−14 LUFS**, true peak ≤ −1 dBTP | Dvouprůchodový loudnorm při exportu |
 

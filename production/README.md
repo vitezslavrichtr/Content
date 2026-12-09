@@ -27,11 +27,14 @@ production/
     fonts.css, assets/fonts/    Inter, IBM Plex Sans, Manufacturing Consent, Archivo (lokálně, OFL)
     assets/vendor/gsap.min.js   GSAP lokálně (render nesahá na síť)
     assets/brand/mark.svg       hvězda z loga
-    assets/sfx/                 zvukový kit (tick, pop, thump, swish; 2 takes)
+    assets/sfx/                 zvukový kit (tick, pop, thump, swish; 2 takes) + click z webu
+    assets/brand/               hvězda (mark.svg) a logo Design Archive z Figmy
+    assets/review/              podklad safe zón z Figmy pro kontrolní render
   tools/
     vo.mjs                      text pro voiceover + import časů slov
     build.mjs                   epizoda + hlas → HyperFrames projekt (+ cover)
-    render.mjs                  check → render → Instagram finishing → ověření
+    render.mjs                  check → render → Instagram finishing → ověření (--overlay, --export)
+    rasterize.mjs               HTML/SVG fragment → PNG (např. obrázky do galerie)
     lib/script.mjs              scénář, výslovnost, zarovnání slov, cue, skupiny titulků
     lib/scenes.mjs              generátory scén (hook, ident, origin, anatomy, contrast, today, outro, chrome, titulky)
   episodes/
@@ -71,10 +74,10 @@ Interaktivní náhled v prohlížeči: `cd episodes/NNN-styl/build/C && npx hype
    - **cue** v `episode.json` (např. pravítko dosedne na slovo „Swiss“, špendlík na mapě na „Zurich“, pravidlo 2 na „Clean“),
    - titulky, punch-in kamery na zvýrazněná slova, zvukové efekty (dopadají snímek po obrazu).
 4. **Titulky jsou vypálené do videa** (`compositions/captions.html`, jedna stopa *captions* v HyperFrames):
-   - Skupiny po 3–5 slovech, zlom na konci věty, pauze ≥ 150 ms nebo ~34 znacích.
-   - Inter 600, 60 px (hook 80 px), max. 2 řádky, spodní hrana na y 1240 (bezpečná zóna Reels).
-   - Slova se „rozsvěcí“ přesně v okamžiku vyslovení (šedá → bílá).
-   - `*zvýrazněné*` slovo dostane bílý štítek s černým textem a krátký stisk 0,94 → 1 (v bílém mezidílu inverzně).
+   - Skupiny po 3–5 slovech na jeden řádek, zlom na konci věty, pauze ≥ 150 ms nebo ~30 znacích; šířka se měří skutečným fontem Inter a delší řádek se zmenší, aby nepřetekl.
+   - Styl je **CC box z tvé Figmy** (viz níže): bílý box, Inter SemiBold 57,3 px, horní hrana y 1564.
+   - Slova se „rozsvěcí“ přesně v okamžiku vyslovení (šedá → černá).
+   - `*zvýrazněné*` slovo dostane černý box s bílým textem a krátký stisk 0,94 → 1.
    - V identu a outru se titulky nezobrazují: řečený text je tam přímo grafikou (název stylu, „Next: …“).
    - Kopie titulků jako `.srt` je v `out/` (pro kontrolu, případně pro titulky v aplikaci).
 
@@ -107,6 +110,50 @@ Výchozí hlas je `voice.default`. Až se rozhodneš, změníš jedno písmeno. 
 Po renderu se soubor automaticky ověří (`ffprobe` + `ebur128`) a do `out/*.report.json` se zapíše `instagramReady: true/false` s důvody.
 
 **Cover** (`out/*_cover.png` a `.jpg`, 1080×1920): vše podstatné je ve výřezu 3:4 (y 240–1680) pro mřížku profilu. Nahraj ho v Instagramu jako „Cover“. První snímek videa je také kompletní (hook + text), takže funguje i jako náhled ve feedu.
+
+## Podle tvé Figmy (Workplace)
+
+Figma je zdroj pravdy pro tyto prvky. Hodnoty jsou převzaté přesně z `get_design_context`:
+
+| Prvek | Figma | V šabloně |
+|---|---|---|
+| **Titulky (CC)** | node 1226:44 / 1229:61 | Bílý box, Inter SemiBold **57,306 px**, tracking **−1,7192 px**, padding 1,07 × 12,627 px, radius 2,14 px, vystředěný, **horní hrana y 1564**. Slova se rozsvěcí z šedé do černé, zvýraznění = černý box s bílým textem (`captions.karaoke: false` vypne rozsvěcení). |
+| **Intro s logem** | node 1226:13 (animace) | Logo `template/assets/brand/design-archive-logo.svg` přijede z +924 px na střed za **1,4476 s** s křivkou exportovanou z Figmy (`FIGMA_INTRO_EASE`), drží do 2 s. Navíc se „Design“ složí po písmenech a „Archive“ vyjede zespodu; při dosednutí zazní **cvaknutí z webu**. |
+| **Bezpečné zóny** | node 1229:52 | Podklad `template/assets/review/ig-safezones.png` (22 %) jen pro kontrolní render `--overlay`. |
+| **Obrázky v safe zóně** | node 1229:65 | 6 pozic `FIGMA_SLOTS` (koláž v x 179–901, y 648–1272). Každé přepnutí obrázku = **cvaknutí z webu** (`template/assets/sfx/click*.mp3`, vytažené přímo z kódu chilldesign.net). |
+
+### Intro: kde ve videu
+
+`episode.json → "intro": { "position": "afterHook", "duration": 2.0 }`
+
+- `afterHook` (výchozí): hook → logo → ident. První sekundy patří hooku, protože snímek 0 je náhled ve feedu a logo na začátku snižuje udržení diváka.
+- `start`: logo hned na začátku, pokud ho chceš první.
+
+Hlas se kolem intra **rozdělí** (dvě audio stopy se stejného souboru s posunem), takže se nic nepřegenerovává a všechno ostatní se posune samo.
+
+### Galerie obrázků (fotky z tvé složky `video`)
+
+```json
+"scenes": { "hook": { "gallery": [
+  { "src": "fotka-1.jpg", "slot": 3, "cue": "You’ve" },
+  { "src": "fotka-2.jpg", "slot": 2, "cue": "seen" }
+] } }
+```
+
+Soubory patří do `episodes/<id>/media/` (nebo do sdílené složky přes `mediaDir`). `slot` je pozice z Figmy (0–5; vrstvení podle Figmy), `cue` je slovo, na kterém obrázek cvakne. Vlastní pozice: `"box": { "x": 120, "y": 700, "w": 400, "h": 300 }`. Obrázek s cue v prvních 0,35 s je vidět už na snímku 0.
+
+### Kontrolní render s overlayem a export do složky
+
+```bash
+node tools/render.mjs episodes/002-swiss-style-quick --voice C --overlay          # náhled s UI Instagramu (22 %), nikdy k publikaci
+node tools/render.mjs episodes/002-swiss-style-quick --voice all --export "<cesta>/Design Archive/export"
+```
+
+`--export` (nebo proměnná `DA_EXPORT_DIR`) zkopíruje hotová MP4, covery a `.srt` do zadané složky.
+
+### Kontrola bezpečných zón
+
+`hyperframes check --safe-zone reels` hlídá obecné pásmo textu (y 269–1248). Titulky jsou podle tvé Figmy níž (y 1564). Render je proto vede jako **akceptované** (`check.accepted` v reportu), ne jako chybu. Ostatní text musí v pásmu zůstat.
 
 ## Kontrakt pro grafiku (fragmenty)
 

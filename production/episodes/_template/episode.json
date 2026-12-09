@@ -81,7 +81,19 @@
   ],
   "scenes": {
     "hook": {
-      "specimen": "specimen.html"
+      "specimen": "specimen.html",
+      "gallery": [
+        {
+          "src": "image-1.jpg",
+          "slot": 3,
+          "cue": "first word"
+        },
+        {
+          "src": "image-2.jpg",
+          "slot": 2,
+          "cue": "second cue"
+        }
+      ]
     },
     "ident": {
       "cues": {
@@ -202,5 +214,12 @@
   "cover": {
     "specimen": "specimen.html",
     "align": "xMinYMid"
+  },
+  "intro": {
+    "position": "afterHook",
+    "duration": 2.0
+  },
+  "captions": {
+    "karaoke": true
   }
 }

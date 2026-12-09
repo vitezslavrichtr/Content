@@ -5,6 +5,7 @@
 // chosen voice's word timings, so switching --voice A/C re-times the whole video.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { loadEpisode, align, sceneWindows, cue, captionGroups } from './lib/script.mjs';
 import * as S from './lib/scenes.mjs';
 
@@ -18,16 +19,45 @@ const SFX = {
   pop: { hit: 0.111, len: 0.35 }, 'pop-2': { hit: 0.032, len: 0.3 },
   thump: { hit: 0.133, len: 0.6 }, 'thump-2': { hit: 0.0, len: 0.5 },
   swish: { hit: 0.199, len: 0.8 }, 'swish-2': { hit: 0.082, len: 0.7 },
+  // the click from chilldesign.net (embedded in the site's script), level-matched copy
+  click: { hit: 0.035, len: 0.3, file: 'click-norm' },
 };
 
-export function build(epDir, voice) {
+// Caption width with the real Inter (variable, wght 600) so a line never leaves the frame.
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+let _inter;
+function captionWidth(text, size = 57.306, tracking = -1.7192) {
+  try {
+    if (!_inter) { const fontkit = require('fontkit'); _inter = fontkit.openSync(path.join(TEMPLATE, 'assets/fonts/Inter-latin.woff2')); _inter = _inter.getVariation ? _inter.getVariation({ wght: 600 }) : _inter; }
+    const run = _inter.layout(text);
+    return run.advanceWidth * size / _inter.unitsPerEm + tracking * [...text].length + 2 * 12.627;
+  } catch (e) { return [...text].length * 29.5 + 25; }
+}
+
+export function build(epDir, voice, { overlay = false } = {}) {
   const ep = loadEpisode(epDir);
   voice = voice || ep.voice.default;
   const vdir = path.join(ep.dir, 'vo', voice);
   const timing = JSON.parse(fs.readFileSync(path.join(vdir, 'timing.json'), 'utf8'));
   const { words, warnings } = align(ep, timing);
   if (warnings.length) console.warn('alignment warnings:\n  ' + warnings.join('\n  '));
-  const { wins, total, voiceEnd } = sceneWindows(ep, words);
+
+  // ---- intro (Design Archive logo): a gap is opened in the voice clock and the voice is split around it
+  const INTRO = ep.intro ? { position: ep.intro.position || 'afterHook', duration: ep.intro.duration ?? 2 } : null;
+  let split = null;
+  if (INTRO) {
+    const hookWords = words.filter(w => w.scene === 'hook');
+    split = INTRO.position === 'start' ? 0 : f(hookWords[hookWords.length - 1].end + 0.12);
+    words.forEach(w => { if (w.start >= split) { w.start = f(w.start + INTRO.duration); w.end = f(w.end + INTRO.duration); } });
+  }
+  const sw = sceneWindows(ep, words);
+  let { wins } = sw; const { total, voiceEnd } = sw;
+  if (INTRO) {
+    const iw = { id: 'intro', start: split, end: split + INTRO.duration };
+    if (INTRO.position === 'start') { wins[0].start = iw.end; wins = [iw, ...wins]; }
+    else { const k = wins.findIndex(w => w.id === 'hook'); wins[k].end = iw.start; wins[k + 1].start = iw.end; wins.splice(k + 1, 0, iw); }
+  }
   const W = Object.fromEntries(wins.map(w => [w.id, w]));
   const cueIn = scene => phrase => cue(words, scene, phrase).t;
   const emphStarts = scene => words.filter((w, k) => w.scene === scene && w.emph && !(words[k - 1] && words[k - 1].emph)).map(w => w.start);
@@ -39,7 +69,10 @@ export function build(epDir, voice) {
   for (const [k, phrase] of Object.entries(ep.scenes.ident.cues)) { const r = cue(words, 'ident', phrase, from); identCues[k] = r.t; from = r.i + 1; }
 
   const has = id => !!W[id];
-  const hook = S.hook({ ep, win: W.hook, frag, emphTimes: emphStarts('hook') });
+  const mediaDir = path.resolve(ep.dir, ep.mediaDir || 'media');
+  const hookItems = ep.scenes.hook?.gallery?.map((it, k) => { const t = cueIn('hook')(it.cue); return { ...it, src: `media/${it.src}`, t, t0: k === 0 && t < 0.35 }; }) || null;
+  const hook = S.hook({ ep, win: W.hook, frag, emphTimes: emphStarts('hook'), items: hookItems });
+  const introHtml = INTRO && S.intro({ win: W.intro });
   const ident = S.ident({ ep, win: W.ident, c: identCues });
   const origin = S.origin({ ep, win: W.origin, words, cueIn: cueIn('origin') });
   const anatomy = S.anatomy({ ep, win: W.anatomy, frag, cueIn: cueIn('anatomy') });
@@ -49,19 +82,22 @@ export function build(epDir, voice) {
   const chromeWin = { start: W.origin.start, end: W.outro.start };
   const chrome = S.chrome({ ep, win: chromeWin, steps: ['anatomy', 'today'].filter(has).map(id => W[id].start),
     hide: has('contrast') ? [[W.contrast.start, W.contrast.end]] : [] });
-  const groups = captionGroups(words, { skipScenes: ['ident', 'outro'], bigScenes: ['hook'], lightScenes: ['contrast'] });
-  const caps = S.captions({ groups });
+  const groups = captionGroups(words, { skipScenes: ['ident', 'outro'], lightScenes: ['contrast'], maxChars: 30 });
+  groups.forEach(g => { const w = captionWidth(g.words.map(x => x.text).join(' ')); if (w > 1000) g.fontSize = +(57.306 * 1000 / w).toFixed(2); });
+  const caps = S.captions({ groups, karaoke: ep.captions?.karaoke !== false });
 
   // ---- sound effects, placed so each hit lands one frame after its picture
   const sfx = [];
   const rot = {};
-  const add = (kind, t, vol) => { const n = (rot[kind] = (rot[kind] || 0) + 1); const name = n % 2 ? kind : `${kind}-2`; const s = SFX[name];
-    sfx.push({ name, start: f(Math.max(0, t + 1 / 30 - s.hit)), dur: s.len, vol }); };
+  const add = (kind, t, vol) => { const n = (rot[kind] = (rot[kind] || 0) + 1); const name = n % 2 || !SFX[`${kind}-2`] ? kind : `${kind}-2`; const s = SFX[name];
+    sfx.push({ name: s.file || name, start: f(Math.max(0, t + 1 / 30 - s.hit)), dur: s.len, vol }); };
   // ratchet ticks while a year ruler travels: one per decade crossed, at least 90 ms apart, at most 4
   const decadeTicks = (start, dur, y0, y1) => { const out = []; let last = y0;
     for (let i = 0; i <= 90; i++) { const y = y0 + (y1 - y0) * S.spring(i / 90); const t = start + (i / 90) * dur;
       if (Math.floor(y / 10) !== Math.floor(last / 10) && (!out.length || t - out[out.length - 1] >= 0.09)) out.push(t); last = y; }
     return out.slice(0, 4); };
+  if (hookItems) hookItems.filter(it => !it.t0).forEach(it => add('click', it.t, 0.32));
+  if (INTRO) add('click', W.intro.start + 0.72, 0.42);
   add('swish', W.ident.start, 0.22);
   decadeTicks(ident.rulerStart, ident.rulerDur, ident.startYear, ident.center).forEach((t, k) => add('tick', t, f(Math.max(0.08, 0.22 - k * 0.025))));
   add('thump', identCues.title1, 0.5);
@@ -79,7 +115,7 @@ export function build(epDir, voice) {
   sfx.forEach(s => { let l = laneEnd.findIndex(e => s.start >= e); if (l < 0) { l = laneEnd.length; laneEnd.push(0); } s.lane = 12 + l; laneEnd[l] = s.start + s.dur; });
 
   // ---- write the HyperFrames project
-  const out = path.join(ep.dir, 'build', voice);
+  const out = path.join(ep.dir, 'build', voice + (overlay ? '-overlay' : ''));
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(path.join(out, 'compositions'), { recursive: true });
   fs.cpSync(path.join(TEMPLATE, 'assets'), path.join(out, 'assets'), { recursive: true });
@@ -87,13 +123,14 @@ export function build(epDir, voice) {
   const music = ep.music && path.join(ep.dir, 'audio', ep.music.file);
   const hasMusic = music && fs.existsSync(music);
   if (hasMusic) fs.copyFileSync(music, path.join(out, 'assets', 'music.mp3'));
+  if (fs.existsSync(mediaDir)) fs.cpSync(mediaDir, path.join(out, 'assets', 'media'), { recursive: true });
 
-  const comps = { hook, ident: ident.html, origin: origin.html, anatomy: anatomy.html, outro: outro.html, chrome, captions: caps };
+  const comps = { hook, ...(INTRO ? { intro: introHtml } : {}), ident: ident.html, origin: origin.html, anatomy: anatomy.html, outro: outro.html, chrome, captions: caps };
   if (contrast) comps.contrast = contrast.html;
   if (today) comps.today = today.html;
   for (const [id, html] of Object.entries(comps)) fs.writeFileSync(path.join(out, 'compositions', `${id}.html`), typeof html === 'string' ? html : html.html);
 
-  const Z = { hook: 10, ident: 11, origin: 12, anatomy: 13, today: 14, contrast: 40, outro: 41 };
+  const Z = { hook: 10, intro: 11, ident: 12, origin: 13, anatomy: 14, today: 15, contrast: 40, outro: 41 };
   // a scene stays under the next one only while that one transitions in over it
   const OVERLAP = { ident: 0.45, contrast: 0.32 };
   const host = (id, start, dur, lane, z, kind = 'graphics') =>
@@ -107,6 +144,13 @@ export function build(epDir, voice) {
     return `      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="${total}" data-volume="1" data-fade-in="0.3" data-fade-out="1.4" data-track-index="11" data-automation="${JSON.stringify(lane).replace(/"/g, '&quot;')}"></audio>`;
   })() : '';
 
+  // voice clips: split around the intro so the gap is silent and nothing is re-recorded
+  const voDur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(vdir, 'voice.mp3')], { encoding: 'utf8' }).trim();
+  const voClips = !INTRO ? `      <audio id="vo" class="clip" src="assets/vo.mp3" data-start="0" data-volume="1" data-track-index="10"></audio>`
+    : INTRO.position === 'start' ? `      <audio id="vo" class="clip" src="assets/vo.mp3" data-start="${INTRO.duration}" data-volume="1" data-track-index="10"></audio>`
+    : `      <audio id="vo" class="clip" src="assets/vo.mp3" data-start="0" data-duration="${split}" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo2" class="clip" src="assets/vo.mp3" data-start="${f(split + INTRO.duration)}" data-media-start="${split}" data-volume="1" data-track-index="10"></audio>`;
+  const overlayTag = overlay ? `      <img id="review-overlay" class="clip" src="assets/review/ig-safezones.png" alt="" data-layout-ignore data-start="0" data-duration="${total}" data-track-index="5" style="position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:.22;z-index:99" />` : '';
   const index = `<!doctype html>
 <html lang="en">
   <head>
@@ -124,7 +168,8 @@ export function build(epDir, voice) {
     <div id="root" data-composition-id="main" data-start="0" data-duration="${total}" data-width="1080" data-height="1920" data-fps="30">
       <div id="frame-bg"></div>
 ${hosts.join('\n')}
-      <audio id="vo" class="clip" src="assets/vo.mp3" data-start="0" data-volume="1" data-track-index="10"></audio>
+${overlayTag}
+${voClips}
 ${musicLane}
 ${sfx.map((s, k) => `      <audio id="sfx${k}" class="clip" src="assets/sfx/${s.name}.mp3" data-start="${s.start}" data-duration="${s.dur}" data-volume="${s.vol}" data-track-index="${s.lane}"></audio>`).join('\n')}
     </div>
@@ -194,8 +239,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const dir = args.find(a => !a.startsWith('--'));
   const vi = args.indexOf('--voice');
   const voice = vi >= 0 ? args[vi + 1] : undefined;
-  if (!dir) { console.error('usage: node tools/build.mjs <episodeDir> [--voice A|C]'); process.exit(1); }
-  const { out, report } = build(dir, voice);
+  if (!dir) { console.error('usage: node tools/build.mjs <episodeDir> [--voice A|C] [--overlay]'); process.exit(1); }
+  const { out, report } = build(dir, voice, { overlay: args.includes('--overlay') });
   console.log(`built ${out}`);
   console.log(JSON.stringify(report, null, 2));
 }

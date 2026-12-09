@@ -30,12 +30,12 @@ Tvůj web má černý režim (◐). Technicky je to `filter: invert(1)` přes ce
 
 | | | | |
 |---|---|---|---|
-| ![0 s](assets/production-stills/C_000.0s.png) | ![1,6 s](assets/production-stills/C_001.6s.png) | ![7 s](assets/production-stills/C_007.0s.png) | ![12,6 s](assets/production-stills/C_012.6s.png) |
-| **0,0 s — snímek 0.** Kompletní vzorek + hook už na obrazovce (náhled ve feedu). | **1,6 s — hook.** Slovo se rozsvítí, když zazní; zvýraznění + punch-in. | **7,0 s — ident.** Osa dosedne na 1950s–60s přesně na „Swiss“; blackletter, „aka“ po slovech. | **12,6 s — origin.** Mapová karta z webu (v černém režimu světlá), špendlíky na názvech měst. |
-| ![20,4 s](assets/production-stills/C_020.4s.png) | ![22,9 s](assets/production-stills/C_022.9s.png) | ![26,9 s](assets/production-stills/C_026.9s.png) | ![30,6 s](assets/production-stills/C_030.6s.png) |
-| **20,4 s — anatomy 2/3.** Vrstvy vzorku se odkryjí na cue; anotace „flush left“. | **22,9 s — anatomy 3/3.** Asymetrie a white space. | **26,9 s — invert flip.** Světlý režim webu: „Decoration“ vs „Clarity“. | **30,6 s — outro.** Osa k roku 1981 (Memphis), hvězda, podpis Design Archive. |
+| ![0 s](assets/production-stills/C_000.0s.png) | ![1,6 s](assets/production-stills/C_001.6s.png) | ![5,6 s](assets/production-stills/C_005.6s.png) | ![9,4 s](assets/production-stills/C_009.4s.png) |
+| **0,0 s — snímek 0.** První obrázek a hook titulek (CC box) už na obrazovce. | **1,6 s — hook.** Obrázky cvakají do pozic z tvé Figmy, zvuk cvaknutí z webu; zvýrazněné slovo v černém boxu. | **5,6 s — intro.** Logo Design Archive přijede zprava s křivkou z Figmy, písmena se skládají. | **9,4 s — ident.** Osa dosedne na 1950s–60s na „Swiss“; blackletter, „aka“, badge. |
+| ![15 s](assets/production-stills/C_015.0s.png) | ![23,6 s](assets/production-stills/C_023.6s.png) | ![28,9 s](assets/production-stills/C_028.9s.png) | ![32,9 s](assets/production-stills/C_032.9s.png) |
+| **15,0 s — origin.** Mapová karta z webu (v černém režimu světlá), špendlíky na názvech měst. | **23,6 s — anatomy 3/3.** Vrstvy vzorku se odkryjí na cue; vše uvnitř bezpečné plochy z Figmy. | **28,9 s — invert flip.** Světlý režim webu: „Decoration“ vs „Clarity“. | **32,9 s — outro.** Osa k roku 1981 (Memphis), hvězda, podpis Design Archive. |
 
-Boardy: [bezpečná zóna Reels](../creative-direction/frames/f01-safezones.png) · [cover s výřezem 3:4](../creative-direction/frames/f02-cover-guides.png) · [mřížka profilu](../creative-direction/frames/f03-profile-grid.png)
+Kontrolní video s UI Instagramu: `production/episodes/002-swiss-style-quick/out/DA-002-swiss-style-quick_voice-C_review-overlay.mp4` · Boardy: [bezpečná zóna Reels](../creative-direction/frames/f01-safezones.png) · [cover s výřezem 3:4](../creative-direction/frames/f02-cover-guides.png) · [mřížka profilu](../creative-direction/frames/f03-profile-grid.png)
 
 ---
 
@@ -57,7 +57,11 @@ Horní lišta (pravítko + navigace epizod jako About/Design/Archive na webu) b�
 
 ---
 
-## 4. Titulky
+## 4. Titulky, intro a obrázky podle tvé Figmy
+
+**Aktualizace (Figma Workplace):** titulky používají tvůj **CC box** (bílý box, Inter SemiBold 57,3 px, y 1564). Video má **intro s logem Design Archive** s animací z Figmy (po hooku). Obrázky se **cvakají** do pozic z frame „Safe zones s obrázkama“ se zvukem cvaknutí z webu. Detail: [`production/README.md`](../production/README.md#podle-tvé-figmy-workplace). Text níže popisuje původní variantu titulků a platí jen tam, kde tomu Figma neodporuje.
+
+### Původní popis
 
 Každé video má **anglické titulky vypálené do obrazu**, generované automaticky z časů slov voiceoveru (nic se nepřidává ručně):
 

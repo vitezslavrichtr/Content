@@ -3,6 +3,8 @@
 //   node tools/render.mjs episodes/002-swiss-style-quick --voice C     (one voice)
 //   node tools/render.mjs episodes/002-swiss-style-quick --voice all   (every voice that has a recording)
 //   add --draft for a fast low-quality preview render
+//   add --overlay for a review render with the Instagram UI template from Figma at 22 % on top (never for publishing)
+//   add --export <dir> to copy the finished MP4s, covers and captions to a folder (e.g. Desktop/Design Archive/export)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -31,8 +33,12 @@ function check(dir) {
   const r = JSON.parse(raw);
   const secs = ['lint', 'runtime', 'layout', 'motion', 'contrast', 'craft', 'audio'];
   const errors = secs.flatMap(s => r[s].findings.filter(x => x.severity === 'error').map(x => `${s}:${x.code} ${x.selector || ''}`));
-  const warnings = secs.flatMap(s => r[s].findings.filter(x => x.severity === 'warning').map(x => `${s}:${x.code} ${x.selector || ''}`));
-  return { ok: r.ok, errors, warnings };
+  // Captions sit at y 1564 by design (Figma CC component), below HyperFrames' generic Reels text band: accepted, reported apart.
+  const isAccepted = x => x.code === 'outside_safe_zone' && x.selector === '#captions';
+  const all = secs.flatMap(s => r[s].findings.filter(x => x.severity === 'warning').map(x => ({ s, x })));
+  const warnings = all.filter(({ x }) => !isAccepted(x)).map(({ s, x }) => `${s}:${x.code} ${x.selector || ''}`);
+  const accepted = [...new Set(all.filter(({ x }) => isAccepted(x)).map(({ s, x }) => `${s}:${x.code} ${x.selector} (Figma caption position y 1564)`))];
+  return { ok: r.ok, errors, warnings, accepted };
 }
 
 function finish(src, dst) {
@@ -71,7 +77,10 @@ function verify(file) {
 const args = process.argv.slice(2);
 const dir = args.find(a => !a.startsWith('--'));
 const vi = args.indexOf('--voice');
-const draft = args.includes('--draft');
+const overlay = args.includes('--overlay');
+const draft = args.includes('--draft') || overlay;
+const ei = args.indexOf('--export');
+const exportDir = ei >= 0 ? args[ei + 1] : process.env.DA_EXPORT_DIR;
 const ep = loadEpisode(dir);
 const voices = vi >= 0 && args[vi + 1] !== 'all' ? [args[vi + 1]] : (vi >= 0 ? Object.keys(ep.voice.candidates).filter(v => fs.existsSync(path.join(ep.dir, 'vo', v, 'timing.json'))) : [ep.voice.default]);
 const outDir = path.join(ep.dir, 'out');
@@ -80,11 +89,11 @@ const summary = [];
 
 for (const voice of voices) {
   console.log(`\n=== ${ep.id} · voice ${voice} ===`);
-  const { out, report } = build(dir, voice);
+  const { out, report } = build(dir, voice, { overlay });
   const c = check(out);
-  console.log(`check: ${c.errors.length} errors, ${c.warnings.length} warnings`);
+  console.log(`check: ${c.errors.length} errors, ${c.warnings.length} warnings${c.accepted.length ? `, accepted: ${c.accepted.join('; ')}` : ''}`);
   if (c.errors.length) { console.log(c.errors.join('\n')); process.exit(1); }
-  const base = `DA-${ep.id}_voice-${voice}${draft ? '_draft' : ''}`;
+  const base = `DA-${ep.id}_voice-${voice}${overlay ? '_review-overlay' : draft ? '_draft' : ''}`;
   const tmp = path.join(outDir, `${base}.tmp.mp4`), final = path.join(outDir, `${base}.mp4`);
   const t0 = Date.now();
   hf(out, ['render', '-o', tmp, '--fps', String(IG.fps), ...(draft ? ['--quality', 'draft'] : IG.video), '--workers', '4', '--quiet'], { stdio: 'inherit' });
@@ -92,7 +101,7 @@ for (const voice of voices) {
   fs.rmSync(tmp);
   const v = verify(final);
   v.renderSeconds = Math.round((Date.now() - t0) / 1000);
-  v.voice = voice; v.check = { errors: c.errors.length, warnings: c.warnings };
+  v.voice = voice; v.check = { errors: c.errors.length, warnings: c.warnings, accepted: c.accepted };
   fs.copyFileSync(path.join(out, 'captions.srt'), path.join(outDir, `${base}.srt`));
   fs.writeFileSync(path.join(outDir, `${base}.report.json`), JSON.stringify({ ...v, build: report }, null, 2));
   console.log(JSON.stringify(v, null, 2));
@@ -107,4 +116,9 @@ const cover = path.join(outDir, `DA-${ep.id}_cover.png`);
 fs.copyFileSync(png, cover);
 ff(['-y', '-i', cover, '-q:v', '2', cover.replace(/\.png$/, '.jpg')]);
 console.log(`cover: ${cover}`);
+if (exportDir && !draft) {
+  fs.mkdirSync(exportDir, { recursive: true });
+  for (const fname of fs.readdirSync(outDir)) if (/\.(mp4|png|jpg|srt)$/.test(fname)) fs.copyFileSync(path.join(outDir, fname), path.join(exportDir, fname));
+  console.log(`exported to ${exportDir}`);
+}
 console.log(`\n${summary.map(s => `${s.file}: ${s.instagramReady ? 'Instagram-ready' : 'CHECK ' + s.fails.join(', ')} · ${s.duration}s · ${s.sizeMB} MB · ${s.loudness.integratedLUFS} LUFS / ${s.loudness.truePeakDBTP} dBTP`).join('\n')}`);

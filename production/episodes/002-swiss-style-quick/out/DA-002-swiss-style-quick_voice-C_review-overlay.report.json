@@ -1,0 +1,83 @@
+{
+  "file": "DA-002-swiss-style-quick_voice-C_review-overlay.mp4",
+  "sizeMB": 4.4,
+  "duration": 33.9,
+  "video": {
+    "codec": "h264",
+    "profile": "Constrained Baseline",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "bitrateMbps": 0.9
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bitrateKbps": 217
+  },
+  "loudness": {
+    "integratedLUFS": -14,
+    "truePeakDBTP": -1.4
+  },
+  "instagramReady": true,
+  "fails": [],
+  "renderSeconds": 89,
+  "voice": "C",
+  "check": {
+    "errors": 0,
+    "warnings": [],
+    "accepted": [
+      "layout:outside_safe_zone #captions (Figma caption position y 1564)"
+    ]
+  },
+  "build": {
+    "episode": "002-swiss-style-quick",
+    "voice": "C",
+    "total": 33.797,
+    "voiceEnd": 29.147,
+    "wpm": 109,
+    "scenes": [
+      {
+        "id": "hook",
+        "start": 0,
+        "end": 5
+      },
+      {
+        "id": "intro",
+        "start": 5,
+        "end": 7
+      },
+      {
+        "id": "ident",
+        "start": 7,
+        "end": 11.88
+      },
+      {
+        "id": "origin",
+        "start": 11.88,
+        "end": 16.8
+      },
+      {
+        "id": "anatomy",
+        "start": 16.8,
+        "end": 26.64
+      },
+      {
+        "id": "contrast",
+        "start": 26.64,
+        "end": 29.597
+      },
+      {
+        "id": "outro",
+        "start": 29.597,
+        "end": 33.797
+      }
+    ],
+    "captionGroups": 19,
+    "sfx": 24,
+    "music": false,
+    "warnings": []
+  }
+}
