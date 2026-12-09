@@ -51,7 +51,7 @@ Plná epizoda (~55 s) má 7 scén, Quick (~30 s) jich má 6 (bez Today). Všechn
 | **Anatomy** | 3 pravidla, vzorek se staví po vrstvách, anotace na zvýrazněném slově | Hard cut + tick |
 | **Contrast** | Světlý režim webu, dvě karty (s čím se styl plete vs. styl) | Invert flip |
 | **Today** | „Still in use“ + dnešní použití → **remake** (card lift) | Invert flip zpět |
-| **Outro** | Osa k dalšímu stylu, „Next“, hvězda, podpis (bez titulků) | Hard cut |
+| **Finale** | Montáž prací ve stylu (přes celý rám / dvojice / na černé), poslední věta a titulek až do střihu, 8 snímků jedné práce na černé = smyčka do snímku 0. Bez end card a „Next“ (podle `ref1`) | Hard cut + cvaknutí |
 
 Horní lišta (pravítko + navigace epizod jako About/Design/Archive na webu) běží od Origin do Today a v invert flipu se skryje.
 
@@ -115,6 +115,7 @@ Oba zůstávají kandidáty. V repozitáři je každý hlas zvlášť (`vo/A`, `
 | Covery | světlé | **černé** |
 | Bezpečná zóna | odhad (14 % / 35 %) | **ověřená `hyperframes check` (Reels)** |
 | Hlas | doporučen C | **A i C jako kandidáti, výměna jedním přepínačem** |
+| Konec | end card (osa k dalšímu stylu, podpis) | **montáž prací + tvrdý střih podle `ref1`, smyčka do snímku 0** |
 
 ---
 

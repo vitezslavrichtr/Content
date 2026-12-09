@@ -19,12 +19,6 @@
     "prev": "Frutiger Aero",
     "next": "Memphis"
   },
-  "next": {
-    "style": "Memphis Design",
-    "year": 1981,
-    "class": "M",
-    "tag": "Milan"
-  },
   "fragmentsDir": "../002-swiss-style/fragments",
   "voice": {
     "candidates": {
@@ -191,9 +185,36 @@
         "labelCue": "clarity."
       }
     },
-    "outro": {
+    "finale": {
       "silent": true,
-      "duration": 4.2
+      "gap": 0.35,
+      "button": 0.27,
+      "shots": [
+        {
+          "src": "swiss-06-tall.png",
+          "kind": "bleed",
+          "dur": 0.6
+        },
+        {
+          "pair": [
+            "swiss-01-banner.png",
+            "swiss-02-specimen.png"
+          ],
+          "dur": 0.55
+        },
+        {
+          "pair": [
+            "swiss-03-remake.png",
+            "swiss-05-strip.png"
+          ],
+          "dur": 0.5
+        },
+        {
+          "src": "swiss-04-poster.png",
+          "kind": "slot",
+          "slot": 3
+        }
+      ]
     }
   },
   "music": null,
@@ -204,7 +225,7 @@
   },
   "intro": {
     "position": "afterHook",
-    "duration": 2.0
+    "duration": 2
   },
   "captions": {
     "karaoke": true

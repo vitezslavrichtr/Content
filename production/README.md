@@ -43,7 +43,7 @@ production/
     render.mjs                  check → render → Instagram finishing → ověření (--overlay, --export)
     rasterize.mjs               HTML/SVG fragment → PNG (např. obrázky do galerie)
     lib/script.mjs              scénář, výslovnost, zarovnání slov, cue, skupiny titulků
-    lib/scenes.mjs              generátory scén (hook, ident, origin, anatomy, contrast, today, outro, chrome, titulky)
+    lib/scenes.mjs              generátory scén (hook, intro, ident, origin, anatomy, contrast, today, finale, chrome, titulky)
   episodes/
     _template/                  kostra nové epizody
     002-swiss-style/            plná 55s epizoda (čeká na voiceover)
@@ -85,7 +85,8 @@ Interaktivní náhled v prohlížeči: `cd episodes/NNN-styl/build/C && npx hype
    - Styl je **CC box z tvé Figmy** (viz níže): bílý box, Inter SemiBold 57,3 px, horní hrana y 1564.
    - Slova se „rozsvěcí“ přesně v okamžiku vyslovení (šedá → černá).
    - `*zvýrazněné*` slovo dostane černý box s bílým textem a krátký stisk 0,94 → 1.
-   - V identu a outru se titulky nezobrazují: řečený text je tam přímo grafikou (název stylu, „Next: …“).
+   - V identu se titulky nezobrazují: řečený název stylu je tam přímo grafikou.
+   - Poslední věta zůstává na obrazovce přes závěrečnou montáž až do střihu (jako v `ref1`).
    - Kopie titulků jako `.srt` je v `out/` (pro kontrolu, případně pro titulky v aplikaci).
 
 ## Výměna hlasu A ↔ C
@@ -149,6 +150,34 @@ Hlas se kolem intra **rozdělí** (dvě audio stopy se stejného souboru s posun
 
 Soubory patří do `episodes/<id>/media/` (nebo do sdílené složky přes `mediaDir`). `slot` je pozice z Figmy (0–5; vrstvení podle Figmy), `cue` je slovo, na kterém obrázek cvakne. Vlastní pozice: `"box": { "x": 120, "y": 700, "w": 400, "h": 300 }`. Obrázek s cue v prvních 0,35 s je vidět už na snímku 0.
 
+### Konec videu: montáž místo závěrečné karty (podle `ref1`)
+
+Žádná end card, logo ani „Next“. Video končí rychlou montáží prací ve stylu a tvrdým střihem:
+
+```json
+"scenes": { "finale": {
+  "hold": 0.6, "button": 0.27,
+  "shots": [
+    { "src": "tall.png", "kind": "bleed" },
+    { "pair": ["a.png", "b.png"] },
+    { "src": "c.png", "kind": "fit" },
+    { "src": "fotka-1.jpg", "kind": "slot", "slot": 3 }
+  ]
+} }
+```
+
+- **S hlasem** (plná epizoda): poslední řádek scénáře má `"scene": "finale"` a jednu shrnující větu bez výzvy. Střihy padají na začátky slov a ke konci zrychlují. Poslední záběr montáže drží `hold` s po posledním slově.
+- **Bez hlasu** (Quick): `"silent": true`, každý záběr má `dur` (s), montáž začne `gap` s po poslední větě.
+- **Druhy záběrů:**
+  - `bleed`: přes celý rám, ideálně obrázek 9:16;
+  - `fit`: na šířku, vystředěný na černé;
+  - `pair`: dvě práce pod sebou;
+  - `slot`: pozice z Figmy jako v hooku;
+  - `small`: malá, vystředěná na černé.
+- **Každý střih** = cvaknutí z webu. Práce po střihu dosedne (1,04 → 1, `expo.out`).
+- **Poslední záběr (`button`, 0,27 s ≈ 8 snímků):** jedna práce na černé, pak tvrdý střih. Když je to **stejný obrázek ve stejném slotu jako první obrázek hooku**, Reel se plynule zacyklí do snímku 0.
+- **Poslední titulek** zůstane až do střihu. Kontrola HyperFrames proto hlásí `line_unread` (poslední štítek je krátce). Render ho u epizod s finale vede jako akceptovaný, s důvodem v reportu.
+
 ### Kontrolní render s overlayem a export do složky
 
 ```bash
@@ -160,7 +189,7 @@ node tools/render.mjs episodes/002-swiss-style-quick --voice all --export "<cest
 
 ### Kontrola bezpečných zón
 
-`hyperframes check --safe-zone reels` hlídá obecné pásmo textu (y 269–1248). Titulky jsou podle tvé Figmy níž (y 1564). Render je proto vede jako **akceptované** (`check.accepted` v reportu), ne jako chybu. Ostatní text musí v pásmu zůstat.
+`hyperframes check --safe-zone reels` hlídá obecné pásmo textu (y 269–1248). Titulky jsou podle tvé Figmy níž (y 1564). Render je proto vede jako **akceptované** (`check.accepted` v reportu), ne jako chybu. Ostatní text musí v pásmu zůstat. Druhá akceptovaná výjimka je `line_unread` u konce s montáží (viz výše).
 
 ## Kontrakt pro grafiku (fragmenty)
 
@@ -173,7 +202,7 @@ node tools/render.mjs episodes/002-swiss-style-quick --voice all --export "<cest
 
 ## Stav a limity
 
-- ✅ **`002-swiss-style-quick`** je vyrenderovaná pro **A i C** (`out/`), kontrola HyperFrames prošla s 0 chybami a 0 varováními, export je `instagramReady`.
-- ⏸ **`002-swiss-style`** (plná 55s verze) má hotová data i grafiku; projde buildem i kontrolou (otestováno se syntetickým časováním). Čeká jen na voiceover. Magnific aktuálně odmítá generovat kvůli **nezaplacené platbě předplatného**. Po opravě: ~156 kr. za hlas.
+- ✅ **`002-swiss-style-quick`** je vyrenderovaná pro **A i C** (`out/`) s novým koncem podle `ref1`. Kontrola HyperFrames: 0 chyb, 0 neakceptovaných varování. Export je `instagramReady`.
+- ⏸ **`002-swiss-style`** (plná 55s verze) má hotová data i grafiku; projde buildem i kontrolou (otestováno se syntetickým časováním). Čeká jen na voiceover. Poslední věta je teď „Seventy years on, the *grid* is still holding it all together.“ místo „Next on Design Archive: Memphis.“. Magnific aktuálně odmítá generovat kvůli **nezaplacené platbě předplatného**. Po opravě: ~161 kr. za hlas.
 - Hudební podkres zatím chybí (stejný důvod). Pipeline ho přimíchá automaticky z `audio/music.mp3` s duckingem pod hlasem.
 - Záložní přepis řeči (whisper.cpp přes `hyperframes transcribe`) není nainstalovaný. Časy slov bereme z Magnific, což je přesnější.

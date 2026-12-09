@@ -282,7 +282,7 @@ export function anatomy({ ep, win, frag, cueIn }) {
 }
 
 // ---------------------------------------------------------------- CONTRAST (the invert flip: the site's light theme)
-export function contrast({ ep, win, frag, cueIn }) {
+export function contrast({ ep, win, frag, cueIn, fadeOut = true }) {
   const S = ep.scenes.contrast, L = t => f(t - win.start);
   const dur = win.end - win.start;
   const l = { card: cueIn(S.left.cue) - 0.9, label: cueIn(S.left.labelCue) };
@@ -308,7 +308,7 @@ export function contrast({ ep, win, frag, cueIn }) {
       tl.fromTo("#contrast-Ll", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${L(l.label)});
       tl.fromTo("#contrast-R", { opacity: 0, y: 120, scale: 1.1 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, ${L(r.card)});
       tl.fromTo("#contrast-Rl", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${L(r.label)});
-      tl.fromTo("#contrast-all", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, ${f(dur - 0.3)});
+      ${fadeOut ? `tl.fromTo("#contrast-all", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, ${f(dur - 0.3)});` : ''}
       `,
     }),
   };
@@ -348,44 +348,72 @@ export function today({ ep, win, frag, cueIn, emphTimes }) {
   };
 }
 
-// ---------------------------------------------------------------- OUTRO (ruler to the next style, series signature)
-export function outro({ ep, win, cueIn }) {
-  const silent = !!win.silent;
+// ---------------------------------------------------------------- FINALE (the ending: a fast montage of works, then a hard cut)
+// Built after the reference ending (ref1): no end card. Works cut in one after another (each cut = the site's
+// click), the last montage shot holds a beat after the final word, then one small work on black flashes for a
+// few frames and the video cuts. Placing that last work in the hook's frame-0 slot makes the Reel loop.
+// Shot kinds: "bleed" (fills 1080×1920), "fit" (full width, centred), "pair" (two works full width, stacked),
+// "slot" (a Figma gallery slot, as in the hook), "small" (one work centred on black).
+export function finale({ win, shots }) {
   const L = t => f(t - win.start);
-  const from = Math.min(ep.span[0], ep.next.year) - 30, to = Math.max(ep.span[1], ep.next.year) + 30;
-  const yr = yearRuler('outro-yr', { top: 700, from, to, center: ep.next.year, span: [ep.next.year, ep.next.year] });
-  const startYear = Math.round((ep.span[0] + ep.span[1]) / 2 - 0.5);
-  const tNext = silent ? win.start + 0.35 : cueIn(ep.scenes.outro.cues.next);
-  const tStyle = silent ? win.start + 0.6 : cueIn(ep.scenes.outro.cues.style);
+  const img = (src, style = '') => `<img src="assets/media/${src}" alt="" style="display:block;${style}">`;
+  const shot = (s, k) => {
+    const id = `finale-s${k}`, first = k === 0 ? '' : 'opacity:0;';
+    let inner;
+    if (s.kind === 'bleed') inner = `<div class="fin-in" style="position:absolute;inset:0">${img(s.srcs[0], 'width:1080px;height:1920px;object-fit:cover;object-position:' + (s.position || '50% 50%'))}</div>`;
+    else if (s.kind === 'fit' || s.kind === 'pair') inner = `<div class="fin-in" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:${s.lift ?? 40}px">${s.srcs.map(x => img(x, 'width:1080px;height:auto')).join('')}</div>`;
+    else if (s.kind === 'slot') { const b = s.box || FIGMA_SLOTS[s.slot ?? 0];
+      inner = `<div class="da-gal" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px">${img(s.srcs[0], 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover')}</div>`; }
+    else inner = `<div class="fin-in" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:${s.lift ?? 120}px">${img(s.srcs[0], `width:${s.width ?? 560}px;height:auto`)}</div>`;
+    return `<div id="${id}" class="fin-shot" data-layout-ignore style="${first}z-index:${k + 1}">${inner}</div>`;
+  };
   return {
-    ruler: { start: win.start + 0.1, dur: 0.9, from: startYear, to: ep.next.year },
-    times: { next: tNext, style: tStyle },
     html: composition({
-      id: 'outro',
+      id: 'finale',
+      css: `.fin-shot { position:absolute; inset:0; background:#000; overflow:hidden; }`,
       body: `
-      <div id="outro-bg" style="position:absolute;inset:0;background:#000"></div>
-      ${seriesRow('outro', ep.no)}
-      <div id="outro-next" style="position:absolute;left:0;right:0;top:450px;text-align:center;font:400 40px/1 var(--font-plex);color:var(--muted)">Next</div>
-      <div id="outro-style" style="position:absolute;left:0;right:0;top:510px;text-align:center;font:600 84px/1 var(--font-inter);letter-spacing:-.026em">${ep.next.style}</div>
-      <div id="outro-year" style="position:absolute;left:0;right:0;top:622px;text-align:center;font:500 34px/1 var(--font-plex)">${ep.next.year}</div>
-      ${yr.html}
-      <div id="outro-badges" class="da-row center" style="top:860px"><span class="da-badge"><i>${ep.next.class}</i>${CLASS_NAMES[ep.next.class]}</span><span class="da-tag">${ep.next.tag}</span></div>
-      <div id="outro-mark" style="position:absolute;left:0;right:0;top:940px;text-align:center">${mark(72)}</div>
-      <div id="outro-sig" class="da-black" style="position:absolute;left:0;right:0;top:1036px;text-align:center;font-size:118px;line-height:.9;white-space:nowrap">Design Archive</div>
-      <div id="outro-by" class="da-row center" style="top:1180px"><span class="da-tag">by Chilldesign</span><span class="da-tag">chilldesign.net</span></div>`,
-      script: `
-      tl.fromTo("#outro-series", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.05);
-      tl.fromTo("#outro-yr-track", { x: ${yr.offset(startYear)} }, { x: ${yr.offset(ep.next.year)}, duration: 0.9, ease: spring }, 0.1);
-      tl.fromTo("#outro-next", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, ${L(tNext)});
-      tl.fromTo("#outro-style", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.65, ease: spring }, ${L(tStyle)});
-      tl.fromTo("#outro-year", { opacity: 0 }, { opacity: 1, duration: 0.3 }, ${f(L(tStyle) + 0.1)});
-      tl.fromTo("#outro-badges", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.65, ease: spring }, ${f(L(tStyle) + 0.2)});
-      tl.fromTo("#outro-mark", { opacity: 0, rotation: -90, scale: 0.4 }, { opacity: 1, rotation: 0, scale: 1, duration: 0.9, ease: spring }, ${f(L(tStyle) + 0.5)});
-      tl.fromTo("#outro-sig", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.65, ease: spring }, ${f(L(tStyle) + 0.7)});
-      tl.fromTo("#outro-by", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, ${f(L(tStyle) + 0.95)});
-      `,
+      <div id="finale-all" data-layout-allow-overlap style="position:absolute;inset:0">
+        ${shots.map(shot).join('\n        ')}
+      </div>`,
+      script: shots.map((s, k) => {
+        const t = L(s.t);
+        const cut = k === 0 ? '' : `tl.set("#finale-s${k}", { opacity: 1 }, ${t});`;
+        // a cut, then the work settles (the site's ease-out-expo); the last shot does not move: it is the loop frame
+        const settle = s.kind === 'slot' || k === shots.length - 1 ? '' : `tl.fromTo("#finale-s${k} .fin-in", { scale: 1.04 }, { scale: 1, duration: 0.5, ease: "expo.out" }, ${t});`;
+        return [cut, settle].filter(Boolean).join('\n      ');
+      }).join('\n      '),
     }),
   };
+}
+
+// Montage times. Silent: each shot has its own `dur`. Voiced: cuts fall on word starts across the closing line,
+// getting quicker towards the end; the last montage shot holds `hold` s after the final word, then the button shot.
+export function finaleShots(cfg, win, words) {
+  const norm = x => (Array.isArray(x.pair) ? { ...x, kind: 'pair', srcs: x.pair } : { ...x, kind: x.kind || 'bleed', srcs: [x.src] });
+  const all = cfg.shots.map(norm);
+  const button = all[all.length - 1], montage = all.slice(0, -1);
+  const buttonDur = cfg.button ?? 0.27;
+  if (win.silent) {
+    let t = win.start;
+    montage.forEach(s => { s.t = t; t += s.dur ?? 0.5; });
+    button.t = t;
+    return all;
+  }
+  const ws = words.filter(w => w.scene === 'finale');
+  const end = win.end - buttonDur;                    // = last word end + hold
+  const span = end - win.start;
+  // weights shrink towards the end (ref1: ~2 s shots slowing to ~1 s ones)
+  const wts = montage.map((_, k) => 1 - 0.35 * (k / Math.max(1, montage.length - 1)));
+  const sum = wts.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  montage.forEach((s, k) => {
+    const ideal = win.start + span * acc / sum; acc += wts[k];
+    if (k === 0) { s.t = win.start; return; }
+    const near = ws.map(w => w.start).filter(x => Math.abs(x - ideal) <= 0.25).sort((a, b) => Math.abs(a - ideal) - Math.abs(b - ideal))[0];
+    s.t = s.cue ? ws.find(w => w.text.replace(/[^\w’']/g, '') === s.cue)?.start ?? ideal : near ?? ideal;
+  });
+  button.t = end;
+  return all;
 }
 
 // ---------------------------------------------------------------- CAPTIONS (one host on the captions track)
@@ -405,8 +433,10 @@ export function captions({ groups, karaoke = true }) {
       else if (w.emph) lines.push(`tl.fromTo("#cap${k}w${j}", { color: "#000" }, { color: "#fff", duration: 0.06, ease: "none" }, ${f(w.start)});`);
       if (w.emph) lines.push(`tl.fromTo("#cap${k}w${j}", { backgroundColor: "rgba(0,0,0,0)", scale: 0.94 }, { backgroundColor: "#000", scale: 1, duration: 0.3, ease: "expo.out" }, ${f(w.start)});`);
     });
-    lines.push(`tl.fromTo("#cap${k}", { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "power2.in", immediateRender: false }, ${f(grp.close - 0.08)});`);
-    lines.push(`tl.set("#cap${k}", { opacity: 0, visibility: "hidden" }, ${f(grp.close)});`);
+    if (!grp.toEnd) {   // the closing line is cut with the picture, not faded
+      lines.push(`tl.fromTo("#cap${k}", { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "power2.in", immediateRender: false }, ${f(grp.close - 0.08)});`);
+      lines.push(`tl.set("#cap${k}", { opacity: 0, visibility: "hidden" }, ${f(grp.close)});`);
+    }
     return lines.join('\n      ');
   }).join('\n      ');
   return composition({

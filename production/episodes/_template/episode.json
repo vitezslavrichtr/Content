@@ -18,12 +18,6 @@
     "prev": "Previous style",
     "next": "Next style"
   },
-  "next": {
-    "style": "Next Style Name",
-    "year": 1981,
-    "class": "M",
-    "tag": "City"
-  },
   "voice": {
     "candidates": {
       "A": {
@@ -75,8 +69,8 @@
       "text": "Here’s a Chilldesign remake. One line about the *remake.*"
     },
     {
-      "scene": "outro",
-      "text": "Next on Design Archive: Next Style."
+      "scene": "finale",
+      "text": "One closing line that sums the style up (no call to action, no “next episode”)."
     }
   ],
   "scenes": {
@@ -197,11 +191,31 @@
         "note": "Fictional teams — concept remake"
       }
     },
-    "outro": {
-      "cues": {
-        "next": "Next",
-        "style": "Memphis."
-      }
+    "finale": {
+      "hold": 0.6,
+      "button": 0.27,
+      "shots": [
+        {
+          "src": "image-tall.jpg",
+          "kind": "bleed"
+        },
+        {
+          "pair": [
+            "image-1.jpg",
+            "image-2.jpg"
+          ]
+        },
+        {
+          "src": "image-3.jpg",
+          "kind": "fit"
+        },
+        {
+          "src": "image-1.jpg",
+          "kind": "slot",
+          "slot": 3,
+          "note": "same image + slot as the first hook gallery item = seamless loop"
+        }
+      ]
     }
   },
   "music": {
@@ -209,7 +223,6 @@
     "underVoice": 0.12,
     "tail": 0.32
   },
-  "tail": 3.0,
   "caption": "One-paragraph Instagram caption.\n\nSources: …\n\nVoiceover: AI.",
   "cover": {
     "specimen": "specimen.html",
@@ -217,7 +230,7 @@
   },
   "intro": {
     "position": "afterHook",
-    "duration": 2.0
+    "duration": 2
   },
   "captions": {
     "karaoke": true

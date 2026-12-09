@@ -51,7 +51,9 @@ export function build(epDir, voice, { overlay = false } = {}) {
     split = INTRO.position === 'start' ? 0 : f(hookWords[hookWords.length - 1].end + 0.12);
     words.forEach(w => { if (w.start >= split) { w.start = f(w.start + INTRO.duration); w.end = f(w.end + INTRO.duration); } });
   }
-  const sw = sceneWindows(ep, words);
+  // the ending (finale): with a closing line, the video ends `hold` s after the last word plus the button shot
+  const FIN = ep.scenes.finale || null;
+  const sw = sceneWindows(ep, words, FIN && !FIN.silent ? { tail: (FIN.hold ?? 0.6) + (FIN.button ?? 0.27) } : undefined);
   let { wins } = sw; const { total, voiceEnd } = sw;
   if (INTRO) {
     const iw = { id: 'intro', start: split, end: split + INTRO.duration };
@@ -76,13 +78,19 @@ export function build(epDir, voice, { overlay = false } = {}) {
   const ident = S.ident({ ep, win: W.ident, c: identCues });
   const origin = S.origin({ ep, win: W.origin, words, cueIn: cueIn('origin') });
   const anatomy = S.anatomy({ ep, win: W.anatomy, frag, cueIn: cueIn('anatomy') });
-  const contrast = has('contrast') && S.contrast({ ep, win: W.contrast, frag, cueIn: cueIn('contrast') });
+  const after = id => wins[wins.findIndex(w => w.id === id) + 1]?.id;
+  // into the finale the contrast scene cuts hard instead of fading to black
+  const contrast = has('contrast') && S.contrast({ ep, win: W.contrast, frag, cueIn: cueIn('contrast'), fadeOut: after('contrast') !== 'finale' });
   const today = has('today') && S.today({ ep, win: W.today, frag, cueIn: cueIn('today'), emphTimes: emphStarts('today') });
-  const outro = S.outro({ ep, win: W.outro, cueIn: cueIn('outro') });
-  const chromeWin = { start: W.origin.start, end: W.outro.start };
+  const finShots = has('finale') ? S.finaleShots(FIN, W.finale, words) : null;
+  const finale = finShots && S.finale({ win: W.finale, shots: finShots });
+  const chromeWin = { start: W.origin.start, end: has('finale') ? W.finale.start : total };
   const chrome = S.chrome({ ep, win: chromeWin, steps: ['anatomy', 'today'].filter(has).map(id => W[id].start),
     hide: has('contrast') ? [[W.contrast.start, W.contrast.end]] : [] });
-  const groups = captionGroups(words, { skipScenes: ['ident', 'outro'], lightScenes: ['contrast'], maxChars: 30 });
+  const groups = captionGroups(words, { skipScenes: ['ident'], lightScenes: ['contrast'], maxChars: 30 });
+  // as in ref1, the closing line stays on screen over the montage until the cut
+  const lastG = groups[groups.length - 1];
+  if (lastG && has('finale')) { lastG.close = total; lastG.toEnd = true; }
   groups.forEach(g => { const w = captionWidth(g.words.map(x => x.text).join(' ')); if (w > 1000) g.fontSize = +(57.306 * 1000 / w).toFixed(2); });
   const caps = S.captions({ groups, karaoke: ep.captions?.karaoke !== false });
 
@@ -107,8 +115,9 @@ export function build(epDir, voice, { overlay = false } = {}) {
   anatomy.ruleTimes.slice(1).forEach(t => add('pop', t, 0.12));
   if (contrast) add('thump', W.contrast.start, 0.35);
   if (today) { add('pop', today.times.live, 0.16); add('swish', today.times.remake, 0.26); }
-  decadeTicks(outro.ruler.start, outro.ruler.dur, outro.ruler.from, outro.ruler.to).forEach((t, k) => add('tick', t, f(Math.max(0.08, 0.2 - k * 0.03))));
-  add('thump', outro.times.style, 0.45);
+  // every picture switch in the finale gets the site's click (the last one is cut short by the end)
+  if (finShots) finShots.forEach(s => add('click', s.t, 0.32));
+  sfx.forEach(s => { s.dur = f(Math.min(s.dur, total - s.start)); });
   sfx.sort((a, b) => a.start - b.start);
   // effect lanes: the lowest lane the clip does not overlap
   const laneEnd = [];
@@ -125,12 +134,13 @@ export function build(epDir, voice, { overlay = false } = {}) {
   if (hasMusic) fs.copyFileSync(music, path.join(out, 'assets', 'music.mp3'));
   if (fs.existsSync(mediaDir)) fs.cpSync(mediaDir, path.join(out, 'assets', 'media'), { recursive: true });
 
-  const comps = { hook, ...(INTRO ? { intro: introHtml } : {}), ident: ident.html, origin: origin.html, anatomy: anatomy.html, outro: outro.html, chrome, captions: caps };
+  const comps = { hook, ...(INTRO ? { intro: introHtml } : {}), ident: ident.html, origin: origin.html, anatomy: anatomy.html, chrome, captions: caps };
+  if (finale) comps.finale = finale.html;
   if (contrast) comps.contrast = contrast.html;
   if (today) comps.today = today.html;
   for (const [id, html] of Object.entries(comps)) fs.writeFileSync(path.join(out, 'compositions', `${id}.html`), typeof html === 'string' ? html : html.html);
 
-  const Z = { hook: 10, intro: 11, ident: 12, origin: 13, anatomy: 14, today: 15, contrast: 40, outro: 41 };
+  const Z = { hook: 10, intro: 11, ident: 12, origin: 13, anatomy: 14, today: 15, contrast: 40, finale: 41 };
   // a scene stays under the next one only while that one transitions in over it
   const OVERLAP = { ident: 0.45, contrast: 0.32 };
   const host = (id, start, dur, lane, z, kind = 'graphics') =>
@@ -141,7 +151,7 @@ export function build(epDir, voice, { overlay = false } = {}) {
 
   const musicLane = hasMusic ? (() => {
     const lane = { version: 1, lanes: [{ target: 'volume', points: [{ t: 0, v: ep.music.underVoice }, { t: f(voiceEnd), v: ep.music.underVoice }, { t: f(voiceEnd + 0.6), v: ep.music.tail }] }] };
-    return `      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="${total}" data-volume="1" data-fade-in="0.3" data-fade-out="1.4" data-track-index="11" data-automation="${JSON.stringify(lane).replace(/"/g, '&quot;')}"></audio>`;
+    return `      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="${total}" data-volume="1" data-fade-in="0.3" data-fade-out="0.25" data-track-index="11" data-automation="${JSON.stringify(lane).replace(/"/g, '&quot;')}"></audio>`;
   })() : '';
 
   // voice clips: split around the intro so the gap is silent and nothing is re-recorded

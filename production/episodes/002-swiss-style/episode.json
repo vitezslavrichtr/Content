@@ -18,12 +18,6 @@
     "prev": "Frutiger Aero",
     "next": "Memphis"
   },
-  "next": {
-    "style": "Memphis Design",
-    "year": 1981,
-    "class": "M",
-    "tag": "Milan"
-  },
   "voice": {
     "candidates": {
       "A": {
@@ -76,8 +70,8 @@
       "text": "Here’s a Chilldesign remake. Same rules. Today’s *match day.*"
     },
     {
-      "scene": "outro",
-      "text": "Next on Design Archive: Memphis."
+      "scene": "finale",
+      "text": "Seventy years on, the *grid* is still holding it all together."
     }
   ],
   "scenes": {
@@ -218,11 +212,34 @@
         "note": "Fictional teams — concept remake"
       }
     },
-    "outro": {
-      "cues": {
-        "next": "Next",
-        "style": "Memphis."
-      }
+    "finale": {
+      "hold": 0.6,
+      "button": 0.27,
+      "shots": [
+        {
+          "src": "swiss-06-tall.png",
+          "kind": "bleed"
+        },
+        {
+          "pair": [
+            "swiss-01-banner.png",
+            "swiss-02-specimen.png"
+          ]
+        },
+        {
+          "src": "swiss-03-remake.png",
+          "kind": "fit"
+        },
+        {
+          "src": "swiss-05-strip.png",
+          "kind": "fit"
+        },
+        {
+          "src": "swiss-04-poster.png",
+          "kind": "slot",
+          "slot": 3
+        }
+      ]
     }
   },
   "music": {
@@ -230,7 +247,6 @@
     "underVoice": 0.12,
     "tail": 0.32
   },
-  "tail": 3.0,
   "caption": "Swiss Style, aka the International Typographic Style: grid, sans-serif type, flush left, white space. Design Archive Nº 002.\n\nSources: Meggs & Purvis, Meggs’ History of Graphic Design; J. Müller-Brockmann, Grid Systems in Graphic Design (1981).\n\nVoiceover: AI. Remake uses fictional teams.",
   "cover": {
     "specimen": "specimen.html",
@@ -238,7 +254,7 @@
   },
   "intro": {
     "position": "afterHook",
-    "duration": 2.0
+    "duration": 2
   },
   "captions": {
     "karaoke": true

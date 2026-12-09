@@ -98,7 +98,7 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 | Komponenta | Specifikace | Chování |
 |---|---|---|
 | **Pravítko epizody** | Čárky s maskou do ztracena, střed | Na začátku každé kapitoly posun o 1 čárku (`power2.out`, 0,45 s) + tick |
-| **Časová osa** | 1 čárka = 1 rok, dekády 48 px + rok; rozpětí jako pilulka | Ident: projede od (rozpětí − 57 let) a pružně dosedne (spring 0,75 s) na slovo s názvem stylu; outro: projede k roku dalšího stylu |
+| **Časová osa** | 1 čárka = 1 rok, dekády 48 px + rok; rozpětí jako pilulka | Ident: projede od (rozpětí − 57 let) a pružně dosedne (spring 0,75 s) na slovo s názvem stylu |
 | **Navigace epizod** | Předchozí / **aktuální v pilulce** / další | Fade + blur při nástupu; skryje se během invert flipu |
 | **Badge** | Čtverec 50 px s písmenem + název třídy | Pop spring, stagger 2 snímky |
 | **Počítadlo pravidel** | „1 / 3“ + název pravidla | Přepne se na cue pravidla |
@@ -108,7 +108,7 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 | **Meta mřížka** | Label `ink`, hodnota `muted` | Řádek na své cue: blur 6 → 0, y 14 → 0 |
 | **Titulky** | Viz kapitola 5 | — |
 | **Live pill** | Zelená tečka + „Still in use“ | Pop spring |
-| **Hvězda** | `mark.svg` z faviconu webu | Štítek série, cover, outro (rotace −90° → 0 se spring) |
+| **Hvězda** | `mark.svg` z faviconu webu | Štítek série, cover |
 | **Cover** | „Nº“ + „✦ Design Archive“, karta, název v blackletteru, badge + rozpětí | Statický snímek z HyperFrames |
 
 ---
@@ -145,7 +145,7 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 | Slova | šedá `#808080` (kontrast 3,9:1) → černá v okamžiku vyslovení (lze vypnout: `captions.karaoke: false`) |
 | **Zvýraznění** | `*slovo*` → černý box, bílý text, stisk 0,94 → 1 |
 | Animace | nástup 0,16 s (opacity + y 10 → 0, `expo.out`), konec 0,08 s |
-| Výjimky | Intro, ident a outro bez titulků |
+| Výjimky | Intro a ident bez titulků. Poslední věta zůstává přes závěrečnou montáž až do střihu, bez fade |
 
 ### 5.1 Intro (Figma 1226:13)
 
@@ -154,6 +154,20 @@ Logo Design Archive („Design“ Inter + „Archive“ blackletter, 697 × 257 
 ### 5.2 Obrázky (Figma 1229:65)
 
 Koláž v bezpečné ploše, 6 pozic (x, y, w × h): (389, 706, 209 × 118) · (482, 1011, 419 × 236) · (179, 1037, 419 × 236) · (549, 648, 352 × 447) · (206, 882, 393 × 173) · (343, 789, 118 × 209). Ostré rohy, vrstvení podle Figmy. Každé přepnutí = cvaknutí z webu + nástup 0,14 s (opacity, scale 1,08 → 1).
+
+### 5.3 Konec: montáž a tvrdý střih (podle reference `ref1`)
+
+Bez závěrečné karty, loga, „Next“ i výzvy k akci.
+
+| | Pravidlo |
+|---|---|
+| **Montáž** | Práce ve stylu, střih ~1,5 s zrychlující k ~1 s (Quick bez hlasu: 0,6 / 0,55 / 0,5 s) |
+| **Záběry** | `bleed` přes celý rám (9:16) · `fit` na šířku na černé · `pair` dvě práce pod sebou · `slot` / `small` jedna práce na černé |
+| **Pohyb** | Tvrdý střih, práce dosedne 1,04 → 1 (`expo.out` 0,5 s). Contrast do montáže střihem, ne stmívačkou |
+| **Zvuk** | Každý střih = cvaknutí z webu. Hudba jde až do střihu (fade-out 0,25 s) |
+| **Text** | Poslední věta hlasu (plná verze) jde přes montáž. Titulek zůstává do střihu |
+| **Konec** | Poslední záběr montáže drží 0,6 s po posledním slově, pak 0,27 s (8 snímků) jedna práce na černé a střih |
+| **Smyčka** | Ta poslední práce je ve stejném slotu jako první obrázek hooku, takže konec plynule navazuje na snímek 0 |
 
 ## 6. Zvuk
 
@@ -191,6 +205,6 @@ Každý efekt dopadá snímek po obrazu; takes se střídají, aby se zvuk neopa
 | # | Podklad | Proč |
 |---|---|---|
 | 1 | Hvězda ve vektoru v plném rozlišení (pokud existuje jiná než favicon) | Teď používám path z faviconu (vektor, funguje) |
-| 2 | Instagram handle a profilovka | Bio, cover, end card |
+| 2 | Instagram handle a profilovka | Bio, cover |
 | 3 | Které tvoje práce smím ukazovat nebo remakovat (práva klientů) | Remake |
 | 4 | Preferovaný hudební směr (2–3 reference) | Podkres série |

@@ -27,13 +27,13 @@ Scény, animace, titulky, zvuky i export generuje pipeline z dat epizody (`produ
 
 | Položka | Kredity |
 |---|---|
-| Voiceover plné epizody (761 znaků) | ~156 za hlas → **~312 za A + C** |
+| Voiceover plné epizody (789 znaků, nový konec) | ~161 za hlas → **~322 za A + C** |
 | Voiceover Quick (~400 znaků) | ~82 za hlas → ~164 za A + C |
 | Opravy (pickups) | ~20 za větu a hlas |
 | Hudební podkres (Lyria, volitelný) | 80 |
 | Zvukový kit | už hotový (40, utraceno) |
 
-Po výběru hlasu se náklady na voiceover vrátí na polovinu (~156 za plnou epizodu). Essential (8 000 kr./měsíc) stále stačí s velkou rezervou.
+Po výběru hlasu se náklady na voiceover vrátí na polovinu (~161 za plnou epizodu). Essential (8 000 kr./měsíc) stále stačí s velkou rezervou.
 
 ### ⚠️ Magnific je teď zablokovaný
 

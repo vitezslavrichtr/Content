@@ -26,18 +26,22 @@ const hf = (cwd, args, opts = {}) => execFileSync('node', [HF, ...args], { cwd, 
 const ff = args => execFileSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 << 20 });
 const stderrOf = args => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8', maxBuffer: 64 << 20 }).stderr;
 
-function check(dir) {
+function check(dir, { finale = false } = {}) {
   let raw;
   try { raw = hf(dir, ['check', '--safe-zone', 'reels', '--json'], { stdio: ['ignore', 'pipe', 'ignore'] }); }
   catch (e) { raw = String(e.stdout || ''); }
   const r = JSON.parse(raw);
   const secs = ['lint', 'runtime', 'layout', 'motion', 'contrast', 'craft', 'audio'];
   const errors = secs.flatMap(s => r[s].findings.filter(x => x.severity === 'error').map(x => `${s}:${x.code} ${x.selector || ''}`));
-  // Captions sit at y 1564 by design (Figma CC component), below HyperFrames' generic Reels text band: accepted, reported apart.
-  const isAccepted = x => x.code === 'outside_safe_zone' && x.selector === '#captions';
+  // Accepted by design, reported apart:
+  //  · captions sit at y 1564 (Figma CC component), below HyperFrames' generic Reels text band;
+  //  · with a finale the film ends on pictures (ref1), so its last on-screen label is short by intent; the closing
+  //    words stay readable because the last caption is held until the cut.
+  const REASON = { outside_safe_zone: 'Figma caption position y 1564', line_unread: 'ends on the finale montage; closing caption held to the cut' };
+  const isAccepted = x => (x.code === 'outside_safe_zone' && x.selector === '#captions') || (finale && x.code === 'line_unread');
   const all = secs.flatMap(s => r[s].findings.filter(x => x.severity === 'warning').map(x => ({ s, x })));
   const warnings = all.filter(({ x }) => !isAccepted(x)).map(({ s, x }) => `${s}:${x.code} ${x.selector || ''}`);
-  const accepted = [...new Set(all.filter(({ x }) => isAccepted(x)).map(({ s, x }) => `${s}:${x.code} ${x.selector} (Figma caption position y 1564)`))];
+  const accepted = [...new Set(all.filter(({ x }) => isAccepted(x)).map(({ s, x }) => `${s}:${x.code} ${x.selector} (${REASON[x.code]})`))];
   return { ok: r.ok, errors, warnings, accepted };
 }
 
@@ -90,7 +94,7 @@ const summary = [];
 for (const voice of voices) {
   console.log(`\n=== ${ep.id} · voice ${voice} ===`);
   const { out, report } = build(dir, voice, { overlay });
-  const c = check(out);
+  const c = check(out, { finale: !!ep.scenes.finale });
   console.log(`check: ${c.errors.length} errors, ${c.warnings.length} warnings${c.accepted.length ? `, accepted: ${c.accepted.join('; ')}` : ''}`);
   if (c.errors.length) { console.log(c.errors.join('\n')); process.exit(1); }
   const base = `DA-${ep.id}_voice-${voice}${overlay ? '_review-overlay' : draft ? '_draft' : ''}`;

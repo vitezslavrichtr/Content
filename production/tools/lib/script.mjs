@@ -84,8 +84,8 @@ export function cue(words, scene, phrase, from = 0) {
 }
 
 // Scene windows on the voice clock. `lead` = how early a scene starts before its first word.
-// A scene listed in ep.scenes with `silent: true` and no script line (e.g. a wordless outro)
-// is appended after the last word and lasts `duration` seconds.
+// A scene listed in ep.scenes with `silent: true` and no script line (e.g. a wordless finale montage)
+// is appended `gap` s after the last word and lasts `duration` s (or the sum of its shots' `dur` + `button`).
 export function sceneWindows(ep, words, { lead = { ident: 0.34 }, defaultLead = 0.16, tail = ep.tail ?? 2 } = {}) {
   const order = [...new Set(ep.script.map(l => l.scene))];
   const wins = order.map((id, k) => {
@@ -95,8 +95,9 @@ export function sceneWindows(ep, words, { lead = { ident: 0.34 }, defaultLead = 
   });
   const lastEnd = words[words.length - 1].end;
   const silent = Object.entries(ep.scenes || {}).filter(([id, s]) => s.silent && !order.includes(id));
-  let cursor = lastEnd + (silent.length ? 0.45 : tail);
-  const extra = silent.map(([id, s]) => { const w = { id, start: cursor, silent: true }; cursor += s.duration ?? 3.4; w.end = cursor; return w; });
+  let cursor = lastEnd + (silent.length ? (silent[0][1].gap ?? 0.45) : tail);
+  const silentDur = s => s.duration ?? (s.shots ? s.shots.slice(0, -1).reduce((a, x) => a + (x.dur ?? 0.5), 0) + (s.button ?? 0.27) : 3.4);
+  const extra = silent.map(([id, s]) => { const w = { id, start: cursor, silent: true }; cursor += silentDur(s); w.end = cursor; return w; });
   const all = [...wins, ...extra];
   all.forEach((w, k) => { if (w.end == null) w.end = k < all.length - 1 ? all[k + 1].start : cursor; });
   return { order: all.map(w => w.id), wins: all, total: +cursor.toFixed(3), voiceEnd: lastEnd };
