@@ -22,6 +22,7 @@ scénář + data epizody  ──►  voiceover (Magnific, hlas A i C)  ──►
   claude plugin install hyperframes@hyperframes
   ```
   V cloudovém prostředí „Content“ to dělá **setup skript** při startu každé nové relace (spolu s `npm install` a vypnutím telemetrie).
+- **Skill `ffmpeg-usage`** ([ychoi-kr/claude-ffmpeg-skill](https://github.com/ychoi-kr/claude-ffmpeg-skill), MIT, zamčený na prověřený commit `b88cb5c`) v `~/.claude/skills/ffmpeg-usage`, pro jednorázové úpravy (střih, GIF, extrakce zvuku, převody referenčních videí). Jeho obecné presety pro Instagram (CRF 23, limity délky) **nepoužíváme**: export pro Reels řídí `tools/render.mjs`.
 - Telemetrie HyperFrames je vypnutá (`npx hyperframes telemetry disable`).
 
 ## Struktura
