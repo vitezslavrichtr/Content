@@ -2,8 +2,10 @@
   "name": "design-archive-production",
   "private": true,
   "type": "module",
-  "description": "Design Archive — Instagram Reels production on HyperFrames",
-  "engines": { "node": ">=22.19" },
+  "description": "Design Archive \u2014 Instagram Reels production on HyperFrames",
+  "engines": {
+    "node": ">=22.19"
+  },
   "scripts": {
     "vo:text": "node tools/vo.mjs text",
     "vo:import": "node tools/vo.mjs import",
@@ -11,6 +13,7 @@
     "render": "node tools/render.mjs"
   },
   "devDependencies": {
-    "hyperframes": "0.10.28"
+    "hyperframes": "0.10.28",
+    "playwright": "1.63.0"
   }
 }
