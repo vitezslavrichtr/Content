@@ -15,7 +15,7 @@ scénář + data epizody  ──►  voiceover (Magnific, hlas A i C)  ──►
 ## Požadavky
 
 - Node.js ≥ 22.19, FFmpeg, Chrome (HyperFrames si najde systémový). Ověření: `npx hyperframes doctor`.
-- Jednou: `cd production && npm install` (HyperFrames CLI je **pevně na verzi 0.10.28**, aby se staré epizody renderovaly stejně; Playwright 1.63.0 pro `rasterize.mjs`).
+- Jednou: `cd production && npm install` (HyperFrames CLI je **pevně na verzi 0.10.29** (stejná jako plugin), aby se staré epizody renderovaly stejně; Playwright 1.63.0 pro `rasterize.mjs`).
 - **HyperFrames plugin pro Claude Code** (skills `hyperframes`, `hyperframes-cli`, `media-use`, `figma`, `reverse-any-video`, …):
   ```bash
   claude plugin marketplace add heygen-com/hyperframes

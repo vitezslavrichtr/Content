@@ -13,7 +13,7 @@
     "render": "node tools/render.mjs"
   },
   "devDependencies": {
-    "hyperframes": "0.10.28",
+    "hyperframes": "0.10.29",
     "playwright": "1.63.0"
   }
 }

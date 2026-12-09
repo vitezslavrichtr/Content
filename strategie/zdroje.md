@@ -79,7 +79,7 @@ Všechny zdroje použité ve strategii. U každého je poznamenáno, co z něj v
 ## Doplněno 9. 12. 2026 (2) — HyperFrames a černý rám
 
 - [HyperFrames — oficiální repozitář (HeyGen)](https://github.com/heygen-com/hyperframes) a [hyperframes.heygen.com](https://hyperframes.heygen.com/): HTML → MP4, headless Chrome + FFmpeg
-- npm balíček `hyperframes@0.10.28` (Node ≥ 22.19); přibalená dokumentace a skill (`dist/docs`, `dist/skills/hyperframes`): kontrakt kompozic, titulky, vertikální video, zvuk, render
+- npm balíček `hyperframes` (původně 0.10.28, od 9. 12. 2026 **0.10.29**; Node ≥ 22.19); přibalená dokumentace a skill (`dist/docs`, `dist/skills/hyperframes`): kontrakt kompozic, titulky, vertikální video, zvuk, render
 - Bezpečná zóna Instagram Reels v `hyperframes check`: text v pásmu 14–65 % výšky a 6–94 % šířky (y 269–1248, x 65–1015 na 1080×1920)
 - Černý režim webu: inline CSS chilldesign.net, `html[data-invert] { filter: invert(1) }`, akcenty předinvertované (`#ED5FED`, `#1AC9D2`)
 - Magnific: generování zablokováno kvůli nezaplacené platbě předplatného (odpověď API, 9. 12. 2026); nic nebylo strženo
