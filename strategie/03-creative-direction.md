@@ -33,7 +33,7 @@ Snímky jsou z testovací verze `002-swiss-style-quick-test`. Obrázky v ní jso
 | | | | |
 |---|---|---|---|
 | ![0 s](assets/production-stills/A_000.0s.png) | ![2,3 s](assets/production-stills/A_002.3s.png) | ![5,6 s](assets/production-stills/A_005.6s.png) | ![9,8 s](assets/production-stills/A_009.8s.png) |
-| **0,0 s — snímek 0.** První obrázek a hook titulek už na obrazovce, bez štítku série. | **2,3 s — hook.** Obrázky cvakají do pozic z tvé Figmy; zvýrazněné slovo silnějším řezem Interu. | **5,6 s — intro.** Logo Design Archive přijede zprava s křivkou z Figmy. | **9,8 s — ident.** Osa dosedne na 1950s–60s; blackletter, „aka“, badge. |
+| **0,0 s — snímek 0.** První obrázek a hook titulek už na obrazovce, bez štítku série. | **2,3 s — hook.** Obrázky cvakají do pozic z tvé Figmy; zvýrazněné slovo silnějším řezem Interu. | **5,6 s — intro.** Logo Design Archive přijede zprava s křivkou z Figmy. | **9,8 s — ident.** Hard cut z intra; osa dosedne na 1950s–60s; blackletter, „aka“, tagy. Bez ikonky třídy. |
 | ![16,6 s](assets/production-stills/A_016.6s.png) | ![25,5 s](assets/production-stills/A_025.5s.png) | ![29,6 s](assets/production-stills/A_029.6s.png) | ![31,2 s](assets/production-stills/A_031.2s.png) |
 | **16,6 s — origin.** Datum, místo a portréty, které cvakají. Jméno a roky jen u Müller-Brockmanna. | **25,5 s — anatomy 3/3.** Vrstvy vzorku se odkryjí na cue, bez zdroje v obraze. | **29,6 s — invert flip.** Světlý režim webu: „Decoration“ vs „Clarity“, bez horní lišty. | **31,2 s — finale.** Montáž a tvrdý střih; na konci 8 snímků prvního obrázku → smyčka. |
 
