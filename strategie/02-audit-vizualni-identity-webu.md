@@ -100,6 +100,7 @@ Pozorování: typografie je úsporná — **váhy 400/500/600, žádný bold 700
 | **Tmavá mapová karta** | Mapa ČR, červený špendlík, souřadnice | `#333`, radius 16 px |
 | **Tečkované podtržení** | „Czech Republic“ v textu = interaktivní pojem (tooltip s mapou) | tečkované, `#9A9A9A`, offset 0.16em |
 | **Ikony** | Minimum ikon; jen funkční (◐ invert, ×, šipky ↗) | — |
+| **Logo / značka** *(doplněno 9. 12.)* | Čtyřcípá hvězda s konkávními stranami (`favicon.svg`), černá; při `prefers-color-scheme: dark` bílá. Kopie: [`assets/brand/chilldesign-mark.svg`](assets/brand/chilldesign-mark.svg). Název v manifestu: „Chill Design“ | viewBox 68 × 68 |
 
 ---
 

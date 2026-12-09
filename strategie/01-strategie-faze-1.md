@@ -3,6 +3,7 @@
 > **Stav:** návrh k odsouhlasení · 9. 12. 2026
 > **Co tu je:** analýza inspirace, analýza tvého webu (shrnutí; detail v [02-audit-vizualni-identity-webu.md](02-audit-vizualni-identity-webu.md)), koncept série, délka a struktura epizod, vizuální a motion systém, AI voiceover, nástroje a plán publikování.
 > **Co tu záměrně není:** scénáře a hotové grafiky. Přijdou až po odsouhlasení konceptu (fáze 2–3).
+> **Aktualizace 9. 12. 2026:** některé body upřesnil další krok. Platí [03-creative-direction.md](03-creative-direction.md) (sekce 6 „Co se mění“) a [04-hlas-kredity-workflow.md](04-hlas-kredity-workflow.md): frekvence 1 epizoda za 2 týdny, naměřené tempo hlasu ~120 slov/min, sezóna 1 = 6 dílů, logo-hvězda jako prvek značky.
 > U každého faktu rozlišuji: ✅ **ověřeno** (zdroj v [zdroje.md](zdroje.md)) · 🔎 **k ověření** (pracovní údaj, ověříme ve fázi 3).
 
 ---

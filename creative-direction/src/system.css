@@ -1,0 +1,156 @@
+/* Style Index — frame system for 1080×1920 Reels.
+   Tokens come from chilldesign.net (:root) scaled ×2.77 for phone viewing.
+   See strategie/02-audit-vizualni-identity-webu.md for the source values. */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Manufacturing+Consent&family=Archivo:wght@500;700;800;900&family=Anton&family=Special+Elite&family=Michroma&family=Nunito:wght@600;800&family=UnifrakturMaguntia&display=block");
+
+:root {
+  /* frame — light */
+  --ink: #000;
+  --surface: #fff;
+  --ink-raised: #333;
+  --ink-muted: #767676;
+  --ink-soft: #656565;
+  --tick: #9a9a9a;
+  --pill: #e8e8e8;
+  --marker: #e6e6e6;
+  --glass: rgba(165, 165, 165, .2);
+  --button-glass: rgba(205, 205, 205, .5);
+  --hairline: rgba(204, 201, 201, .5);
+  --card-edge: rgba(0, 0, 0, .04);
+  --live: #12a012;
+  --live-tint: rgba(18, 160, 18, .1);
+  --pin: #e5362d;
+
+  /* scaled geometry (web px × 2.77) */
+  --m: 64px;                 /* side margin */
+  --r-card: 66px;            /* 24px */
+  --r-tag: 14px;             /* 5px */
+  --r-marker: 22px;          /* 8px */
+  --fs-label: 39px;          /* 14px */
+  --fs-text: 44px;           /* 16px */
+  --fs-micro: 29px;
+  --fs-caption: 60px;
+  --fs-statement: 84px;
+
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-plex: "IBM Plex Sans", system-ui, sans-serif;
+  --font-black: "Manufacturing Consent", "UnifrakturMaguntia", serif;
+}
+
+.invert {
+  --ink: #fff;
+  --surface: #000;
+  --ink-raised: #1d1d1d;
+  --ink-muted: #8a8a8a;
+  --ink-soft: #9a9a9a;
+  --tick: #5c5c5c;
+  --pill: #1f1f1f;
+  --marker: #222;
+  --glass: rgba(120, 120, 120, .28);
+  --hairline: rgba(80, 80, 80, .6);
+  --card-edge: rgba(255, 255, 255, .06);
+  --live: #ed5fed;
+  --live-tint: rgba(237, 95, 237, .14);
+  --pin: #1ac9d2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d9d9d9; }
+body { font-family: var(--font-inter); -webkit-font-smoothing: antialiased; }
+
+.frame {
+  position: relative;
+  width: 1080px; height: 1920px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+  font-feature-settings: "ss01" 0;
+}
+
+/* ---------- ruler ---------- */
+.ruler { position: absolute; left: 0; right: 0; height: 66px; }
+.ruler .ticks {
+  position: absolute; left: 0; right: 0; top: 0; height: 22px;
+  background-image: linear-gradient(90deg, transparent 0 16.5px, var(--tick) 16.5px 19.5px, transparent 19.5px 36px);
+  background-size: 36px 22px; background-repeat: repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+.ruler .marker { position: absolute; top: 0; left: 50%; width: 3px; height: 66px; margin-left: -1.5px; background: var(--ink); }
+
+/* nav under the ruler: episodes behave like the site's About / Design / Archive */
+.epnav { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 44px; font: 500 var(--fs-label)/1 var(--font-inter); color: var(--ink-soft); white-space: nowrap; }
+.epnav .on { color: var(--ink); background: var(--pill); padding: 16px 30px; border-radius: 999px; }
+.epnav .dim { opacity: .55; }
+
+/* ---------- chips, tags, badges ---------- */
+.row { position: absolute; left: var(--m); right: var(--m); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 12px; padding: 11px 22px; border-radius: var(--r-tag); background: var(--glass); font: 400 var(--fs-label)/1.1 var(--font-plex); color: var(--ink); white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 16px; font: 500 var(--fs-label)/1 var(--font-inter); color: var(--ink); white-space: nowrap; }
+.badge i { font-style: normal; display: grid; place-items: center; width: 50px; height: 50px; border-radius: var(--r-tag); background: var(--marker); border: 1px solid var(--hairline); font: 600 30px/1 var(--font-inter); color: var(--ink-soft); }
+.counter { font: 500 var(--fs-label)/1 var(--font-plex); padding: 11px 22px; border-radius: 999px; background: var(--ink); color: var(--surface); }
+.live { display: inline-flex; align-items: center; gap: 14px; padding: 8px 20px 8px 16px; border-radius: var(--r-tag); background: var(--live-tint); font: 500 var(--fs-text)/1.1 var(--font-inter); }
+.live::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--live); }
+
+/* ---------- cards ---------- */
+.card { position: absolute; overflow: hidden; border-radius: var(--r-card); border: 3px solid var(--card-edge); background: #fff; isolation: isolate; }
+.card.lift { box-shadow: 0 33px 86px rgba(0, 0, 0, .14); }
+.card .corner { position: absolute; left: 28px; bottom: 28px; z-index: 5; display: grid; place-items: center; width: 66px; height: 66px; border-radius: var(--r-marker); background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 600 34px/1 var(--font-inter); color: #fff; }
+.card .corner.dark { background: rgba(0, 0, 0, .18); border-color: rgba(0, 0, 0, .12); color: #111; }
+.card .label { position: absolute; left: 28px; top: 28px; z-index: 5; }
+
+/* ---------- type ---------- */
+.black { font-family: var(--font-black); font-weight: 400; line-height: .8; letter-spacing: -.015em; }
+.statement { font: 600 var(--fs-statement)/1.08 var(--font-inter); letter-spacing: -.026em; }
+.caption { position: absolute; left: var(--m); width: 860px; font: 600 var(--fs-caption)/1.18 var(--font-inter); letter-spacing: -.012em; }
+.caption .up { color: var(--tick); }
+.term { text-decoration: underline dotted var(--tick); text-decoration-thickness: 5px; text-underline-offset: .16em; }
+.meta-l { font: 500 var(--fs-text)/1.25 var(--font-inter); color: var(--ink); }
+.meta-v { font: 400 var(--fs-text)/1.3 var(--font-inter); color: var(--ink-muted); }
+.micro { font: 400 var(--fs-micro)/1.3 var(--font-plex); color: var(--ink-muted); }
+.label-plex { font: 500 var(--fs-label)/1 var(--font-plex); }
+
+/* tooltip (site .exp-date / map tooltip) */
+.tip { position: absolute; padding: 20px 26px; border-radius: var(--r-tag); background: var(--ink-raised); color: #fff; font: 400 34px/1.3 var(--font-plex); box-shadow: 0 33px 86px rgba(0, 0, 0, .14); }
+.tip b { font-weight: 500; }
+.tip::after { content: ""; position: absolute; top: 100%; left: 60px; width: 22px; height: 22px; background: var(--ink-raised); transform: translate(-50%, -50%) rotate(45deg); }
+
+/* glass circle button */
+.gbtn { position: absolute; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--button-glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); font: 600 36px/1 var(--font-inter); color: var(--ink); }
+
+/* ---------- specimens (inside cards only) ---------- */
+.spec { position: absolute; inset: 0; overflow: hidden; }
+
+/* Swiss / International Typographic Style — original composition */
+.swiss { background: #f1efe9; color: #111; font-family: "Archivo", sans-serif; }
+.swiss .circle { position: absolute; border-radius: 50%; background: #e3251b; }
+.swiss .bar { position: absolute; background: #111; }
+.swiss .huge { position: absolute; font-weight: 900; letter-spacing: -.055em; line-height: .78; }
+.swiss .small { position: absolute; font-weight: 500; font-size: 30px; line-height: 1.22; letter-spacing: -.005em; }
+.swiss .grid { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px); background-size: calc((100% - 0px) / 6) 100%; }
+
+/* Memphis Design — original pattern study */
+.memphis { background: #f6f1e4; }
+/* Corporate Memphis — original flat illustration */
+.corpmem { background: #ece6ff; }
+/* Frutiger Aero */
+.aero { background: linear-gradient(180deg, #3fb6f2 0%, #8fd8fb 46%, #e9f9ff 70%); }
+/* Y2K */
+.y2k { background: radial-gradient(120% 80% at 50% 30%, #eef4ff 0%, #b9c9e6 55%, #8197c2 100%); }
+/* Grunge */
+.grunge { background: #1a1816; color: #ece6d6; }
+
+/* ---------- Instagram UI overlay (approximation for safe-zone checks) ---------- */
+.igui { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+.igui .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 640px; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+.igui .top { position: absolute; left: 48px; right: 48px; top: 86px; display: flex; justify-content: space-between; font: 700 54px/1 system-ui, sans-serif; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.igui .icons { position: absolute; right: 34px; bottom: 300px; display: flex; flex-direction: column; gap: 58px; align-items: center; }
+.igui .icons i { width: 70px; height: 70px; border: 6px solid #fff; border-radius: 22px; display: block; filter: drop-shadow(0 2px 8px rgba(0,0,0,.35)); }
+.igui .user { position: absolute; left: 48px; bottom: 250px; display: flex; gap: 22px; align-items: center; font: 600 40px/1 system-ui, sans-serif; color: #fff; }
+.igui .user span.av { width: 84px; height: 84px; border-radius: 50%; background: #fff; display: block; }
+.igui .user span.fl { border: 3px solid #fff; border-radius: 14px; padding: 10px 20px; font-size: 34px; }
+.igui .cap { position: absolute; left: 48px; right: 190px; bottom: 150px; font: 400 36px/1.35 system-ui, sans-serif; color: #fff; }
+.igui .audio { position: absolute; left: 48px; bottom: 82px; font: 400 32px/1 system-ui, sans-serif; color: #fff; opacity: .9; }
+.safe { position: absolute; z-index: 60; border: 4px dashed #ff2d55; }
+.safe-label { position: absolute; z-index: 60; font: 600 28px/1 var(--font-plex); color: #ff2d55; background: #fff; padding: 6px 10px; border-radius: 8px; }

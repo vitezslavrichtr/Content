@@ -55,3 +55,23 @@ Všechny zdroje použité ve strategii. U každého je poznamenáno, co z něj v
 ## Historická fakta o stylech
 
 Údaje v tabulce sekce 9.1 strategie jsou **pracovní** (🔎) a budou ověřeny se zdroji ve fázi 3, v researchi konkrétní epizody.
+
+## Doplněno 9. 12. 2026 — Creative Direction
+
+### Magnific (ověřeno na účtu)
+- 3 hlasové ukázky ElevenLabs v4 (Weston Doyle King, Isadora Beatrix Kingsley, Nash Clements Horne), 82 kr. každá; časy slov přes `audio_timing_get` (dostupné u všech tří)
+- 4 SFX × 2 varianty (tick, thump, pop, swish), 1 s, 5 kr. za variantu
+- Ceny (`simulate_cost`): TTS v4 20 kr. / 99 znaků; SFX 1 s × 2 = 10 kr., 4 s × 1 = 20 kr.; Lyria 15 s = 60 s = 90 s = 80 kr.; AI obrázek auto ~135 kr. (proměnlivé)
+- Stav účtu (`account_balance`): Essential, `totalPlan` 8 000, k dispozici 3 844 po testech
+
+### Plány Magnific (orientační)
+- [Magnific — Plans and pricing](https://www.magnific.com/ai/docs/plans-and-pricing): Essential = 8 000 AI kreditů měsíčně, bez prémiových stocků
+- [Scopeful — Magnific](https://www.scopeful.org/tools/magnific) a [G2 — Magnific pricing](https://www.g2.com/products/magnific/pricing): cena Essential (třetí strany, nesouhlasí přesně)
+- [Zemith — Magnific pricing](https://www.zemith.com/en/learn/magnific-pricing): novější řada plánů (Premium / Plus / Pro), neověřeno
+
+### Kontrola kolizí názvů (web, bez Instagramu)
+- „Style Index“, „Style Codex“, „Design Lexicon“, „Style Atlas“: žádná přesná shoda jako série o designu; nejbližší „Codex“ = [design system Wikimedie](https://doc.wikimedia.org/codex/latest/style-guide/overview.html)
+- Obecné přehledy stylů pro kontext: [Kittl — graphic design styles name guide](https://kittl.com/article/graphic-design-styles-name-guide), [Noun Project — 17 Graphic Design Styles](https://blog.thenounproject.com/graphic-design-styles/)
+
+### Značka
+- `https://chilldesign.net/favicon.svg` a `site.webmanifest`: čtyřcípá hvězda, název „Chill Design“
