@@ -16,7 +16,7 @@
 |---|---|---|
 | 1 | **Archiv, ne feed** | Očíslované záznamy (Nº 001…). Mřížka profilu = Design grid webu v černém režimu. |
 | 2 | **Černý rám, barevný vzorek** | Rám nikdy nepřebírá barvy ani efekty stylu; barva žije jen v kartě se vzorkem. Přesně jako web: v invert režimu se UI otočí, ale obrázky prací zůstanou barevné. |
-| 3 | **Pravítko nelže** | Rozpětí místo vymyšlených let; klasifikace M/S/A/T/C; zdroj na obrazovce. |
+| 3 | **Pravítko nelže** | Rozpětí místo vymyšlených let; klasifikace M/S/A/T/C; zdroje v popisku příspěvku (obraz zůstává čistý). |
 | 4 | **Ukázat, ne vyprávět** | Vzorek se staví živě přesně na slovech hlasu. |
 | 5 | **Remake jako odměna** | Vrchol plné epizody je tvůj remake. |
 
@@ -26,16 +26,18 @@ Tvůj web má černý režim (◐). Technicky je to `filter: invert(1)` přes ce
 
 ---
 
-## 2. Jak to vypadá: snímky z finálního MP4 (hlas C)
+## 2. Jak to vypadá: snímky z finálního MP4 (hlas A)
+
+Snímky jsou z testovací verze `002-swiss-style-quick-test`. Obrázky v ní jsou **testovací obrázky třetích stran** ze složky `Video` (GTA VI aj.), jen na kontrolu rozvržení a pohybu. Fotky v origin zastupují portréty designérů.
 
 | | | | |
 |---|---|---|---|
-| ![0 s](assets/production-stills/C_000.0s.png) | ![1,6 s](assets/production-stills/C_001.6s.png) | ![5,6 s](assets/production-stills/C_005.6s.png) | ![9,4 s](assets/production-stills/C_009.4s.png) |
-| **0,0 s — snímek 0.** První obrázek a hook titulek (CC box) už na obrazovce. | **1,6 s — hook.** Obrázky cvakají do pozic z tvé Figmy, zvuk cvaknutí z webu; zvýrazněné slovo v černém boxu. | **5,6 s — intro.** Logo Design Archive přijede zprava s křivkou z Figmy, písmena se skládají. | **9,4 s — ident.** Osa dosedne na 1950s–60s na „Swiss“; blackletter, „aka“, badge. |
-| ![15 s](assets/production-stills/C_015.0s.png) | ![23,6 s](assets/production-stills/C_023.6s.png) | ![28,9 s](assets/production-stills/C_028.9s.png) | ![30,2 s](assets/production-stills/C_030.2s.png) |
-| **15,0 s — origin.** Mapová karta z webu (v černém režimu světlá), špendlíky na názvech měst. | **23,6 s — anatomy 3/3.** Vrstvy vzorku se odkryjí na cue; vše uvnitř bezpečné plochy z Figmy. | **28,9 s — invert flip.** Světlý režim webu: „Decoration“ vs „Clarity“. | **30,2 s — finale.** Montáž prací se střihem a cvaknutím, titulek až do střihu. Na konci 8 snímků plakátu na černé, stejně jako snímek 0 → smyčka. |
+| ![0 s](assets/production-stills/A_000.0s.png) | ![2,3 s](assets/production-stills/A_002.3s.png) | ![5,6 s](assets/production-stills/A_005.6s.png) | ![9,8 s](assets/production-stills/A_009.8s.png) |
+| **0,0 s — snímek 0.** První obrázek a hook titulek už na obrazovce, bez štítku série. | **2,3 s — hook.** Obrázky cvakají do pozic z tvé Figmy; zvýrazněné slovo jen v blackletteru. | **5,6 s — intro.** Logo Design Archive přijede zprava s křivkou z Figmy. | **9,8 s — ident.** Osa dosedne na 1950s–60s; blackletter, „aka“, badge. |
+| ![16,6 s](assets/production-stills/A_016.6s.png) | ![25,5 s](assets/production-stills/A_025.5s.png) | ![29,6 s](assets/production-stills/A_029.6s.png) | ![31,2 s](assets/production-stills/A_031.2s.png) |
+| **16,6 s — origin.** Datum, místo a portréty, které cvakají. Jméno a roky jen u Müller-Brockmanna. | **25,5 s — anatomy 3/3.** Vrstvy vzorku se odkryjí na cue, bez zdroje v obraze. | **29,6 s — invert flip.** Světlý režim webu: „Decoration“ vs „Clarity“, bez horní lišty. | **31,2 s — finale.** Montáž a tvrdý střih; na konci 8 snímků prvního obrázku → smyčka. |
 
-Kontrolní video s UI Instagramu: `production/episodes/002-swiss-style-quick/out/DA-002-swiss-style-quick_voice-C_review-overlay.mp4` · Boardy: [bezpečná zóna Reels](../creative-direction/frames/f01-safezones.png) · [cover s výřezem 3:4](../creative-direction/frames/f02-cover-guides.png) · [mřížka profilu](../creative-direction/frames/f03-profile-grid.png)
+Kontrolní video s UI Instagramu (předchozí verze): `production/episodes/002-swiss-style-quick/out/DA-002-swiss-style-quick_voice-C_review-overlay.mp4` · Boardy: [bezpečná zóna Reels](../creative-direction/frames/f01-safezones.png) · [cover s výřezem 3:4](../creative-direction/frames/f02-cover-guides.png) · [mřížka profilu](../creative-direction/frames/f03-profile-grid.png)
 
 ---
 
@@ -45,15 +47,15 @@ Plná epizoda (~55 s) má 7 scén, Quick (~30 s) jich má 6 (bez Today). Všechn
 
 | Scéna | Obsah | Přechod dovnitř |
 |---|---|---|
-| **Hook** | Karta se vzorkem + hook titulek od snímku 0, punch-in na zvýrazněném slově | — |
+| **Hook** | Koláž obrázků cvaká do pozic z Figmy, hook titulek od snímku 0, punch-in na zvýrazněném slově. Bez štítku série | — |
 | **Ident** | Časová osa, název v blackletteru, „aka“, badge, tagy (bez titulků) | Ruler wipe |
-| **Origin** | Mapová karta, meta mřížka, zdroj | Hard cut + tick |
-| **Anatomy** | 3 pravidla, vzorek se staví po vrstvách, anotace na zvýrazněném slově | Hard cut + tick |
+| **Origin** | Velké datum, místo, portréty klíčových lidí (cvaknutí). Jméno a roky jen u toho, koho hlas jmenuje | Hard cut |
+| **Anatomy** | 3 pravidla, vzorek se staví po vrstvách, anotace na zvýrazněném slově | Hard cut |
 | **Contrast** | Světlý režim webu, dvě karty (s čím se styl plete vs. styl) | Invert flip |
 | **Today** | „Still in use“ + dnešní použití → **remake** (card lift) | Invert flip zpět |
 | **Finale** | Montáž prací ve stylu (přes celý rám / dvojice / na černé), poslední věta a titulek až do střihu, 8 snímků jedné práce na černé = smyčka do snímku 0. Bez end card a „Next“ (podle `ref1`) | Hard cut + cvaknutí |
 
-Horní lišta (pravítko + navigace epizod jako About/Design/Archive na webu) běží od Origin do Today a v invert flipu se skryje.
+Bez horní lišty (pravítko + navigace epizod), štítků „✦ Design Archive Nº …“ a zdrojů v obraze. Rám je čistý: obsah a titulky. Značka je v intru (logo) a v coveru.
 
 ---
 
@@ -76,7 +78,7 @@ Každé video má **anglické titulky vypálené do obrazu**, generované automa
 
 ## 5. Hlas A a C
 
-Oba zůstávají kandidáty. V repozitáři je každý hlas zvlášť (`vo/A`, `vo/C`), a protože se celé časování přepočítá z hlasu, **výměna je jeden přepínač** (`--voice A|C|all`). Animace, titulky ani zvuky se nepředělávají. Quick epizoda je vyrenderovaná oběma hlasy, takže je můžeš porovnat přímo ve finálním videu.
+**Vybraný hlas: A** (Weston Doyle King), výchozí ve všech epizodách. C zůstává v repozitáři jako záloha. Výměna je pořád jeden přepínač (`--voice A|C`), protože se celé časování přepočítá z hlasu.
 
 | | Hlas A — Weston Doyle King | Hlas C — Nash Clements Horne |
 |---|---|---|
@@ -98,9 +100,9 @@ Oba zůstávají kandidáty. V repozitáři je každý hlas zvlášť (`vo/A`, `
 
 ## 7. Pravidla systému
 
-**Vždy:** černý rám (světlý jen v invert flipu) · Inter + IBM Plex Sans + hvězda · blackletter jen pro název stylu a podpis · badge M/S/A/T/C · rozpětí na ose · titulky z časů hlasu · zdroj u reference · text v pásmu Reels · min. 28 px.
+**Vždy:** černý rám (světlý jen v invert flipu) · Inter + IBM Plex Sans + hvězda · blackletter pro název stylu a zvýrazněná slova v titulcích · badge M/S/A/T/C · rozpětí na ose · titulky z časů hlasu · zdroj v popisku příspěvku · text v pásmu Reels · min. 28 px.
 
-**Nikdy:** barvy či efekty stylu v rámu · blackletter v titulcích · AI obrázek jako historický příklad · první osoba v hlase · ruční časování titulků.
+**Nikdy:** barvy či efekty stylu v rámu · štítky série, navigace a zdroje v obraze · AI obrázek jako historický příklad · první osoba v hlase · ruční časování titulků.
 
 ---
 
@@ -116,12 +118,17 @@ Oba zůstávají kandidáty. V repozitáři je každý hlas zvlášť (`vo/A`, `
 | Bezpečná zóna | odhad (14 % / 35 %) | **ověřená `hyperframes check` (Reels)** |
 | Hlas | doporučen C | **A i C jako kandidáti, výměna jedním přepínačem** |
 | Konec | end card (osa k dalšímu stylu, podpis) | **montáž prací + tvrdý střih podle `ref1`, smyčka do snímku 0** |
+| Zvýraznění v titulcích | černý štítek | **jen blackletter Manufacturing Consent**, bez boxu |
+| Origin | mapa, Era / Origin / Key figures, zdroj | **datum + portréty lidí**, popisek jen u jmenovaného |
+| Horní lišta, štítky série | pravítko + navigace, „✦ Design Archive Nº“ | **odstraněno** |
+| Vybraný hlas | A nebo C | **A** (Weston Doyle King) |
 
 ---
 
 ## 9. K odsouhlasení
 
 1. Černý rám a celkový vzhled podle snímků v kapitole 2 a finálních MP4.
-2. Styl titulků (rozsvěcení slov, zvýraznění štítkem, pozice).
+2. Styl titulků (rozsvěcení slov, zvýraznění blackletterem, pozice).
 3. Struktura scén a přechody.
-4. Výběr hlasu: můžeš rovnou porovnat dvě finální MP4.
+4. ✅ Hlas: vybrán **A**.
+5. Portréty pro origin: zdroj a licence fotek (do té doby zástupné rámečky).

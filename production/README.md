@@ -43,7 +43,7 @@ production/
     render.mjs                  check → render → Instagram finishing → ověření (--overlay, --export)
     rasterize.mjs               HTML/SVG fragment → PNG (např. obrázky do galerie)
     lib/script.mjs              scénář, výslovnost, zarovnání slov, cue, skupiny titulků
-    lib/scenes.mjs              generátory scén (hook, intro, ident, origin, anatomy, contrast, today, finale, chrome, titulky)
+    lib/scenes.mjs              generátory scén (hook, intro, ident, origin, anatomy, contrast, today, finale, titulky)
   episodes/
     _template/                  kostra nové epizody
     002-swiss-style/            plná 55s epizoda (čeká na voiceover)
@@ -84,7 +84,7 @@ Interaktivní náhled v prohlížeči: `cd episodes/NNN-styl/build/C && npx hype
    - Skupiny po 3–5 slovech na jeden řádek, zlom na konci věty, pauze ≥ 150 ms nebo ~30 znacích; šířka se měří skutečným fontem Inter a delší řádek se zmenší, aby nepřetekl.
    - Styl je **CC box z tvé Figmy** (viz níže): bílý box, Inter SemiBold 57,3 px, horní hrana y 1564.
    - Slova se „rozsvěcí“ přesně v okamžiku vyslovení (šedá → černá).
-   - `*zvýrazněné*` slovo dostane černý box s bílým textem a krátký stisk 0,94 → 1.
+   - `*zvýrazněné*` slovo má jen jiné písmo: blackletter **Manufacturing Consent** (1,3 em, výška písmen srovnaná s Interem), žádný box. Šířka řádku se měří i s ním.
    - V identu se titulky nezobrazují: řečený název stylu je tam přímo grafikou.
    - Poslední věta zůstává na obrazovce přes závěrečnou montáž až do střihu (jako v `ref1`).
    - Kopie titulků jako `.srt` je v `out/` (pro kontrolu, případně pro titulky v aplikaci).
@@ -99,7 +99,7 @@ node tools/render.mjs episodes/002-swiss-style-quick --voice C     # jen C
 node tools/render.mjs episodes/002-swiss-style-quick --voice all   # oba (každý hlas, který má nahrávku)
 ```
 
-Výchozí hlas je `voice.default`. Až se rozhodneš, změníš jedno písmeno. Nový kandidát (např. B) = další položka v `candidates` + jeho nahrávka.
+**Vybraný hlas je A** (Weston Doyle King): `voice.default: "A"` ve všech epizodách a v šabloně. Render bez `--voice` použije A. C zůstává v `candidates`, kdyby ses k němu chtěl vrátit. Nový kandidát (např. B) = další položka v `candidates` + jeho nahrávka.
 
 ## Export pro Instagram Reels
 
@@ -125,7 +125,7 @@ Figma je zdroj pravdy pro tyto prvky. Hodnoty jsou převzaté přesně z `get_de
 
 | Prvek | Figma | V šabloně |
 |---|---|---|
-| **Titulky (CC)** | node 1226:44 / 1229:61 | Bílý box, Inter SemiBold **57,306 px**, tracking **−1,7192 px**, padding 1,07 × 12,627 px, radius 2,14 px, vystředěný, **horní hrana y 1564**. Slova se rozsvěcí z šedé do černé, zvýraznění = černý box s bílým textem (`captions.karaoke: false` vypne rozsvěcení). |
+| **Titulky (CC)** | node 1226:44 / 1229:61 | Bílý box, Inter SemiBold **57,306 px**, tracking **−1,7192 px**, padding 1,07 × 12,627 px, radius 2,14 px, vystředěný, **horní hrana y 1564**. Slova se rozsvěcí z šedé do černé, zvýraznění = jen blackletter Manufacturing Consent (bez boxu) (`captions.karaoke: false` vypne rozsvěcení). |
 | **Intro s logem** | node 1226:13 (animace) | Logo `template/assets/brand/design-archive-logo.svg` přijede z +924 px na střed za **1,4476 s** s křivkou exportovanou z Figmy (`FIGMA_INTRO_EASE`), drží do 2 s. Navíc se „Design“ složí po písmenech a „Archive“ vyjede zespodu; při dosednutí zazní **cvaknutí z webu**. |
 | **Bezpečné zóny** | node 1229:52 | Podklad `template/assets/review/ig-safezones.png` (22 %) jen pro kontrolní render `--overlay`. |
 | **Obrázky v safe zóně** | node 1229:65 | 6 pozic `FIGMA_SLOTS` (koláž v x 179–901, y 648–1272). Každé přepnutí obrázku = **cvaknutí z webu** (`template/assets/sfx/click*.mp3`, vytažené přímo z kódu chilldesign.net). |
@@ -178,6 +178,26 @@ Soubory patří do `episodes/<id>/media/` (nebo do sdílené složky přes `medi
 - **Poslední záběr (`button`, 0,27 s ≈ 8 snímků):** jedna práce na černé, pak tvrdý střih. Když je to **stejný obrázek ve stejném slotu jako první obrázek hooku**, Reel se plynule zacyklí do snímku 0.
 - **Poslední titulek** zůstane až do střihu. Kontrola HyperFrames proto hlásí `line_unread` (poslední štítek je krátce). Render ho u epizod s finale vede jako akceptovaný, s důvodem v reportu.
 
+### Origin: datum a portréty (místo mapy)
+
+```json
+"origin": {
+  "date":  { "text": "1950s", "cue": "1950s," },
+  "place": { "text": "Zurich · Basel", "cue": "Zurich" },
+  "people": [
+    { "name": "Emil Ruder", "years": "1914–1970", "src": "ruder.jpg", "cue": "designers" },
+    { "name": "Armin Hofmann", "years": "1920–2020", "src": "hofmann.jpg", "cue": "designers", "delay": 0.2 },
+    { "name": "Josef Müller-Brockmann", "years": "1914–1996", "src": "mueller-brockmann.jpg", "cue": "Josef", "label": true }
+  ]
+}
+```
+
+- Max. 3 osoby: levá, pravá, hlavní (nahoře).
+- Každý portrét naskočí na svém slově s cvaknutím z webu.
+- Jméno a roky má jen osoba s `label: true`, tedy ta, kterou hlas jmenuje.
+- Bez `src` se ukáže zástupný rámeček s iniciálami.
+- Portréty musí mít licenci (fotograf / archiv). Dokud je nemáš, zůstávají zástupné rámečky.
+
 ### Kontrolní render s overlayem a export do složky
 
 ```bash
@@ -202,6 +222,7 @@ node tools/render.mjs episodes/002-swiss-style-quick --voice all --export "<cest
 
 ## Stav a limity
 
+- 🧪 **`002-swiss-style-quick-test`** je stejná Quick epizoda (hlas A) s testovacími obrázky ze složky `Video` na Drive. Jsou to obrázky třetích stran (GTA VI aj.), proto **jen na test, nepublikovat**. Fotky v origin jsou zástupné výřezy z nich, ne designéři.
 - ✅ **`002-swiss-style-quick`** je vyrenderovaná pro **A i C** (`out/`) s novým koncem podle `ref1`. Kontrola HyperFrames: 0 chyb, 0 neakceptovaných varování. Export je `instagramReady`.
 - ⏸ **`002-swiss-style`** (plná 55s verze) má hotová data i grafiku; projde buildem i kontrolou (otestováno se syntetickým časováním). Čeká jen na voiceover. Poslední věta je teď „Seventy years on, the *grid* is still holding it all together.“ místo „Next on Design Archive: Memphis.“. Magnific aktuálně odmítá generovat kvůli **nezaplacené platbě předplatného**. Po opravě: ~161 kr. za hlas.
 - Hudební podkres zatím chybí (stejný důvod). Pipeline ho přimíchá automaticky z `audio/music.mp3` s duckingem pod hlasem.

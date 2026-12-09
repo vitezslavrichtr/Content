@@ -38,7 +38,7 @@ function check(dir, { finale = false } = {}) {
   //  · with a finale the film ends on pictures (ref1), so its last on-screen label is short by intent; the closing
   //    words stay readable because the last caption is held until the cut.
   const REASON = { outside_safe_zone: 'Figma caption position y 1564', line_unread: 'ends on the finale montage; closing caption held to the cut' };
-  const isAccepted = x => (x.code === 'outside_safe_zone' && x.selector === '#captions') || (finale && x.code === 'line_unread');
+  const isAccepted = x => (x.code === 'outside_safe_zone' && x.selector === '#captions') || (finale && x.code === 'line_unread' && /last line/i.test(x.message || ''));
   const all = secs.flatMap(s => r[s].findings.filter(x => x.severity === 'warning').map(x => ({ s, x })));
   const warnings = all.filter(({ x }) => !isAccepted(x)).map(({ s, x }) => `${s}:${x.code} ${x.selector || ''}`);
   const accepted = [...new Set(all.filter(({ x }) => isAccepted(x)).map(({ s, x }) => `${s}:${x.code} ${x.selector} (${REASON[x.code]})`))];

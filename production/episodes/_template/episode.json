@@ -14,10 +14,6 @@
     "Country",
     "City · City"
   ],
-  "nav": {
-    "prev": "Previous style",
-    "next": "Next style"
-  },
   "voice": {
     "candidates": {
       "A": {
@@ -31,7 +27,7 @@
         "model": "eleven_v4"
       }
     },
-    "default": "C"
+    "default": "A"
   },
   "pronunciation": {
     "Difficult-Name": "/IPA/"
@@ -100,42 +96,37 @@
       }
     },
     "origin": {
-      "pins": [
+      "date": {
+        "text": "1950s",
+        "cue": "word"
+      },
+      "place": {
+        "text": "City · City",
+        "cue": "word"
+      },
+      "people": [
         {
-          "name": "Zurich",
-          "coords": "47.37° N, 8.54° E",
-          "x": 0.66,
-          "y": 0.62,
-          "cue": "Zurich"
+          "name": "Person One",
+          "years": "19xx–19xx",
+          "src": null,
+          "cue": "word"
         },
         {
-          "name": "Basel",
-          "coords": "47.56° N, 7.59° E",
-          "x": 0.35,
-          "y": 0.36,
-          "cue": "Basel,"
+          "name": "Person Two",
+          "years": "19xx–19xx",
+          "src": null,
+          "cue": "word",
+          "delay": 0.2
+        },
+        {
+          "name": "Named Person",
+          "years": "19xx–19xx",
+          "src": "portrait.jpg",
+          "cue": "word",
+          "label": true
         }
       ],
-      "region": "Switzerland",
-      "meta": [
-        {
-          "label": "Era",
-          "value": "1950s – 1960s",
-          "cue": "1950s"
-        },
-        {
-          "label": "Origin",
-          "value": "Zurich & Basel",
-          "cue": "Zurich"
-        },
-        {
-          "label": "Key figures",
-          "value": "Müller-Brockmann · Hofmann · Ruder",
-          "cue": "Josef",
-          "wide": true
-        }
-      ],
-      "source": "Ref — Meggs & Purvis, Meggs’ History of Graphic Design"
+      "note": "Max. 3 people; only the one the voice names gets a label. src = licensed portrait in media/."
     },
     "anatomy": {
       "specimen": "specimen.html",

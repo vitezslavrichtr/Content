@@ -27,8 +27,8 @@ Scény, animace, titulky, zvuky i export generuje pipeline z dat epizody (`produ
 
 | Položka | Kredity |
 |---|---|
-| Voiceover plné epizody (789 znaků, nový konec) | ~161 za hlas → **~322 za A + C** |
-| Voiceover Quick (~400 znaků) | ~82 za hlas → ~164 za A + C |
+| Voiceover plné epizody (789 znaků, nový konec) | **~161 (vybraný hlas A)** |
+| Voiceover Quick (~400 znaků) | ~82 (hlas A) |
 | Opravy (pickups) | ~20 za větu a hlas |
 | Hudební podkres (Lyria, volitelný) | 80 |
 | Zvukový kit | už hotový (40, utraceno) |

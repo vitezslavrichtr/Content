@@ -1,0 +1,228 @@
+{
+  "id": "002-swiss-style-quick-test",
+  "no": "002",
+  "format": "Quick (≈30 s)",
+  "status": "TEST ONLY — images are third-party artwork (GTA VI etc.) from the Drive \"Video\" folder, used to test layout and motion. Do not publish.",
+  "style": "Swiss Style",
+  "aka": "International Typographic Style",
+  "class": "M",
+  "span": [
+    1950,
+    1965
+  ],
+  "spanLabel": "1950s – 60s",
+  "tags": [
+    "Switzerland",
+    "Zurich · Basel"
+  ],
+  "fragmentsDir": "../002-swiss-style/fragments",
+  "voice": {
+    "candidates": {
+      "A": {
+        "name": "Weston Doyle King",
+        "voiceId": 1289,
+        "model": "eleven_v4"
+      },
+      "C": {
+        "name": "Nash Clements Horne",
+        "voiceId": 1109,
+        "model": "eleven_v4"
+      }
+    },
+    "default": "A"
+  },
+  "pronunciation": {
+    "Müller-Brockmann": "/ˈmʏlɐ ˈbrɔkman/",
+    "Akzidenz-Grotesk": "/ˌæktsɪˈdɛnts ɡroʊˈtɛsk/"
+  },
+  "script": [
+    {
+      "scene": "hook",
+      "vo": "[curious]",
+      "text": "You’ve seen this layout a *thousand* times. You just never knew its name..."
+    },
+    {
+      "scene": "ident",
+      "text": "This is Swiss Style, also called the International Typographic Style."
+    },
+    {
+      "scene": "origin",
+      "text": "In the 1950s, designers in Zurich and Basel, like Josef Müller-Brockmann,"
+    },
+    {
+      "scene": "anatomy",
+      "text": "built everything on a strict *grid.* Clean sans-serif type, like Akzidenz-Grotesk. Asymmetric layouts. Objective photography."
+    },
+    {
+      "scene": "contrast",
+      "vo": "[pause 0.5s]",
+      "text": "No decoration. Just *clarity.*"
+    }
+  ],
+  "scenes": {
+    "hook": {
+      "specimen": "specimen.html",
+      "gallery": [
+        {
+          "src": "festival-portrait.jpg",
+          "slot": 3,
+          "cue": "You’ve"
+        },
+        {
+          "src": "vice-city-16x9.jpg",
+          "slot": 2,
+          "cue": "seen"
+        },
+        {
+          "src": "roulette-16x9.jpg",
+          "slot": 1,
+          "cue": "this"
+        },
+        {
+          "src": "sky-wide.jpg",
+          "slot": 4,
+          "cue": "layout"
+        },
+        {
+          "src": "kalaga-16x9.jpg",
+          "slot": 0,
+          "cue": "a"
+        },
+        {
+          "src": "palms-9x16.jpg",
+          "slot": 5,
+          "cue": "thousand"
+        }
+      ]
+    },
+    "ident": {
+      "cues": {
+        "title1": "Swiss",
+        "title2": "Style,",
+        "aka": "also",
+        "aka1": "International",
+        "aka2": "Typographic",
+        "aka3": "Style."
+      }
+    },
+    "origin": {
+      "date": {
+        "text": "1950s",
+        "cue": "1950s,"
+      },
+      "place": {
+        "text": "Zurich · Basel",
+        "cue": "Zurich"
+      },
+      "people": [
+        {
+          "name": "Emil Ruder",
+          "years": "1914–1970",
+          "src": "festival-portrait.jpg",
+          "cue": "designers",
+          "position": "50% 70%"
+        },
+        {
+          "name": "Armin Hofmann",
+          "years": "1920–2020",
+          "src": "roulette-16x9.jpg",
+          "cue": "designers",
+          "delay": 0.2,
+          "position": "50% 55%"
+        },
+        {
+          "name": "Josef Müller-Brockmann",
+          "years": "1914–1996",
+          "src": "kalaga-16x9.jpg",
+          "cue": "Josef",
+          "label": true,
+          "position": "22% 30%"
+        }
+      ],
+      "note": "TEST: photos are stand-ins cut from the test images, not the designers."
+    },
+    "anatomy": {
+      "specimen": "specimen.html",
+      "rules": [
+        {
+          "cue": "built",
+          "label": "A strict grid",
+          "reveal": "rule1",
+          "annoCue": "grid."
+        },
+        {
+          "cue": "Clean",
+          "label": "Clean sans-serif type",
+          "reveal": "rule2",
+          "annoCue": "Akzidenz-Grotesk."
+        },
+        {
+          "cue": "Asymmetric",
+          "label": "Asymmetric layouts",
+          "reveal": "rule3",
+          "annoCue": "layouts."
+        }
+      ],
+      "source": "Ref — Müller-Brockmann, Grid Systems, 1981 · type: Archivo"
+    },
+    "contrast": {
+      "left": {
+        "label": "Decoration",
+        "fragment": "contrast-left.html",
+        "cue": "No",
+        "labelCue": "decoration."
+      },
+      "right": {
+        "label": "Clarity",
+        "fragment": "contrast-right.html",
+        "cue": "clarity.",
+        "labelCue": "clarity."
+      }
+    },
+    "finale": {
+      "silent": true,
+      "gap": 0.35,
+      "button": 0.27,
+      "shots": [
+        {
+          "src": "palms-9x16.jpg",
+          "kind": "bleed",
+          "dur": 0.6
+        },
+        {
+          "pair": [
+            "vice-city-16x9.jpg",
+            "kalaga-16x9.jpg"
+          ],
+          "dur": 0.55
+        },
+        {
+          "pair": [
+            "roulette-16x9.jpg",
+            "palms-16x9.jpg"
+          ],
+          "dur": 0.5
+        },
+        {
+          "src": "festival-portrait.jpg",
+          "kind": "slot",
+          "slot": 3
+        }
+      ]
+    }
+  },
+  "music": null,
+  "caption": "Swiss Style, aka the International Typographic Style: a strict grid, clean sans-serif type, asymmetric layouts, objective photography. Design Archive Nº 002.\n\nSources: Meggs & Purvis, Meggs’ History of Graphic Design; J. Müller-Brockmann, Grid Systems in Graphic Design (1981).\n\nVoiceover: AI.",
+  "cover": {
+    "specimen": "specimen.html",
+    "align": "xMinYMid"
+  },
+  "intro": {
+    "position": "afterHook",
+    "duration": 2
+  },
+  "captions": {
+    "karaoke": true
+  },
+  "mediaDir": "media"
+}

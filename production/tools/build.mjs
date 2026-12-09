@@ -23,16 +23,20 @@ const SFX = {
   click: { hit: 0.035, len: 0.3, file: 'click-norm' },
 };
 
-// Caption width with the real Inter (variable, wght 600) so a line never leaves the frame.
+// Caption width with the real fonts (Inter wght 600; emphasised words in the blackletter at 1.3 em, no tracking),
+// so a line never leaves the frame.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-let _inter;
-function captionWidth(text, size = 57.306, tracking = -1.7192) {
+let _inter, _black;
+function captionWidth(words, size = 57.306, tracking = -1.7192) {
   try {
-    if (!_inter) { const fontkit = require('fontkit'); _inter = fontkit.openSync(path.join(TEMPLATE, 'assets/fonts/Inter-latin.woff2')); _inter = _inter.getVariation ? _inter.getVariation({ wght: 600 }) : _inter; }
-    const run = _inter.layout(text);
-    return run.advanceWidth * size / _inter.unitsPerEm + tracking * [...text].length + 2 * 12.627;
-  } catch (e) { return [...text].length * 29.5 + 25; }
+    const fontkit = require('fontkit');
+    if (!_inter) { _inter = fontkit.openSync(path.join(TEMPLATE, 'assets/fonts/Inter-latin.woff2')); _inter = _inter.getVariation ? _inter.getVariation({ wght: 600 }) : _inter; }
+    if (!_black) _black = fontkit.openSync(path.join(TEMPLATE, 'assets/fonts/ManufacturingConsent-latin.woff2'));
+    const inter = t => _inter.layout(t).advanceWidth * size / _inter.unitsPerEm + tracking * [...t].length;
+    const black = t => _black.layout(t).advanceWidth * size * 1.3 / _black.unitsPerEm;
+    return words.reduce((a, w, k) => a + (w.emph ? black(w.text) : inter(w.text)) + (k ? inter(' ') : 0), 0) + 2 * 12.627;
+  } catch (e) { const t = words.map(w => w.text).join(' '); return [...t].length * 29.5 + 25; }
 }
 
 export function build(epDir, voice, { overlay = false } = {}) {
@@ -76,7 +80,7 @@ export function build(epDir, voice, { overlay = false } = {}) {
   const hook = S.hook({ ep, win: W.hook, frag, emphTimes: emphStarts('hook'), items: hookItems });
   const introHtml = INTRO && S.intro({ win: W.intro });
   const ident = S.ident({ ep, win: W.ident, c: identCues });
-  const origin = S.origin({ ep, win: W.origin, words, cueIn: cueIn('origin') });
+  const origin = S.origin({ ep, win: W.origin, cueIn: cueIn('origin') });
   const anatomy = S.anatomy({ ep, win: W.anatomy, frag, cueIn: cueIn('anatomy') });
   const after = id => wins[wins.findIndex(w => w.id === id) + 1]?.id;
   // into the finale the contrast scene cuts hard instead of fading to black
@@ -84,14 +88,11 @@ export function build(epDir, voice, { overlay = false } = {}) {
   const today = has('today') && S.today({ ep, win: W.today, frag, cueIn: cueIn('today'), emphTimes: emphStarts('today') });
   const finShots = has('finale') ? S.finaleShots(FIN, W.finale, words) : null;
   const finale = finShots && S.finale({ win: W.finale, shots: finShots });
-  const chromeWin = { start: W.origin.start, end: has('finale') ? W.finale.start : total };
-  const chrome = S.chrome({ ep, win: chromeWin, steps: ['anatomy', 'today'].filter(has).map(id => W[id].start),
-    hide: has('contrast') ? [[W.contrast.start, W.contrast.end]] : [] });
   const groups = captionGroups(words, { skipScenes: ['ident'], lightScenes: ['contrast'], maxChars: 30 });
   // as in ref1, the closing line stays on screen over the montage until the cut
   const lastG = groups[groups.length - 1];
   if (lastG && has('finale')) { lastG.close = total; lastG.toEnd = true; }
-  groups.forEach(g => { const w = captionWidth(g.words.map(x => x.text).join(' ')); if (w > 1000) g.fontSize = +(57.306 * 1000 / w).toFixed(2); });
+  groups.forEach(g => { const w = captionWidth(g.words); if (w > 1000) g.fontSize = +(57.306 * 1000 / w).toFixed(2); });
   const caps = S.captions({ groups, karaoke: ep.captions?.karaoke !== false });
 
   // ---- sound effects, placed so each hit lands one frame after its picture
@@ -110,8 +111,7 @@ export function build(epDir, voice, { overlay = false } = {}) {
   decadeTicks(ident.rulerStart, ident.rulerDur, ident.startYear, ident.center).forEach((t, k) => add('tick', t, f(Math.max(0.08, 0.22 - k * 0.025))));
   add('thump', identCues.title1, 0.5);
   ident.badgeTimes.forEach(t => add('pop', t, 0.14));
-  ['origin', 'anatomy', 'today'].filter(has).forEach(id => add('tick', W[id].start + 0.02, 0.18));
-  origin.pinTimes.forEach(t => add('pop', t, 0.16));
+  origin.photoTimes.forEach(t => add('click', t, 0.32));   // every photo that appears = the site's click
   anatomy.ruleTimes.slice(1).forEach(t => add('pop', t, 0.12));
   if (contrast) add('thump', W.contrast.start, 0.35);
   if (today) { add('pop', today.times.live, 0.16); add('swish', today.times.remake, 0.26); }
@@ -134,7 +134,7 @@ export function build(epDir, voice, { overlay = false } = {}) {
   if (hasMusic) fs.copyFileSync(music, path.join(out, 'assets', 'music.mp3'));
   if (fs.existsSync(mediaDir)) fs.cpSync(mediaDir, path.join(out, 'assets', 'media'), { recursive: true });
 
-  const comps = { hook, ...(INTRO ? { intro: introHtml } : {}), ident: ident.html, origin: origin.html, anatomy: anatomy.html, chrome, captions: caps };
+  const comps = { hook, ...(INTRO ? { intro: introHtml } : {}), ident: ident.html, origin: origin.html, anatomy: anatomy.html, captions: caps };
   if (finale) comps.finale = finale.html;
   if (contrast) comps.contrast = contrast.html;
   if (today) comps.today = today.html;
@@ -146,7 +146,6 @@ export function build(epDir, voice, { overlay = false } = {}) {
   const host = (id, start, dur, lane, z, kind = 'graphics') =>
     `      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${f(start)}" data-duration="${f(dur)}" data-track-index="${lane}" data-track-kind="${kind}" data-width="1080" data-height="1920" style="z-index:${z}"></div>`;
   const hosts = wins.map((w, k) => host(w.id, w.start, w.end - w.start + (k < wins.length - 1 ? (OVERLAP[wins[k + 1].id] || 0) : 0), 1 + (k % 2), Z[w.id]));
-  hosts.push(host('chrome', chromeWin.start, chromeWin.end - chromeWin.start, 3, 30));
   hosts.push(host('captions', 0, total, 4, 50, 'captions'));
 
   const musicLane = hasMusic ? (() => {

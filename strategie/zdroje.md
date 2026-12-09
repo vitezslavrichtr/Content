@@ -56,6 +56,8 @@ Všechny zdroje použité ve strategii. U každého je poznamenáno, co z něj v
 
 Údaje v tabulce sekce 9.1 strategie jsou **pracovní** (🔎) a budou ověřeny se zdroji ve fázi 3, v researchi konkrétní epizody.
 
+- 🔎 Roky narození a úmrtí v origin scéně epizody 002: Josef Müller-Brockmann 1914–1996, Armin Hofmann 1920–2020, Emil Ruder 1914–1970. Pracovní údaje; před publikací ověřit (Meggs & Purvis, Meggs’ History of Graphic Design; Museum für Gestaltung Zürich).
+
 ## Doplněno 9. 12. 2026 — Creative Direction
 
 ### Magnific (ověřeno na účtu)

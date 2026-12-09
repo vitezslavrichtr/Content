@@ -1,0 +1,84 @@
+{
+  "file": "DA-002-swiss-style-quick-test_voice-A.mp4",
+  "sizeMB": 10.3,
+  "duration": 32.4,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "bitrateMbps": 2.4
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bitrateKbps": 226
+  },
+  "loudness": {
+    "integratedLUFS": -14.1,
+    "truePeakDBTP": -1.4
+  },
+  "instagramReady": true,
+  "fails": [],
+  "renderSeconds": 95,
+  "voice": "A",
+  "check": {
+    "errors": 0,
+    "warnings": [],
+    "accepted": [
+      "layout:outside_safe_zone #captions (Figma caption position y 1564)",
+      "craft:line_unread #contrast-R > div:nth-of-type(2) (ends on the finale montage; closing caption held to the cut)"
+    ]
+  },
+  "build": {
+    "episode": "002-swiss-style-quick-test",
+    "voice": "A",
+    "total": 32.27,
+    "voiceEnd": 30,
+    "wpm": 106,
+    "scenes": [
+      {
+        "id": "hook",
+        "start": 0,
+        "end": 5
+      },
+      {
+        "id": "intro",
+        "start": 5,
+        "end": 7
+      },
+      {
+        "id": "ident",
+        "start": 7,
+        "end": 11.72
+      },
+      {
+        "id": "origin",
+        "start": 11.72,
+        "end": 16.96
+      },
+      {
+        "id": "anatomy",
+        "start": 16.96,
+        "end": 27.36
+      },
+      {
+        "id": "contrast",
+        "start": 27.36,
+        "end": 30.35
+      },
+      {
+        "id": "finale",
+        "start": 30.35,
+        "end": 32.27
+      }
+    ],
+    "captionGroups": 18,
+    "sfx": 24,
+    "music": false,
+    "warnings": []
+  }
+}

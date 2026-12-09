@@ -11,7 +11,7 @@
 
 1. **Černý rám, barevný vzorek.** Rám je černý invert režim webu; barvy, písma a efekty stylu žijí jen uvnitř karty se vzorkem.
 2. **Archiv.** Každá epizoda je očíslovaný záznam (Nº 001…). Mřížka profilu vypadá jako Design grid webu v černém režimu.
-3. **Pravítko nelže.** Rozpětí místo vymyšlených let, klasifikace M/S/A/T/C, zdroj na obrazovce.
+3. **Pravítko nelže.** Rozpětí místo vymyšlených let, klasifikace M/S/A/T/C. Zdroje jsou v popisku příspěvku, ne v obraze.
 4. **Pohyb jako web.** Křivky a délky z CSS webu; všechno časování podle hlasu.
 
 ---
@@ -26,7 +26,7 @@ Každá neutrální barva je přesná inverze tokenu světlého webu. Akcenty si
 |---|---|---|---|
 | `surface` | `#000000` | `#FFFFFF` | Pozadí rámu |
 | `ink` | `#FFFFFF` | `#000000` | Text, blackletter, střed pravítka, hvězda |
-| `raised` | `#CCCCCC` (text `#000`) | `#333333` | Mapová karta, tooltip |
+| `raised` | `#CCCCCC` (text `#000`) | `#333333` | Tooltip |
 | `muted` | `#898989` | `#767676` | Hodnoty, zdroje |
 | `soft` | `#9A9A9A` | `#656565` | Neaktivní navigace |
 | `tick` | `#656565` | `#9A9A9A` | Čárky pravítka |
@@ -51,9 +51,10 @@ Původní tokeny webu (`#FFF` / `#000` / `#E8E8E8` / …), použité jen pro jed
 | `caption-hook` | Inter 600 | 80 px | 1.08 / −0.026em | Titulky hooku |
 | `caption` | Inter 600 | 60 px | 1.18 / −0.012em | Titulky (max. 2 řádky) |
 | `label` | Inter 600 | 44 px | 1.1 | Název pravidla („A strict grid“) |
-| `meta-l` / `meta-v` | Inter 500 / 400 | 44 px | 1.25 / 1.3 | Meta mřížka (Era, Origin, Key figures) |
+| `date` | Inter 600, −0,045em | 210 px | 1 | Origin: datum („1950s“) |
+| `person` | Inter 600 / Plex 400 | 44 / 36 px | 1.1 / 1 | Origin: jméno a roky pod hlavním portrétem |
 | `next` | Inter 600 | 84 px | 1 / −0.026em | „Memphis Design“ v outru |
-| `nav`, `badge` | Inter 500 | 39 px | 1 | Navigace epizod, badge |
+| `badge` | Inter 500 | 39 px | 1 | Badge |
 | `tag`, `series` | IBM Plex Sans 400 / 500 | 36–39 px | 1.1 | Tagy, „Nº 002“, „✦ Design Archive“ |
 | `micro` | IBM Plex Sans 400 | 29 px | 1.3 | Zdroje, roky na ose |
 
@@ -74,14 +75,12 @@ V kódu: `SAFE` v `production/tools/lib/scenes.mjs`. Kontrolní render s podklad
 | Prvek | Pozice |
 |---|---|
 | Okraj vlevo | 96 px; obsah pod y 920 končí na x 898 |
-| Pravítko epizody / navigace | y 300 / y 356 |
 | Řádek badge / počítadla / live | y 466 |
 | Karta vzorku (Anatomy, Today) | x 96–898, y 556–1076 |
 | Remake | x 96–898, y 572–1032 |
-| Mapová karta (Origin) | x 96–984, y 466–846; meta mřížka od y 880 |
+| Origin | datum y 300, místo y 528; portréty: levý 96/700 (270 × 360), pravý 628/660 (270 × 360), hlavní 318/620 (375 × 500); jméno a roky pod hlavním (končí y ≤ 1248) |
 | Kontrast: dvě karty | x 96–488 a 506–898, y 480–1000 |
-| Zdroj | y 1092 (Origin 1176) |
-| Hook: koláž obrázků | 6 pozic z Figmy v x 179–901, y 648–1272; štítek série y 296 |
+| Hook: koláž obrázků | 6 pozic z Figmy v x 179–901, y 648–1272 |
 | Ident | název y 540, „aka“ y 748, badge y 828, rozpětí y 960, osa y 1038 |
 | Intro | logo 697 × 257 na středu (x 192, y 831) |
 | Titulky (CC) | horní hrana y 1564, vystředěné |
@@ -97,18 +96,15 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 
 | Komponenta | Specifikace | Chování |
 |---|---|---|
-| **Pravítko epizody** | Čárky s maskou do ztracena, střed | Na začátku každé kapitoly posun o 1 čárku (`power2.out`, 0,45 s) + tick |
 | **Časová osa** | 1 čárka = 1 rok, dekády 48 px + rok; rozpětí jako pilulka | Ident: projede od (rozpětí − 57 let) a pružně dosedne (spring 0,75 s) na slovo s názvem stylu |
-| **Navigace epizod** | Předchozí / **aktuální v pilulce** / další | Fade + blur při nástupu; skryje se během invert flipu |
 | **Badge** | Čtverec 50 px s písmenem + název třídy | Pop spring, stagger 2 snímky |
 | **Počítadlo pravidel** | „1 / 3“ + název pravidla | Přepne se na cue pravidla |
 | **Karta vzorku** | Radius 66, `card-edge`, rohový badge | Nástup: y +160, scale 1,12 → 1, `expo.out` 0,8 s |
 | **Remake** | Karta 936 × 540 | Nástup jako karta na webu: y +300, scale 1,5 → 1, `expo.out` 1,1 s; tag „Remake — Chilldesign“ |
-| **Mapová karta** | `raised` #CCC, tečkový rastr, červené špendlíky, souřadnice | Špendlík pop na slovo s názvem města |
-| **Meta mřížka** | Label `ink`, hodnota `muted` | Řádek na své cue: blur 6 → 0, y 14 → 0 |
+| **Origin: datum + portréty** | Velké datum, místo (`muted`), max. 3 portréty 3:4 jako koláž; popisek jen u osoby, kterou hlas jmenuje | Datum spring y 60 → 0; portrét naskočí s cvaknutím (opacity + scale 1,08 → 1, 0,14 s); bez fotky zástupný rámeček s iniciálami v blackletteru |
 | **Titulky** | Viz kapitola 5 | — |
 | **Live pill** | Zelená tečka + „Still in use“ | Pop spring |
-| **Hvězda** | `mark.svg` z faviconu webu | Štítek série, cover |
+| **Hvězda** | `mark.svg` z faviconu webu | Cover |
 | **Cover** | „Nº“ + „✦ Design Archive“, karta, název v blackletteru, badge + rozpětí | Statický snímek z HyperFrames |
 
 ---
@@ -143,7 +139,7 @@ Radius karty 66 px, mapová karta 44 px, tag 14 px, rohový badge 22 px. Stín s
 | Pozice | horní hrana **y 1564** (mimo obecné pásmo HyperFrames, záměrně podle Figmy) |
 | Skupiny | 3–5 slov, max. ~30 znaků; šířka měřená fontem, delší řádek se zmenší pod 1000 px |
 | Slova | šedá `#808080` (kontrast 3,9:1) → černá v okamžiku vyslovení (lze vypnout: `captions.karaoke: false`) |
-| **Zvýraznění** | `*slovo*` → černý box, bílý text, stisk 0,94 → 1 |
+| **Zvýraznění** | `*slovo*` → jen jiné písmo: **Manufacturing Consent** (blackletter) 1,3 em, bez boxu a bez animace, rozsvítí se jako ostatní slova |
 | Animace | nástup 0,16 s (opacity + y 10 → 0, `expo.out`), konec 0,08 s |
 | Výjimky | Intro a ident bez titulků. Poslední věta zůstává přes závěrečnou montáž až do střihu, bez fade |
 
@@ -190,7 +186,7 @@ Každý efekt dopadá snímek po obrazu; takes se střídají, aby se zvuk neopa
 
 - Klasifikace: **M** Movement · **S** Style · **A** Aesthetic · **T** Trend · **C** Craft.
 - Časová osa: rozpětí; jeden rok jen u doložené události.
-- Zdroj u každé historické reference; když vzorek používá jiný font než historický originál, řekneme to („type shown: Archivo“).
+- Zdroj u každé historické reference (v popisku příspěvku); když vzorek používá jiný font než historický originál, řekneme to („type shown: Archivo“).
 - Remake: fiktivní týmy a značky, pokud klient neschválí jinak.
 - Vypravěč bez první osoby (hlas není tvůj).
 

@@ -14,10 +14,6 @@
     "Switzerland",
     "Zurich · Basel"
   ],
-  "nav": {
-    "prev": "Frutiger Aero",
-    "next": "Memphis"
-  },
   "voice": {
     "candidates": {
       "A": {
@@ -31,7 +27,7 @@
         "model": "eleven_v4"
       }
     },
-    "default": "C"
+    "default": "A"
   },
   "pronunciation": {
     "Müller-Brockmann": "/ˈmʏlɐ ˈbrɔkman/",
@@ -121,42 +117,37 @@
       }
     },
     "origin": {
-      "pins": [
+      "date": {
+        "text": "1950s",
+        "cue": "1950s"
+      },
+      "place": {
+        "text": "Zurich · Basel",
+        "cue": "Zurich"
+      },
+      "people": [
         {
-          "name": "Zurich",
-          "coords": "47.37° N, 8.54° E",
-          "x": 0.66,
-          "y": 0.62,
-          "cue": "Zurich"
+          "name": "Emil Ruder",
+          "years": "1914–1970",
+          "src": null,
+          "cue": "designers"
         },
         {
-          "name": "Basel",
-          "coords": "47.56° N, 7.59° E",
-          "x": 0.35,
-          "y": 0.36,
-          "cue": "Basel,"
-        }
-      ],
-      "region": "Switzerland",
-      "meta": [
-        {
-          "label": "Era",
-          "value": "1950s – 1960s",
-          "cue": "1950s"
+          "name": "Armin Hofmann",
+          "years": "1920–2020",
+          "src": null,
+          "cue": "designers",
+          "delay": 0.2
         },
         {
-          "label": "Origin",
-          "value": "Zurich & Basel",
-          "cue": "Zurich"
-        },
-        {
-          "label": "Key figures",
-          "value": "Müller-Brockmann · Hofmann · Ruder",
+          "name": "Josef Müller-Brockmann",
+          "years": "1914–1996",
+          "src": null,
           "cue": "Josef",
-          "wide": true
+          "label": true
         }
       ],
-      "source": "Ref — Meggs & Purvis, Meggs’ History of Graphic Design"
+      "note": "people[].src: licensed portrait in media/ (until then a placeholder with initials). Years: see strategie/zdroje.md."
     },
     "anatomy": {
       "specimen": "specimen.html",
