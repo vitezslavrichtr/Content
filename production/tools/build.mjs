@@ -118,7 +118,7 @@ export function build(epDir, voice, { overlay = false } = {}) {
     for (let i = 0; i <= 90; i++) { const y = y0 + (y1 - y0) * S.spring(i / 90); const t = start + (i / 90) * dur;
       if (Math.floor(y / 10) !== Math.floor(last / 10) && (!out.length || t - out[out.length - 1] >= 0.09)) out.push(t); last = y; }
     return out.slice(0, 4); };
-  const CUT = SITE_FMT ? 'whoosh' : 'click', CUTV = SITE_FMT ? 0.22 : 0.32;
+  const CUT = SITE_FMT ? 'pop' : 'click', CUTV = SITE_FMT ? 0.14 : 0.32;
   if (hookItems) hookItems.filter(it => !it.t0).forEach(it => add(CUT, it.t, CUTV));
   if (INTRO) add('click', W.intro.start + 0.72, 0.42);
   if (ident) {
@@ -128,7 +128,8 @@ export function build(epDir, voice, { overlay = false } = {}) {
     origin.photoTimes.forEach(t => add('click', t, 0.32));   // every photo that appears = the site's click
     anatomy.ruleTimes.slice(1).forEach(t => add('pop', t, 0.12));
   }
-  sites.forEach(s => { add('whoosh', W[s.id].start + 0.02, 0.2); s.pressTimes.forEach(t => add('mouse-click', t, 0.5)); s.cutTimes.forEach(t => add('whoosh', t, 0.18)); });
+  // sites: the quiet Design Archive kit (tick on a cursor press, pop on a cut, a light swish into each site)
+  sites.forEach(s => { add('swish', W[s.id].start + 0.02, 0.14); s.pressTimes.forEach(t => add('tick', t, 0.3)); s.cutTimes.forEach(t => add('pop', t, 0.12)); });
   if (contrast) add('thump', W.contrast.start, 0.35);
   if (today) { add('pop', today.times.live, 0.16); add('swish', today.times.remake, 0.26); }
   // every picture switch in the finale gets the site's click (the last one is cut short by the end)

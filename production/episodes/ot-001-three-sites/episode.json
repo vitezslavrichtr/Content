@@ -60,7 +60,7 @@
     {
       "scene": "finale",
       "vo": "[warm, inviting]",
-      "text": "Comment *websites* and get all the links in your DMs."
+      "text": "Comment *“Websites”* and get all the links in your DMs."
     }
   ],
   "scenes": {
@@ -254,7 +254,7 @@
   "captions": {
     "karaoke": true
   },
-  "caption": "Websites you should know 👀\n\nComment “websites” and get all the links in your DMs.\n\nVoiceover: AI.",
+  "caption": "Websites you should know 👀\n\nComment “Websites” and get all the links in your DMs.\n\nVoiceover: AI.",
   "cover": {
     "title": "3 free sites\nfor designers",
     "cards": [
