@@ -2,19 +2,22 @@
   "id": "ot-001-three-sites",
   "format": "sites",
   "series": {
-    "name": "Open Tabs",
-    "working": true,
-    "note": "Working name until the logo exists; the intro shows it as a text wordmark."
+    "name": "Websites You Should Know",
+    "title": [
+      "Websites",
+      "you should know"
+    ]
   },
   "no": "001",
-  "title": "3 free websites for graphic designers",
+  "title": "Websites you should know",
   "status": "draft",
   "voice": {
     "candidates": {
       "A": {
         "name": "Weston Doyle King",
         "voiceId": 1289,
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "stability": 0.3
       }
     },
     "default": "A"
@@ -26,24 +29,38 @@
   "script": [
     {
       "scene": "hook",
-      "vo": "[curious]",
-      "text": "Three free websites every designer should keep *open.*"
+      "vo": "[excited]",
+      "text": "Websites you should *know.*"
     },
     {
       "scene": "site1",
-      "text": "One: Logosystem. Over sixteen hundred curated logos, and you can filter them by style, shape or *color.* Bonus: its free tool, Sequence, turns your images into a looping video."
+      "vo": "[upbeat]",
+      "text": "Logosystem is a library of sixteen hundred hand-picked logos you can filter by style, shape and *color.*"
+    },
+    {
+      "scene": "site1",
+      "vo": "[impressed]",
+      "text": "Plus a free tool that turns your images into looping videos."
     },
     {
       "scene": "site2",
-      "text": "Two: DesignBookmark. Almost three thousand design tools in one place, sorted into fifty-nine categories. Filter by *free,* freemium or paid."
+      "vo": "[upbeat]",
+      "text": "DesignBookmark is a directory of almost three thousand design tools in fifty-nine categories."
+    },
+    {
+      "scene": "site2",
+      "vo": "[playful]",
+      "text": "Want only the *free* ones? One click."
     },
     {
       "scene": "site3",
-      "text": "Three: svgl. Brand logos as clean SVGs. Search, then copy the code or download light and dark versions. Just check each brand’s *guidelines* first."
+      "vo": "[upbeat]",
+      "text": "svgl is a library of brand logos as clean SVGs. Search, copy the code, or grab light and dark *versions.*"
     },
     {
       "scene": "finale",
-      "text": "Three tabs. Zero excuses for a blank canvas."
+      "vo": "[warm, inviting]",
+      "text": "Comment *websites* and get all the links in your DMs."
     }
   ],
   "scenes": {
@@ -84,7 +101,7 @@
     "site1": {
       "name": "Logosystem",
       "url": "logosystem.co",
-      "nameCue": "Logosystem.",
+      "nameCue": "Logosystem",
       "shots": [
         {
           "src": "ls-scroll.jpg",
@@ -131,7 +148,7 @@
     "site2": {
       "name": "DesignBookmark",
       "url": "designbookmark.com",
-      "nameCue": "DesignBookmark.",
+      "nameCue": "DesignBookmark",
       "shots": [
         {
           "src": "db-home.jpg",
@@ -171,7 +188,7 @@
     "site3": {
       "name": "svgl",
       "url": "svgl.app",
-      "nameCue": "svgl.",
+      "nameCue": "svgl",
       "shots": [
         {
           "src": "svgl-home.jpg",
@@ -247,14 +264,10 @@
       ]
     }
   },
-  "intro": {
-    "position": "afterHook",
-    "duration": 2
-  },
   "captions": {
     "karaoke": true
   },
-  "caption": "Three free websites for graphic designers:\n1. Logosystem (logosystem.co): 1,600+ curated logos, filters by style, shape and color; free Sequence tool for looping videos.\n2. DesignBookmark (designbookmark.com): 2,900+ design tools in 59 categories, filter by price.\n3. svgl (svgl.app): brand logos as SVG; copy as code or download light/dark. Check each brand’s guidelines before use.\n\nVoiceover: AI.",
+  "caption": "Websites you should know 👀\n\nComment “websites” and get all the links in your DMs.\n\nVoiceover: AI.",
   "cover": {
     "title": "3 free sites\nfor designers",
     "cards": [
