@@ -88,6 +88,7 @@ const exportDir = ei >= 0 ? args[ei + 1] : process.env.DA_EXPORT_DIR;
 const ep = loadEpisode(dir);
 const voices = vi >= 0 && args[vi + 1] !== 'all' ? [args[vi + 1]] : (vi >= 0 ? Object.keys(ep.voice.candidates).filter(v => fs.existsSync(path.join(ep.dir, 'vo', v, 'timing.json'))) : [ep.voice.default]);
 const outDir = path.join(ep.dir, 'out');
+const PREFIX = ep.format === 'sites' ? 'OT' : 'DA';   // file prefix per series
 fs.mkdirSync(outDir, { recursive: true });
 const summary = [];
 
@@ -97,7 +98,7 @@ for (const voice of voices) {
   const c = check(out, { finale: !!ep.scenes.finale });
   console.log(`check: ${c.errors.length} errors, ${c.warnings.length} warnings${c.accepted.length ? `, accepted: ${c.accepted.join('; ')}` : ''}`);
   if (c.errors.length) { console.log(c.errors.join('\n')); process.exit(1); }
-  const base = `DA-${ep.id}_voice-${voice}${overlay ? '_review-overlay' : draft ? '_draft' : ''}`;
+  const base = `${PREFIX}-${ep.id}_voice-${voice}${overlay ? '_review-overlay' : draft ? '_draft' : ''}`;
   const tmp = path.join(outDir, `${base}.tmp.mp4`), final = path.join(outDir, `${base}.mp4`);
   const t0 = Date.now();
   hf(out, ['render', '-o', tmp, '--fps', String(IG.fps), ...(draft ? ['--quality', 'draft'] : IG.video), '--workers', '4', '--quiet'], { stdio: 'inherit' });
@@ -116,7 +117,7 @@ for (const voice of voices) {
 const coverDir = buildCover(dir);
 const snap = hf(coverDir, ['snapshot', '--at', '0'], { stdio: ['ignore', 'pipe', 'pipe'] });
 const png = snap.match(/(\S+frame-00-at-0s\.png)/)[1];
-const cover = path.join(outDir, `DA-${ep.id}_cover.png`);
+const cover = path.join(outDir, `${PREFIX}-${ep.id}_cover.png`);
 fs.copyFileSync(png, cover);
 ff(['-y', '-i', cover, '-q:v', '2', cover.replace(/\.png$/, '.jpg')]);
 console.log(`cover: ${cover}`);
