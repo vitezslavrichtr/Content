@@ -48,14 +48,14 @@
       "text": "DesignBookmark is a directory of almost three thousand design tools in fifty-nine categories."
     },
     {
-      "scene": "site2",
-      "vo": "[playful]",
-      "text": "Want only the *free* ones? One click."
+      "scene": "site3",
+      "vo": "[curious]",
+      "text": "Are you always looking for brand logos in high quality?"
     },
     {
       "scene": "site3",
       "vo": "[upbeat]",
-      "text": "svgl is a library of brand logos as clean SVGs. Search, copy the code, or grab light and dark *versions.*"
+      "text": "There’s svgl, a library of brand logos as clean SVGs. Search, copy the code, or grab light and dark *versions.*"
     },
     {
       "scene": "finale",
@@ -70,31 +70,31 @@
           "src": "ls-home.jpg",
           "box": {
             "x": 96,
-            "y": 500,
-            "w": 540,
-            "h": 540
+            "y": 660,
+            "w": 470,
+            "h": 470
           },
-          "cue": "Three"
+          "cue": "Websites"
         },
         {
           "src": "db-home.jpg",
           "box": {
-            "x": 400,
-            "y": 610,
-            "w": 500,
-            "h": 500
+            "x": 440,
+            "y": 720,
+            "w": 450,
+            "h": 450
           },
-          "cue": "websites"
+          "cue": "should"
         },
         {
           "src": "svgl-home.jpg",
           "box": {
-            "x": 200,
-            "y": 820,
-            "w": 560,
-            "h": 560
+            "x": 230,
+            "y": 880,
+            "w": 500,
+            "h": 500
           },
-          "cue": "designer"
+          "cue": "know."
         }
       ]
     },
@@ -136,7 +136,7 @@
         },
         {
           "src": "ls-sequence.jpg",
-          "cue": "Sequence,",
+          "cue": "free",
           "focus": [
             600,
             430
@@ -159,7 +159,7 @@
         },
         {
           "src": "db-categories.jpg",
-          "cue": "sorted",
+          "cue": "fifty-nine",
           "clickAt": [
             126,
             297
@@ -169,26 +169,13 @@
             420
           ],
           "zoom": 1.6
-        },
-        {
-          "src": "db-free.jpg",
-          "cue": "Filter",
-          "clickAt": [
-            1027,
-            50
-          ],
-          "focus": [
-            900,
-            330
-          ],
-          "zoom": 1.5
         }
       ]
     },
     "site3": {
       "name": "svgl",
       "url": "svgl.app",
-      "nameCue": "svgl",
+      "nameCue": "svgl,",
       "shots": [
         {
           "src": "svgl-home.jpg",
@@ -226,7 +213,7 @@
       ],
       "clicks": [
         {
-          "cue": "download",
+          "cue": "grab",
           "at": [
             391,
             358
@@ -235,7 +222,7 @@
       ]
     },
     "finale": {
-      "hold": 0.6,
+      "hold": 0.4,
       "button": 0.27,
       "shots": [
         {
@@ -255,9 +242,9 @@
           "kind": "slot",
           "box": {
             "x": 96,
-            "y": 500,
-            "w": 540,
-            "h": 540
+            "y": 660,
+            "w": 470,
+            "h": 470
           },
           "note": "same image and box as the first hook card = seamless loop"
         }
@@ -275,5 +262,6 @@
       "db-home.jpg",
       "svgl-home.jpg"
     ]
-  }
+  },
+  "sfxNote": "Sites series sound: mouse-click (cursor presses) and whoosh (cuts), both Magnific SFX in template/assets/sfx."
 }

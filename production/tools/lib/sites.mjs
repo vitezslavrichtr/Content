@@ -3,7 +3,7 @@
 // A site scene = counter + URL, the site's name, and a square "browser" card that plays screen captures:
 // a long page scrolls under its sticky header, stills cut on the voice's words, and a cursor moves to what it
 // clicks just before the cut (click sound on the press).
-import { composition } from './scenes.mjs';
+import { composition, gallery } from './scenes.mjs';
 
 const f = n => +(+n).toFixed(3);
 export const CARD = { x: 96, y: 520, w: 802, h: 802, vw: 1200 };   // captures are 1200 × 1200 viewport shots
@@ -61,7 +61,7 @@ export function site({ id, n, of, cfg, win, cueIn, mediaSize }) {
       camScript += `\n      tl.fromTo("#${id}-cam", { x: ${prevCam.x}, y: ${prevCam.y}, scale: ${prevCam.scale} }, { x: 0, y: 0, scale: 1, duration: 0.45, ease: "power3.inOut", immediateRender: false }, ${L(s.t - 0.62)});`;
       prevCam = ZOOM_OUT; }
     const c = camAt(s); if (c.x === prevCam.x && c.y === prevCam.y && c.scale === prevCam.scale) return;
-    camScript += `\n      tl.fromTo("#${id}-cam", { x: ${prevCam.x}, y: ${prevCam.y}, scale: ${prevCam.scale} }, { x: ${c.x}, y: ${c.y}, scale: ${c.scale}, duration: ${f(Math.min(0.7, (shots[k + 1] ? shots[k + 1].t - (shots[k + 1].clickAt ? 0.62 : 0) + 0.12 : win.end) - s.t - 0.17))}, ease: "expo.inOut", immediateRender: false }, ${L(s.t + 0.12)});`;
+    camScript += `\n      tl.fromTo("#${id}-cam", { x: ${prevCam.x}, y: ${prevCam.y}, scale: ${prevCam.scale} }, { x: ${c.x}, y: ${c.y}, scale: ${c.scale}, duration: ${f(Math.min(0.5, (shots[k + 1] ? shots[k + 1].t - (shots[k + 1].clickAt ? 0.62 : 0) + 0.12 : win.end) - s.t - 0.17))}, ease: "expo.inOut", immediateRender: false }, ${L(s.t + 0.12)});`;
     prevCam = c; });
 
   // cursor path: appears before the first press, glides to each target, presses on the cut
@@ -75,7 +75,7 @@ export function site({ id, n, of, cfg, win, cueIn, mediaSize }) {
     presses.forEach(pr => {
       const p = pos(pr.at);
       const moveStart = Math.max(prevT + 0.05, pr.t - 0.55);
-      cursorScript += `tl.to("#${id}-cur", { x: ${p.x}, y: ${p.y}, duration: ${f(Math.max(0.2, pr.t - 0.08 - moveStart))}, ease: "power3.inOut" }, ${L(moveStart)});
+      cursorScript += `tl.to("#${id}-cur", { x: ${p.x}, y: ${p.y}, duration: ${f(Math.max(0.18, pr.t - 0.08 - moveStart))}, ease: "power3.inOut" }, ${L(moveStart)});
       tl.to("#${id}-cur svg", { scale: 0.82, duration: 0.06, ease: "power2.in" }, ${L(pr.t - 0.06)});
       tl.to("#${id}-cur svg", { scale: 1, duration: 0.14, ease: "power2.out" }, ${L(pr.t)});
       `;
@@ -85,7 +85,8 @@ export function site({ id, n, of, cfg, win, cueIn, mediaSize }) {
   }
 
   return {
-    clickTimes: [...shots.slice(1).map(s => s.t), ...actions.map(a => a.t)],
+    pressTimes: presses.map(p => p.t),
+    cutTimes: shots.slice(1).filter(s => !s.clickAt).map(s => s.t),
     nameTime: cueIn(cfg.nameCue),
     html: composition({
       id,
@@ -99,7 +100,7 @@ export function site({ id, n, of, cfg, win, cueIn, mediaSize }) {
             #${id}-name, #${id}-row { opacity:0; }`,
       body: `
       <div id="${id}-bg" style="position:absolute;inset:0;background:#000"></div>
-      <div id="${id}-row" class="da-row" style="top:300px;left:96px"><span class="da-counter">${n} / ${of}</span><span style="font:400 39px/1 var(--font-plex);color:var(--muted)">${cfg.url}</span></div>
+      <div id="${id}-row" class="da-row" style="top:300px;left:96px"><span class="da-counter">${n} / ${of}</span></div>
       <div id="${id}-name" style="position:absolute;left:90px;top:376px;font:600 104px/1 var(--font-inter);letter-spacing:-.035em;white-space:nowrap">${cfg.name}</div>
       <div id="${id}-card" data-layout-ignore>
         <div id="${id}-cam">
@@ -110,11 +111,39 @@ export function site({ id, n, of, cfg, win, cueIn, mediaSize }) {
       script: `
       tl.fromTo("#${id}-row", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 0.05);
       tl.fromTo("#${id}-name", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.65, ease: spring }, ${f(Math.max(0.08, L(cueIn(cfg.nameCue)) - 0.05))});
-      tl.fromTo("#${id}-card", { opacity: 0, y: 160, scale: 1.12 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.05);
+      tl.fromTo("#${id}-card", { opacity: 0, y: 160, scale: 1.12 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 0.03);
       ${shotScript}
       ${camScript}
       ${cursorScript}
       `,
     }),
   };
+}
+
+// Hook = the series title, set like the cover: "Websites" in the series blackletter, the rest in Inter 600.
+// The first word is on frame 0 (thumbnail); the others rise in on the voice; the sites click in below.
+export function titleHook({ ep, win, items, cueIn }) {
+  const L = t => f(t - win.start);
+  const [first, rest] = ep.series.title;
+  const restWords = rest.split(' ');
+  const gal = gallery('hook', items, L);
+  const tw = restWords.map(w => { try { return cueIn(w); } catch { return null; } });
+  return composition({
+    id: 'hook',
+    css: `#hook-cam { position:absolute; inset:0; transform-origin: 540px 960px; }
+          .hk-w { display:inline-block; opacity:0; }`,
+    body: `
+      <div id="hook-cam">
+        ${gal.html}
+      </div>
+      <div id="hook-title" style="position:absolute;left:72px;right:66px;top:300px;color:#fff">
+        <div class="da-black" style="font-size:180px;line-height:.9">${first}</div>
+        <div style="margin-top:12px;font:600 112px/.95 var(--font-inter);letter-spacing:-.045em;white-space:nowrap">${restWords.map((w, k) => `<span id="hook-w${k}" class="hk-w">${w}</span>`).join(' ')}</div>
+      </div>`,
+    script: `
+      tl.fromTo("#hook-cam", { scale: 1 }, { scale: 1.04, duration: ${f(win.end - win.start + 0.3)}, ease: "none" }, 0);
+      ${gal.script}
+      ${restWords.map((w, k) => `tl.fromTo("#hook-w${k}", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: spring }, ${f(Math.max(0.05, L(tw[k] ?? win.start + 0.2 + k * 0.15) - 0.04))});`).join('\n      ')}
+    `,
+  });
 }

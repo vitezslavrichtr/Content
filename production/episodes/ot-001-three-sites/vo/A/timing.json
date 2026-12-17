@@ -1,491 +1,541 @@
 {
-  "source": "Weston Doyle King — Magnific voiceover (eleven_v4), 17 Dec 2026",
-  "durationSeconds": 42,
+  "source": "Weston Doyle King — Magnific voiceover (eleven_v4, stability 0.3), 17 Dec 2026",
+  "durationSeconds": 32,
   "words": [
     {
       "text": "[",
       "startSeconds": 0,
-      "endSeconds": 0.04
+      "endSeconds": 0.053
     },
     {
-      "text": "curious]",
-      "startSeconds": 0.04,
-      "endSeconds": 0.128
+      "text": "excited]",
+      "startSeconds": 0.053,
+      "endSeconds": 0.133
     },
     {
-      "text": "Three",
+      "text": "Websites",
       "startSeconds": 0.16,
-      "endSeconds": 0.4
-    },
-    {
-      "text": "free",
-      "startSeconds": 0.56,
-      "endSeconds": 0.8
-    },
-    {
-      "text": "websites",
-      "startSeconds": 0.88,
-      "endSeconds": 1.44
-    },
-    {
-      "text": "every",
-      "startSeconds": 1.68,
-      "endSeconds": 1.92
-    },
-    {
-      "text": "designer",
-      "startSeconds": 2,
-      "endSeconds": 2.4
-    },
-    {
-      "text": "should",
-      "startSeconds": 2.48,
-      "endSeconds": 2.64
-    },
-    {
-      "text": "keep",
-      "startSeconds": 2.72,
-      "endSeconds": 2.8
-    },
-    {
-      "text": "open.",
-      "startSeconds": 2.88,
-      "endSeconds": 3.6
-    },
-    {
-      "text": "One:",
-      "startSeconds": 3.92,
-      "endSeconds": 4.64
-    },
-    {
-      "text": "Logosystem.",
-      "startSeconds": 4.72,
-      "endSeconds": 5.76
-    },
-    {
-      "text": "Over",
-      "startSeconds": 6,
-      "endSeconds": 6.24
-    },
-    {
-      "text": "sixteen",
-      "startSeconds": 6.4,
-      "endSeconds": 6.8
-    },
-    {
-      "text": "hundred",
-      "startSeconds": 7.04,
-      "endSeconds": 7.36
-    },
-    {
-      "text": "curated",
-      "startSeconds": 7.52,
-      "endSeconds": 8
-    },
-    {
-      "text": "logos,",
-      "startSeconds": 8.08,
-      "endSeconds": 8.72
-    },
-    {
-      "text": "and",
-      "startSeconds": 8.76,
-      "endSeconds": 8.8
+      "endSeconds": 0.72
     },
     {
       "text": "you",
-      "startSeconds": 8.88,
-      "endSeconds": 8.96
+      "startSeconds": 0.8,
+      "endSeconds": 0.96
+    },
+    {
+      "text": "should",
+      "startSeconds": 1.08,
+      "endSeconds": 1.2
+    },
+    {
+      "text": "know.",
+      "startSeconds": 1.4,
+      "endSeconds": 1.64
+    },
+    {
+      "text": "[",
+      "startSeconds": 1.68,
+      "endSeconds": 1.787
+    },
+    {
+      "text": "upbeat]",
+      "startSeconds": 1.787,
+      "endSeconds": 2.08
+    },
+    {
+      "text": "Logosystem",
+      "startSeconds": 2.16,
+      "endSeconds": 2.8
+    },
+    {
+      "text": "is",
+      "startSeconds": 2.84,
+      "endSeconds": 2.88
+    },
+    {
+      "text": "a",
+      "startSeconds": 3.04,
+      "endSeconds": 3.2
+    },
+    {
+      "text": "library",
+      "startSeconds": 3.36,
+      "endSeconds": 3.52
+    },
+    {
+      "text": "of",
+      "startSeconds": 3.6,
+      "endSeconds": 3.76
+    },
+    {
+      "text": "sixteen",
+      "startSeconds": 3.84,
+      "endSeconds": 4.32
+    },
+    {
+      "text": "hundred",
+      "startSeconds": 4.4,
+      "endSeconds": 4.72
+    },
+    {
+      "text": "hand-",
+      "startSeconds": 4.88,
+      "endSeconds": 5.16
+    },
+    {
+      "text": "picked",
+      "startSeconds": 5.16,
+      "endSeconds": 5.36
+    },
+    {
+      "text": "logos",
+      "startSeconds": 5.44,
+      "endSeconds": 5.76
+    },
+    {
+      "text": "you",
+      "startSeconds": 5.84,
+      "endSeconds": 5.92
     },
     {
       "text": "can",
-      "startSeconds": 9.04,
-      "endSeconds": 9.12
+      "startSeconds": 6,
+      "endSeconds": 6.08
     },
     {
       "text": "filter",
-      "startSeconds": 9.28,
-      "endSeconds": 9.44
-    },
-    {
-      "text": "them",
-      "startSeconds": 9.52,
-      "endSeconds": 9.6
+      "startSeconds": 6.24,
+      "endSeconds": 6.4
     },
     {
       "text": "by",
+      "startSeconds": 6.48,
+      "endSeconds": 6.56
+    },
+    {
+      "text": "style,",
+      "startSeconds": 6.64,
+      "endSeconds": 7.12
+    },
+    {
+      "text": "shape",
+      "startSeconds": 7.2,
+      "endSeconds": 7.52
+    },
+    {
+      "text": "and",
+      "startSeconds": 7.64,
+      "endSeconds": 7.76
+    },
+    {
+      "text": "color.",
+      "startSeconds": 8.08,
+      "endSeconds": 8.44
+    },
+    {
+      "text": "[",
+      "startSeconds": 8.48,
+      "endSeconds": 8.52
+    },
+    {
+      "text": "impressed]",
+      "startSeconds": 8.52,
+      "endSeconds": 8.64
+    },
+    {
+      "text": "Plus",
+      "startSeconds": 8.68,
+      "endSeconds": 8.72
+    },
+    {
+      "text": "a",
+      "startSeconds": 8.96,
+      "endSeconds": 9
+    },
+    {
+      "text": "free",
+      "startSeconds": 9.04,
+      "endSeconds": 9.28
+    },
+    {
+      "text": "tool",
+      "startSeconds": 9.36,
+      "endSeconds": 9.6
+    },
+    {
+      "text": "that",
       "startSeconds": 9.68,
       "endSeconds": 9.76
     },
     {
-      "text": "style,",
-      "startSeconds": 9.92,
-      "endSeconds": 10.56
-    },
-    {
-      "text": "shape",
-      "startSeconds": 10.72,
-      "endSeconds": 10.88
-    },
-    {
-      "text": "or",
-      "startSeconds": 10.96,
-      "endSeconds": 11.04
-    },
-    {
-      "text": "color.",
-      "startSeconds": 11.12,
-      "endSeconds": 11.68
-    },
-    {
-      "text": "Bonus:",
-      "startSeconds": 11.92,
-      "endSeconds": 12.64
-    },
-    {
-      "text": "its",
-      "startSeconds": 12.72,
-      "endSeconds": 12.88
-    },
-    {
-      "text": "free",
-      "startSeconds": 12.96,
-      "endSeconds": 13.12
-    },
-    {
-      "text": "tool,",
-      "startSeconds": 13.2,
-      "endSeconds": 13.52
-    },
-    {
-      "text": "Sequence,",
-      "startSeconds": 13.8,
-      "endSeconds": 14.16
-    },
-    {
       "text": "turns",
-      "startSeconds": 14.28,
-      "endSeconds": 14.44
+      "startSeconds": 9.84,
+      "endSeconds": 9.96
     },
     {
       "text": "your",
-      "startSeconds": 14.48,
-      "endSeconds": 14.56
+      "startSeconds": 10,
+      "endSeconds": 10.08
     },
     {
       "text": "images",
-      "startSeconds": 14.64,
-      "endSeconds": 15.04
+      "startSeconds": 10.28,
+      "endSeconds": 10.48
     },
     {
       "text": "into",
-      "startSeconds": 15.16,
-      "endSeconds": 15.28
-    },
-    {
-      "text": "a",
-      "startSeconds": 15.36,
-      "endSeconds": 15.44
+      "startSeconds": 10.64,
+      "endSeconds": 10.8
     },
     {
       "text": "looping",
-      "startSeconds": 15.52,
-      "endSeconds": 15.84
+      "startSeconds": 10.92,
+      "endSeconds": 11.28
     },
     {
-      "text": "video.",
-      "startSeconds": 15.92,
-      "endSeconds": 16.88
+      "text": "videos.",
+      "startSeconds": 11.76,
+      "endSeconds": 12.28
     },
     {
-      "text": "Two:",
-      "startSeconds": 17.04,
-      "endSeconds": 17.6
+      "text": "[",
+      "startSeconds": 12.32,
+      "endSeconds": 12.36
+    },
+    {
+      "text": "upbeat]",
+      "startSeconds": 12.36,
+      "endSeconds": 12.48
     },
     {
       "text": "Design",
-      "startSeconds": 17.8,
-      "endSeconds": 18
+      "startSeconds": 12.52,
+      "endSeconds": 12.56
     },
     {
-      "text": "Bookmark.",
-      "startSeconds": 18.08,
-      "endSeconds": 19.04
+      "text": "Bookmark",
+      "startSeconds": 12.64,
+      "endSeconds": 13.04
     },
     {
-      "text": "Almost",
-      "startSeconds": 19.24,
-      "endSeconds": 19.44
-    },
-    {
-      "text": "three",
-      "startSeconds": 19.52,
-      "endSeconds": 19.68
-    },
-    {
-      "text": "thousand",
-      "startSeconds": 19.92,
-      "endSeconds": 20.32
-    },
-    {
-      "text": "design",
-      "startSeconds": 20.52,
-      "endSeconds": 20.72
-    },
-    {
-      "text": "tools",
-      "startSeconds": 20.8,
-      "endSeconds": 21.04
-    },
-    {
-      "text": "in",
-      "startSeconds": 21.12,
-      "endSeconds": 21.36
-    },
-    {
-      "text": "one",
-      "startSeconds": 21.44,
-      "endSeconds": 21.52
-    },
-    {
-      "text": "place,",
-      "startSeconds": 21.6,
-      "endSeconds": 22.24
-    },
-    {
-      "text": "sorted",
-      "startSeconds": 22.4,
-      "endSeconds": 22.56
-    },
-    {
-      "text": "into",
-      "startSeconds": 22.64,
-      "endSeconds": 22.88
-    },
-    {
-      "text": "fifty-",
-      "startSeconds": 22.96,
-      "endSeconds": 23.328
-    },
-    {
-      "text": "nine",
-      "startSeconds": 23.328,
-      "endSeconds": 23.52
-    },
-    {
-      "text": "categories.",
-      "startSeconds": 23.6,
-      "endSeconds": 24.56
-    },
-    {
-      "text": "Filter",
-      "startSeconds": 24.72,
-      "endSeconds": 24.88
-    },
-    {
-      "text": "by",
-      "startSeconds": 24.92,
-      "endSeconds": 24.96
-    },
-    {
-      "text": "free,",
-      "startSeconds": 25.12,
-      "endSeconds": 25.68
-    },
-    {
-      "text": "freemium",
-      "startSeconds": 25.76,
-      "endSeconds": 26.24
-    },
-    {
-      "text": "or",
-      "startSeconds": 26.28,
-      "endSeconds": 26.32
-    },
-    {
-      "text": "paid.",
-      "startSeconds": 26.4,
-      "endSeconds": 27.28
-    },
-    {
-      "text": "Three:",
-      "startSeconds": 27.44,
-      "endSeconds": 28.08
-    },
-    {
-      "text": "/",
-      "startSeconds": 28.12,
-      "endSeconds": 28.16
-    },
-    {
-      "text": "ˌɛs",
-      "startSeconds": 28.16,
-      "endSeconds": 28.28
-    },
-    {
-      "text": "viː",
-      "startSeconds": 28.32,
-      "endSeconds": 28.44
-    },
-    {
-      "text": "dʒiː",
-      "startSeconds": 28.48,
-      "endSeconds": 28.68
-    },
-    {
-      "text": "ˈɛl/.",
-      "startSeconds": 28.72,
-      "endSeconds": 29.36
-    },
-    {
-      "text": "Brand",
-      "startSeconds": 29.52,
-      "endSeconds": 29.68
-    },
-    {
-      "text": "logos",
-      "startSeconds": 29.76,
-      "endSeconds": 30.16
-    },
-    {
-      "text": "as",
-      "startSeconds": 30.28,
-      "endSeconds": 30.4
-    },
-    {
-      "text": "clean",
-      "startSeconds": 30.48,
-      "endSeconds": 30.88
-    },
-    {
-      "text": "SVGs.",
-      "startSeconds": 30.96,
-      "endSeconds": 32.08
-    },
-    {
-      "text": "Search,",
-      "startSeconds": 32.16,
-      "endSeconds": 32.72
-    },
-    {
-      "text": "then",
-      "startSeconds": 32.84,
-      "endSeconds": 32.96
-    },
-    {
-      "text": "copy",
-      "startSeconds": 33.08,
-      "endSeconds": 33.2
-    },
-    {
-      "text": "the",
-      "startSeconds": 33.28,
-      "endSeconds": 33.36
-    },
-    {
-      "text": "code",
-      "startSeconds": 33.52,
-      "endSeconds": 33.68
-    },
-    {
-      "text": "or",
-      "startSeconds": 33.76,
-      "endSeconds": 33.92
-    },
-    {
-      "text": "download",
-      "startSeconds": 34.12,
-      "endSeconds": 34.32
-    },
-    {
-      "text": "light",
-      "startSeconds": 34.4,
-      "endSeconds": 34.64
-    },
-    {
-      "text": "and",
-      "startSeconds": 34.72,
-      "endSeconds": 34.8
-    },
-    {
-      "text": "dark",
-      "startSeconds": 34.92,
-      "endSeconds": 35.04
-    },
-    {
-      "text": "versions.",
-      "startSeconds": 35.28,
-      "endSeconds": 35.92
-    },
-    {
-      "text": "Just",
-      "startSeconds": 36,
-      "endSeconds": 36.08
-    },
-    {
-      "text": "check",
-      "startSeconds": 36.16,
-      "endSeconds": 36.32
-    },
-    {
-      "text": "each",
-      "startSeconds": 36.4,
-      "endSeconds": 36.48
-    },
-    {
-      "text": "brand’s",
-      "startSeconds": 36.56,
-      "endSeconds": 36.8
-    },
-    {
-      "text": "guidelines",
-      "startSeconds": 36.88,
-      "endSeconds": 37.28
-    },
-    {
-      "text": "first.",
-      "startSeconds": 37.36,
-      "endSeconds": 38.16
-    },
-    {
-      "text": "Three",
-      "startSeconds": 38.28,
-      "endSeconds": 38.4
-    },
-    {
-      "text": "tabs.",
-      "startSeconds": 38.48,
-      "endSeconds": 39.28
-    },
-    {
-      "text": "Zero",
-      "startSeconds": 39.36,
-      "endSeconds": 39.6
-    },
-    {
-      "text": "excuses",
-      "startSeconds": 39.68,
-      "endSeconds": 40.24
-    },
-    {
-      "text": "for",
-      "startSeconds": 40.28,
-      "endSeconds": 40.32
+      "text": "is",
+      "startSeconds": 13.08,
+      "endSeconds": 13.12
     },
     {
       "text": "a",
-      "startSeconds": 40.4,
-      "endSeconds": 40.44
+      "startSeconds": 13.2,
+      "endSeconds": 13.28
     },
     {
-      "text": "blank",
-      "startSeconds": 40.48,
-      "endSeconds": 40.72
+      "text": "directory",
+      "startSeconds": 13.52,
+      "endSeconds": 13.76
     },
     {
-      "text": "canvas.",
-      "startSeconds": 40.8,
-      "endSeconds": 41.307
+      "text": "of",
+      "startSeconds": 13.8,
+      "endSeconds": 13.84
+    },
+    {
+      "text": "almost",
+      "startSeconds": 13.92,
+      "endSeconds": 14.24
+    },
+    {
+      "text": "three",
+      "startSeconds": 14.32,
+      "endSeconds": 14.56
+    },
+    {
+      "text": "thousand",
+      "startSeconds": 14.72,
+      "endSeconds": 15.04
+    },
+    {
+      "text": "design",
+      "startSeconds": 15.24,
+      "endSeconds": 15.44
+    },
+    {
+      "text": "tools",
+      "startSeconds": 15.6,
+      "endSeconds": 15.76
+    },
+    {
+      "text": "in",
+      "startSeconds": 15.88,
+      "endSeconds": 16
+    },
+    {
+      "text": "fifty-",
+      "startSeconds": 16.04,
+      "endSeconds": 16.368
+    },
+    {
+      "text": "nine",
+      "startSeconds": 16.368,
+      "endSeconds": 16.56
+    },
+    {
+      "text": "categories.",
+      "startSeconds": 16.64,
+      "endSeconds": 17.613
+    },
+    {
+      "text": "[",
+      "startSeconds": 17.627,
+      "endSeconds": 17.63
+    },
+    {
+      "text": "curious]",
+      "startSeconds": 17.63,
+      "endSeconds": 17.667
+    },
+    {
+      "text": "Are",
+      "startSeconds": 17.68,
+      "endSeconds": 17.76
+    },
+    {
+      "text": "you",
+      "startSeconds": 17.84,
+      "endSeconds": 17.92
+    },
+    {
+      "text": "always",
+      "startSeconds": 18,
+      "endSeconds": 18.24
+    },
+    {
+      "text": "looking",
+      "startSeconds": 18.36,
+      "endSeconds": 18.48
+    },
+    {
+      "text": "for",
+      "startSeconds": 18.56,
+      "endSeconds": 18.64
+    },
+    {
+      "text": "brand",
+      "startSeconds": 18.76,
+      "endSeconds": 18.88
+    },
+    {
+      "text": "logos",
+      "startSeconds": 18.96,
+      "endSeconds": 19.28
+    },
+    {
+      "text": "in",
+      "startSeconds": 19.36,
+      "endSeconds": 19.44
+    },
+    {
+      "text": "high",
+      "startSeconds": 19.52,
+      "endSeconds": 19.6
+    },
+    {
+      "text": "quality?",
+      "startSeconds": 19.68,
+      "endSeconds": 20.411
+    },
+    {
+      "text": "[",
+      "startSeconds": 20.423,
+      "endSeconds": 20.434
+    },
+    {
+      "text": "upbeat]",
+      "startSeconds": 20.434,
+      "endSeconds": 20.469
+    },
+    {
+      "text": "There’s",
+      "startSeconds": 20.48,
+      "endSeconds": 20.72
+    },
+    {
+      "text": "/",
+      "startSeconds": 20.8,
+      "endSeconds": 20.84
+    },
+    {
+      "text": "ˌɛs",
+      "startSeconds": 20.84,
+      "endSeconds": 20.933
+    },
+    {
+      "text": "viː",
+      "startSeconds": 20.96,
+      "endSeconds": 21.12
+    },
+    {
+      "text": "dʒiː",
+      "startSeconds": 21.16,
+      "endSeconds": 21.28
+    },
+    {
+      "text": "ˈɛl/,",
+      "startSeconds": 21.32,
+      "endSeconds": 21.68
+    },
+    {
+      "text": "a",
+      "startSeconds": 21.76,
+      "endSeconds": 21.84
+    },
+    {
+      "text": "library",
+      "startSeconds": 22.08,
+      "endSeconds": 22.32
+    },
+    {
+      "text": "of",
+      "startSeconds": 22.4,
+      "endSeconds": 22.48
+    },
+    {
+      "text": "brand",
+      "startSeconds": 22.6,
+      "endSeconds": 22.72
+    },
+    {
+      "text": "logos",
+      "startSeconds": 22.8,
+      "endSeconds": 23.2
+    },
+    {
+      "text": "as",
+      "startSeconds": 23.32,
+      "endSeconds": 23.44
+    },
+    {
+      "text": "clean",
+      "startSeconds": 23.6,
+      "endSeconds": 23.76
+    },
+    {
+      "text": "SVGs.",
+      "startSeconds": 23.92,
+      "endSeconds": 24.96
+    },
+    {
+      "text": "Search,",
+      "startSeconds": 25.12,
+      "endSeconds": 25.52
+    },
+    {
+      "text": "copy",
+      "startSeconds": 25.64,
+      "endSeconds": 25.76
+    },
+    {
+      "text": "the",
+      "startSeconds": 25.84,
+      "endSeconds": 25.92
+    },
+    {
+      "text": "code,",
+      "startSeconds": 26.04,
+      "endSeconds": 26.32
+    },
+    {
+      "text": "or",
+      "startSeconds": 26.44,
+      "endSeconds": 26.56
+    },
+    {
+      "text": "grab",
+      "startSeconds": 26.64,
+      "endSeconds": 26.88
+    },
+    {
+      "text": "light",
+      "startSeconds": 26.96,
+      "endSeconds": 27.12
+    },
+    {
+      "text": "and",
+      "startSeconds": 27.16,
+      "endSeconds": 27.2
+    },
+    {
+      "text": "dark",
+      "startSeconds": 27.28,
+      "endSeconds": 27.44
+    },
+    {
+      "text": "versions.",
+      "startSeconds": 27.68,
+      "endSeconds": 28.32
+    },
+    {
+      "text": "[",
+      "startSeconds": 28.352,
+      "endSeconds": 28.368
+    },
+    {
+      "text": "warm,",
+      "startSeconds": 28.368,
+      "endSeconds": 28.448
+    },
+    {
+      "text": "inviting]",
+      "startSeconds": 28.48,
+      "endSeconds": 28.576
+    },
+    {
+      "text": "Comment",
+      "startSeconds": 28.608,
+      "endSeconds": 28.64
+    },
+    {
+      "text": "WEBSITES",
+      "startSeconds": 28.68,
+      "endSeconds": 29.12
+    },
+    {
+      "text": "and",
+      "startSeconds": 29.2,
+      "endSeconds": 29.28
+    },
+    {
+      "text": "get",
+      "startSeconds": 29.36,
+      "endSeconds": 29.52
+    },
+    {
+      "text": "all",
+      "startSeconds": 29.6,
+      "endSeconds": 29.68
+    },
+    {
+      "text": "the",
+      "startSeconds": 29.76,
+      "endSeconds": 29.84
+    },
+    {
+      "text": "links",
+      "startSeconds": 29.96,
+      "endSeconds": 30.08
+    },
+    {
+      "text": "in",
+      "startSeconds": 30.12,
+      "endSeconds": 30.16
+    },
+    {
+      "text": "your",
+      "startSeconds": 30.24,
+      "endSeconds": 30.32
+    },
+    {
+      "text": "DMs.",
+      "startSeconds": 30.4,
+      "endSeconds": 30.904
     }
   ]
 }

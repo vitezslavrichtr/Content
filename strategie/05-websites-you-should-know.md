@@ -1,6 +1,6 @@
-# Nová série: užitečné weby pro grafiky (pracovní název Open Tabs)
+# Nová série: Websites You Should Know
 
-> **Stav:** první díl vyrobený · 17. 12. 2026 · název série čeká na tvůj výběr a logo.
+> **Stav:** první díl vyrobený · 17. 12. 2026 · název série vybraný: **Websites You Should Know** (video jím začíná).
 
 ## 1. Formát
 
@@ -30,18 +30,20 @@ Výroba je druhý formát ve stejné pipeline (`episode.json → "format": "site
 
 Rychlá kontrola kolizí byla jen přes webové vyhledávání, ne na Instagramu. Před finálním rozhodnutím ověř handle a hashtag přímo v aplikaci.
 
-## 3. Scénář dílu 001 (hlas A, 41,7 s)
+## 3. Scénář dílu 001 (hlas A, 31 s, verze 2)
 
-| Scéna | Text |
-|---|---|
-| Hook | Three free websites every designer should keep *open.* |
-| 1 | One: Logosystem. Over sixteen hundred curated logos, and you can filter them by style, shape or *color.* Bonus: its free tool, Sequence, turns your images into a looping video. |
-| 2 | Two: DesignBookmark. Almost three thousand design tools in one place, sorted into fifty-nine categories. Filter by *free,* freemium or paid. |
-| 3 | Three: svgl. Brand logos as clean SVGs. Search, then copy the code or download light and dark versions. Just check each brand’s *guidelines* first. |
-| Finale | Three tabs. Zero excuses for a blank canvas. |
+| Scéna | Text | Přednes |
+|---|---|---|
+| Hook | Websites you should *know.* | [excited] |
+| 1 | Logosystem is a library of sixteen hundred hand-picked logos you can filter by style, shape and *color.* Plus a free tool that turns your images into looping videos. | [upbeat], [impressed] |
+| 2 | DesignBookmark is a directory of almost three thousand design tools in fifty-nine categories. | [upbeat] |
+| 3 | Are you always looking for brand logos in high quality? There’s svgl, a library of brand logos as clean SVGs. Search, copy the code, or grab light and dark *versions.* | [curious], [upbeat] |
+| Konec | Comment *websites* and get all the links in your DMs. | [warm, inviting] |
 
-- **Výslovnost:** „svgl“ jako S‑V‑G‑L (IPA), „DesignBookmark“ jako dvě slova.
-- **Kredity:** 582 znaků, 118 kreditů.
+- **Pravidla:** bez číslování ve větách („One:“), bez adres webů v obraze i v hlase. Odkazy dostanou lidé do DM po komentáři „websites“, což zvyšuje engagement.
+- **Hlas:** ElevenLabs v4, stability 0,3 a tagy přednesu, takže zní méně monotónně. 592 znaků, 120 kreditů.
+- **Zvuk série:** klik myši na kliknutí kurzorem a krátký švih na střihy. Oba efekty jsou z Magnific SFX (`template/assets/sfx/mouse-click.mp3`, `whoosh.mp3`), cvaknutí z webu zůstává jen pro Design Archive.
+- **Titulek série:** „Websites“ v blackletteru Manufacturing Consent a „you should know“ v Interu 600, stejně jako na coveru.
 
 ## 4. Fakta (ověřeno přímo na webech 17. 12. 2026)
 

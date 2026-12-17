@@ -22,6 +22,8 @@ const SFX = {
   swish: { hit: 0.199, len: 0.8 }, 'swish-2': { hit: 0.082, len: 0.7 },
   // the click from chilldesign.net (embedded in the site's script), level-matched copy
   click: { hit: 0.035, len: 0.3, file: 'click-norm' },
+  // the "sites" series has its own pair (Magnific SFX): a mouse click for presses, a short whoosh for cuts
+  'mouse-click': { hit: 0.045, len: 0.13 }, whoosh: { hit: 0.1, len: 0.6 },
 };
 
 // Caption width with the real font (Inter wght 600; emphasised words wght 800),
@@ -81,7 +83,8 @@ export function build(epDir, voice, { overlay = false } = {}) {
   const mediaDir = path.resolve(ep.dir, ep.mediaDir || 'media');
   const hookItems = ep.scenes.hook?.gallery?.map((it, k) => { const t = cueIn('hook')(it.cue); return { ...it, src: `media/${it.src}`, t, t0: k === 0 && t < 0.35 }; }) || null;
   const mediaSize = name => { const [w, h] = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path.join(mediaDir, name)], { encoding: 'utf8' }).trim().split(',').map(Number); return { w, h }; };
-  const hook = S.hook({ ep, win: W.hook, frag, emphTimes: emphStarts('hook'), items: hookItems });
+  const hook = SITE_FMT && ep.series?.title ? SITES.titleHook({ ep, win: W.hook, items: hookItems, cueIn: cueIn('hook') })
+    : S.hook({ ep, win: W.hook, frag, emphTimes: emphStarts('hook'), items: hookItems });
   const introHtml = INTRO && S.intro({ win: W.intro, wordmark: ep.series?.working ? ep.series.name : null });
   const ident = !SITE_FMT && S.ident({ ep, win: W.ident, c: identCues });
   const origin = !SITE_FMT && S.origin({ ep, win: W.origin, cueIn: cueIn('origin') });
@@ -115,7 +118,8 @@ export function build(epDir, voice, { overlay = false } = {}) {
     for (let i = 0; i <= 90; i++) { const y = y0 + (y1 - y0) * S.spring(i / 90); const t = start + (i / 90) * dur;
       if (Math.floor(y / 10) !== Math.floor(last / 10) && (!out.length || t - out[out.length - 1] >= 0.09)) out.push(t); last = y; }
     return out.slice(0, 4); };
-  if (hookItems) hookItems.filter(it => !it.t0).forEach(it => add('click', it.t, 0.32));
+  const CUT = SITE_FMT ? 'whoosh' : 'click', CUTV = SITE_FMT ? 0.22 : 0.32;
+  if (hookItems) hookItems.filter(it => !it.t0).forEach(it => add(CUT, it.t, CUTV));
   if (INTRO) add('click', W.intro.start + 0.72, 0.42);
   if (ident) {
     decadeTicks(ident.rulerStart, ident.rulerDur, ident.startYear, ident.center).forEach((t, k) => add('tick', t, f(Math.max(0.08, 0.22 - k * 0.025))));
@@ -124,11 +128,11 @@ export function build(epDir, voice, { overlay = false } = {}) {
     origin.photoTimes.forEach(t => add('click', t, 0.32));   // every photo that appears = the site's click
     anatomy.ruleTimes.slice(1).forEach(t => add('pop', t, 0.12));
   }
-  sites.forEach(s => { add('tick', W[s.id].start + 0.02, 0.2); add('pop', s.nameTime, 0.14); s.clickTimes.forEach(t => add('click', t, 0.34)); });
+  sites.forEach(s => { add('whoosh', W[s.id].start + 0.02, 0.2); s.pressTimes.forEach(t => add('mouse-click', t, 0.5)); s.cutTimes.forEach(t => add('whoosh', t, 0.18)); });
   if (contrast) add('thump', W.contrast.start, 0.35);
   if (today) { add('pop', today.times.live, 0.16); add('swish', today.times.remake, 0.26); }
   // every picture switch in the finale gets the site's click (the last one is cut short by the end)
-  if (finShots) finShots.forEach(s => add('click', s.t, 0.32));
+  if (finShots) finShots.forEach(s => add(CUT, s.t, CUTV));
   sfx.forEach(s => { s.dur = f(Math.min(s.dur, total - s.start)); });
   sfx.sort((a, b) => a.start - b.start);
   // effect lanes: the lowest lane the clip does not overlap
@@ -298,7 +302,8 @@ ${da}
   <body>
     <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline>
       <div class="da" style="position:absolute;inset:0;background:#000">
-        <div style="position:absolute;left:72px;right:72px;top:300px;font:600 150px/.95 var(--font-inter);letter-spacing:-.045em">${(ep.cover?.title || ep.title).replace(/\n/g, '<br>')}</div>
+        ${ep.series?.title ? `<div style="position:absolute;left:72px;right:40px;top:290px"><div class="da-black" style="font-size:190px;line-height:.9">${ep.series.title[0]}</div><div style="margin-top:14px;font:600 128px/.95 var(--font-inter);letter-spacing:-.045em">${ep.series.title[1]}</div></div>`
+          : `<div style="position:absolute;left:72px;right:72px;top:300px;font:600 150px/.95 var(--font-inter);letter-spacing:-.045em">${(ep.cover?.title || ep.title).replace(/\n/g, '<br>')}</div>`}
         ${cards.map((c, k) => `<div class="cv-card" data-layout-ignore style="left:${pos[k].x}px;top:${pos[k].y}px;transform:rotate(${pos[k].r}deg)"><img src="assets/media/${c}" alt=""></div>`).join('\n        ')}
       </div>
     </div>

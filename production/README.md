@@ -211,9 +211,9 @@ node tools/render.mjs episodes/002-swiss-style-quick --voice all --export "<cest
 
 `hyperframes check --safe-zone reels` hlídá obecné pásmo textu (y 269–1248). Titulky jsou podle tvé Figmy níž (y 1564). Render je proto vede jako **akceptované** (`check.accepted` v reportu), ne jako chybu. Ostatní text musí v pásmu zůstat. Druhá akceptovaná výjimka je `line_unread` u konce s montáží (viz výše).
 
-## Druhý formát: 3 užitečné weby (série „Open Tabs“, pracovní název)
+## Druhý formát: 3 užitečné weby (série „Websites You Should Know“)
 
-Stejná pipeline, jen jiné scény: `"format": "sites"` v `episode.json`. Ukázka je `episodes/ot-001-three-sites`, koncept a návrhy názvu v `strategie/05-open-tabs.md`.
+Stejná pipeline, jen jiné scény: `"format": "sites"` v `episode.json`. Ukázka je `episodes/ot-001-three-sites`, koncept a návrhy názvu v `strategie/05-websites-you-should-know.md`.
 
 ```json
 "site1": { "name": "Logosystem", "url": "logosystem.co", "nameCue": "Logosystem.", "shots": [
