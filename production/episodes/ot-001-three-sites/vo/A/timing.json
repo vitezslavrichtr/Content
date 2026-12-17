@@ -1,541 +1,556 @@
 {
-  "source": "Weston Doyle King — Magnific voiceover (eleven_v4, stability 0.3), 17 Dec 2026",
+  "source": "Weston Doyle King — Magnific voiceover (eleven_v4, stability 0.3, calm hook), 17 Dec 2026",
   "durationSeconds": 32,
   "words": [
     {
       "text": "[",
       "startSeconds": 0,
-      "endSeconds": 0.053
+      "endSeconds": 0.011
     },
     {
-      "text": "excited]",
+      "text": "calm,",
+      "startSeconds": 0.011,
+      "endSeconds": 0.027
+    },
+    {
+      "text": "confident,",
+      "startSeconds": 0.032,
+      "endSeconds": 0.048
+    },
+    {
+      "text": "conversational]",
       "startSeconds": 0.053,
-      "endSeconds": 0.133
+      "endSeconds": 0.076
     },
     {
       "text": "Websites",
-      "startSeconds": 0.16,
-      "endSeconds": 0.72
+      "startSeconds": 0.081,
+      "endSeconds": 0.561
     },
     {
       "text": "you",
-      "startSeconds": 0.8,
-      "endSeconds": 0.96
+      "startSeconds": 0.721,
+      "endSeconds": 0.801
     },
     {
       "text": "should",
-      "startSeconds": 1.08,
-      "endSeconds": 1.2
+      "startSeconds": 0.881,
+      "endSeconds": 1.041
     },
     {
       "text": "know.",
-      "startSeconds": 1.4,
-      "endSeconds": 1.64
+      "startSeconds": 1.161,
+      "endSeconds": 1.521
     },
     {
       "text": "[",
-      "startSeconds": 1.68,
-      "endSeconds": 1.787
+      "startSeconds": 1.761,
+      "endSeconds": 1.777
     },
     {
       "text": "upbeat]",
-      "startSeconds": 1.787,
-      "endSeconds": 2.08
+      "startSeconds": 1.777,
+      "endSeconds": 1.825
     },
     {
       "text": "Logosystem",
-      "startSeconds": 2.16,
-      "endSeconds": 2.8
+      "startSeconds": 1.841,
+      "endSeconds": 2.481
     },
     {
       "text": "is",
-      "startSeconds": 2.84,
-      "endSeconds": 2.88
+      "startSeconds": 2.561,
+      "endSeconds": 2.641
     },
     {
       "text": "a",
-      "startSeconds": 3.04,
-      "endSeconds": 3.2
+      "startSeconds": 2.721,
+      "endSeconds": 2.761
     },
     {
       "text": "library",
-      "startSeconds": 3.36,
-      "endSeconds": 3.52
+      "startSeconds": 2.801,
+      "endSeconds": 3.201
     },
     {
       "text": "of",
-      "startSeconds": 3.6,
-      "endSeconds": 3.76
+      "startSeconds": 3.281,
+      "endSeconds": 3.521
     },
     {
       "text": "sixteen",
-      "startSeconds": 3.84,
-      "endSeconds": 4.32
+      "startSeconds": 3.681,
+      "endSeconds": 4.081
     },
     {
       "text": "hundred",
-      "startSeconds": 4.4,
-      "endSeconds": 4.72
+      "startSeconds": 4.121,
+      "endSeconds": 4.481
     },
     {
       "text": "hand-",
-      "startSeconds": 4.88,
-      "endSeconds": 5.16
+      "startSeconds": 4.561,
+      "endSeconds": 4.841
     },
     {
       "text": "picked",
-      "startSeconds": 5.16,
-      "endSeconds": 5.36
+      "startSeconds": 4.841,
+      "endSeconds": 5.041
     },
     {
       "text": "logos",
-      "startSeconds": 5.44,
-      "endSeconds": 5.76
+      "startSeconds": 5.121,
+      "endSeconds": 5.521
     },
     {
       "text": "you",
-      "startSeconds": 5.84,
-      "endSeconds": 5.92
+      "startSeconds": 5.561,
+      "endSeconds": 5.601
     },
     {
       "text": "can",
-      "startSeconds": 6,
-      "endSeconds": 6.08
+      "startSeconds": 5.681,
+      "endSeconds": 5.761
     },
     {
       "text": "filter",
-      "startSeconds": 6.24,
-      "endSeconds": 6.4
+      "startSeconds": 5.841,
+      "endSeconds": 6.081
     },
     {
       "text": "by",
-      "startSeconds": 6.48,
-      "endSeconds": 6.56
+      "startSeconds": 6.161,
+      "endSeconds": 6.321
     },
     {
       "text": "style,",
-      "startSeconds": 6.64,
-      "endSeconds": 7.12
+      "startSeconds": 6.401,
+      "endSeconds": 6.841
     },
     {
       "text": "shape",
-      "startSeconds": 7.2,
-      "endSeconds": 7.52
+      "startSeconds": 6.961,
+      "endSeconds": 7.201
     },
     {
       "text": "and",
-      "startSeconds": 7.64,
-      "endSeconds": 7.76
+      "startSeconds": 7.361,
+      "endSeconds": 7.521
     },
     {
       "text": "color.",
-      "startSeconds": 8.08,
-      "endSeconds": 8.44
+      "startSeconds": 7.601,
+      "endSeconds": 8.252
     },
     {
       "text": "[",
-      "startSeconds": 8.48,
-      "endSeconds": 8.52
+      "startSeconds": 8.264,
+      "endSeconds": 8.275
     },
     {
       "text": "impressed]",
-      "startSeconds": 8.52,
-      "endSeconds": 8.64
+      "startSeconds": 8.275,
+      "endSeconds": 8.31
     },
     {
       "text": "Plus",
-      "startSeconds": 8.68,
-      "endSeconds": 8.72
+      "startSeconds": 8.321,
+      "endSeconds": 8.561
     },
     {
       "text": "a",
-      "startSeconds": 8.96,
-      "endSeconds": 9
+      "startSeconds": 8.721,
+      "endSeconds": 8.761
     },
     {
       "text": "free",
-      "startSeconds": 9.04,
-      "endSeconds": 9.28
+      "startSeconds": 8.801,
+      "endSeconds": 9.041
     },
     {
       "text": "tool",
-      "startSeconds": 9.36,
-      "endSeconds": 9.6
+      "startSeconds": 9.121,
+      "endSeconds": 9.361
     },
     {
       "text": "that",
-      "startSeconds": 9.68,
-      "endSeconds": 9.76
+      "startSeconds": 9.441,
+      "endSeconds": 9.521
     },
     {
       "text": "turns",
-      "startSeconds": 9.84,
-      "endSeconds": 9.96
+      "startSeconds": 9.641,
+      "endSeconds": 9.814
     },
     {
       "text": "your",
-      "startSeconds": 10,
-      "endSeconds": 10.08
+      "startSeconds": 9.868,
+      "endSeconds": 9.921
     },
     {
       "text": "images",
-      "startSeconds": 10.28,
-      "endSeconds": 10.48
+      "startSeconds": 10.121,
+      "endSeconds": 10.321
     },
     {
       "text": "into",
-      "startSeconds": 10.64,
-      "endSeconds": 10.8
+      "startSeconds": 10.481,
+      "endSeconds": 10.641
     },
     {
       "text": "looping",
-      "startSeconds": 10.92,
-      "endSeconds": 11.28
+      "startSeconds": 10.761,
+      "endSeconds": 11.041
     },
     {
       "text": "videos.",
-      "startSeconds": 11.76,
-      "endSeconds": 12.28
+      "startSeconds": 11.121,
+      "endSeconds": 12.121
     },
     {
       "text": "[",
-      "startSeconds": 12.32,
-      "endSeconds": 12.36
+      "startSeconds": 12.161,
+      "endSeconds": 12.201
     },
     {
       "text": "upbeat]",
-      "startSeconds": 12.36,
-      "endSeconds": 12.48
+      "startSeconds": 12.201,
+      "endSeconds": 12.321
     },
     {
       "text": "Design",
-      "startSeconds": 12.52,
-      "endSeconds": 12.56
+      "startSeconds": 12.361,
+      "endSeconds": 12.401
     },
     {
       "text": "Bookmark",
-      "startSeconds": 12.64,
-      "endSeconds": 13.04
+      "startSeconds": 12.481,
+      "endSeconds": 12.881
     },
     {
       "text": "is",
-      "startSeconds": 13.08,
-      "endSeconds": 13.12
+      "startSeconds": 12.921,
+      "endSeconds": 12.961
     },
     {
       "text": "a",
-      "startSeconds": 13.2,
-      "endSeconds": 13.28
+      "startSeconds": 13.121,
+      "endSeconds": 13.281
     },
     {
       "text": "directory",
-      "startSeconds": 13.52,
-      "endSeconds": 13.76
+      "startSeconds": 13.441,
+      "endSeconds": 13.601
     },
     {
       "text": "of",
-      "startSeconds": 13.8,
-      "endSeconds": 13.84
+      "startSeconds": 13.681,
+      "endSeconds": 13.761
     },
     {
       "text": "almost",
-      "startSeconds": 13.92,
-      "endSeconds": 14.24
+      "startSeconds": 13.961,
+      "endSeconds": 14.161
     },
     {
       "text": "three",
-      "startSeconds": 14.32,
-      "endSeconds": 14.56
+      "startSeconds": 14.241,
+      "endSeconds": 14.481
     },
     {
       "text": "thousand",
-      "startSeconds": 14.72,
-      "endSeconds": 15.04
+      "startSeconds": 14.561,
+      "endSeconds": 14.881
     },
     {
       "text": "design",
-      "startSeconds": 15.24,
-      "endSeconds": 15.44
+      "startSeconds": 14.961,
+      "endSeconds": 15.281
     },
     {
       "text": "tools",
-      "startSeconds": 15.6,
-      "endSeconds": 15.76
+      "startSeconds": 15.361,
+      "endSeconds": 15.601
     },
     {
       "text": "in",
-      "startSeconds": 15.88,
-      "endSeconds": 16
+      "startSeconds": 15.681,
+      "endSeconds": 15.921
     },
     {
       "text": "fifty-",
-      "startSeconds": 16.04,
-      "endSeconds": 16.368
+      "startSeconds": 16.028,
+      "endSeconds": 16.289
     },
     {
       "text": "nine",
-      "startSeconds": 16.368,
-      "endSeconds": 16.56
+      "startSeconds": 16.289,
+      "endSeconds": 16.481
     },
     {
       "text": "categories.",
-      "startSeconds": 16.64,
-      "endSeconds": 17.613
+      "startSeconds": 16.561,
+      "endSeconds": 17.534
     },
     {
       "text": "[",
-      "startSeconds": 17.627,
-      "endSeconds": 17.63
+      "startSeconds": 17.548,
+      "endSeconds": 17.551
     },
     {
       "text": "curious]",
-      "startSeconds": 17.63,
-      "endSeconds": 17.667
+      "startSeconds": 17.551,
+      "endSeconds": 17.588
     },
     {
       "text": "Are",
-      "startSeconds": 17.68,
-      "endSeconds": 17.76
+      "startSeconds": 17.601,
+      "endSeconds": 17.681
     },
     {
       "text": "you",
-      "startSeconds": 17.84,
-      "endSeconds": 17.92
+      "startSeconds": 17.761,
+      "endSeconds": 17.841
     },
     {
       "text": "always",
-      "startSeconds": 18,
-      "endSeconds": 18.24
+      "startSeconds": 17.921,
+      "endSeconds": 18.161
     },
     {
       "text": "looking",
-      "startSeconds": 18.36,
-      "endSeconds": 18.48
+      "startSeconds": 18.281,
+      "endSeconds": 18.401
     },
     {
       "text": "for",
-      "startSeconds": 18.56,
-      "endSeconds": 18.64
+      "startSeconds": 18.481,
+      "endSeconds": 18.561
     },
     {
       "text": "brand",
-      "startSeconds": 18.76,
-      "endSeconds": 18.88
+      "startSeconds": 18.641,
+      "endSeconds": 18.881
     },
     {
       "text": "logos",
-      "startSeconds": 18.96,
-      "endSeconds": 19.28
+      "startSeconds": 19.001,
+      "endSeconds": 19.201
     },
     {
       "text": "in",
-      "startSeconds": 19.36,
-      "endSeconds": 19.44
+      "startSeconds": 19.281,
+      "endSeconds": 19.361
     },
     {
       "text": "high",
-      "startSeconds": 19.52,
-      "endSeconds": 19.6
+      "startSeconds": 19.441,
+      "endSeconds": 19.601
     },
     {
       "text": "quality?",
-      "startSeconds": 19.68,
-      "endSeconds": 20.411
+      "startSeconds": 19.681,
+      "endSeconds": 20.412
     },
     {
       "text": "[",
-      "startSeconds": 20.423,
-      "endSeconds": 20.434
+      "startSeconds": 20.424,
+      "endSeconds": 20.435
     },
     {
       "text": "upbeat]",
-      "startSeconds": 20.434,
-      "endSeconds": 20.469
+      "startSeconds": 20.435,
+      "endSeconds": 20.47
     },
     {
       "text": "There’s",
-      "startSeconds": 20.48,
-      "endSeconds": 20.72
+      "startSeconds": 20.481,
+      "endSeconds": 20.721
     },
     {
       "text": "/",
-      "startSeconds": 20.8,
-      "endSeconds": 20.84
+      "startSeconds": 20.801,
+      "endSeconds": 20.881
     },
     {
       "text": "ˌɛs",
-      "startSeconds": 20.84,
-      "endSeconds": 20.933
+      "startSeconds": 20.881,
+      "endSeconds": 21.014
     },
     {
       "text": "viː",
-      "startSeconds": 20.96,
-      "endSeconds": 21.12
+      "startSeconds": 21.068,
+      "endSeconds": 21.148
     },
     {
       "text": "dʒiː",
-      "startSeconds": 21.16,
-      "endSeconds": 21.28
+      "startSeconds": 21.174,
+      "endSeconds": 21.321
     },
     {
       "text": "ˈɛl/,",
-      "startSeconds": 21.32,
-      "endSeconds": 21.68
+      "startSeconds": 21.361,
+      "endSeconds": 21.761
     },
     {
       "text": "a",
-      "startSeconds": 21.76,
-      "endSeconds": 21.84
+      "startSeconds": 21.801,
+      "endSeconds": 21.841
     },
     {
       "text": "library",
-      "startSeconds": 22.08,
-      "endSeconds": 22.32
+      "startSeconds": 21.921,
+      "endSeconds": 22.321
     },
     {
       "text": "of",
-      "startSeconds": 22.4,
-      "endSeconds": 22.48
+      "startSeconds": 22.401,
+      "endSeconds": 22.481
     },
     {
       "text": "brand",
-      "startSeconds": 22.6,
-      "endSeconds": 22.72
+      "startSeconds": 22.561,
+      "endSeconds": 22.801
     },
     {
       "text": "logos",
-      "startSeconds": 22.8,
-      "endSeconds": 23.2
+      "startSeconds": 22.921,
+      "endSeconds": 23.201
     },
     {
       "text": "as",
-      "startSeconds": 23.32,
-      "endSeconds": 23.44
+      "startSeconds": 23.281,
+      "endSeconds": 23.441
     },
     {
       "text": "clean",
-      "startSeconds": 23.6,
-      "endSeconds": 23.76
+      "startSeconds": 23.521,
+      "endSeconds": 23.841
     },
     {
       "text": "SVGs.",
-      "startSeconds": 23.92,
-      "endSeconds": 24.96
+      "startSeconds": 24.001,
+      "endSeconds": 24.961
     },
     {
       "text": "Search,",
-      "startSeconds": 25.12,
-      "endSeconds": 25.52
+      "startSeconds": 25.121,
+      "endSeconds": 25.521
     },
     {
       "text": "copy",
-      "startSeconds": 25.64,
-      "endSeconds": 25.76
+      "startSeconds": 25.641,
+      "endSeconds": 25.761
     },
     {
       "text": "the",
-      "startSeconds": 25.84,
-      "endSeconds": 25.92
+      "startSeconds": 25.841,
+      "endSeconds": 25.921
     },
     {
       "text": "code,",
-      "startSeconds": 26.04,
-      "endSeconds": 26.32
+      "startSeconds": 26.041,
+      "endSeconds": 26.321
     },
     {
       "text": "or",
-      "startSeconds": 26.44,
-      "endSeconds": 26.56
+      "startSeconds": 26.441,
+      "endSeconds": 26.561
     },
     {
       "text": "grab",
-      "startSeconds": 26.64,
-      "endSeconds": 26.88
+      "startSeconds": 26.641,
+      "endSeconds": 26.801
     },
     {
       "text": "light",
-      "startSeconds": 26.96,
-      "endSeconds": 27.12
+      "startSeconds": 26.881,
+      "endSeconds": 27.041
     },
     {
       "text": "and",
-      "startSeconds": 27.16,
-      "endSeconds": 27.2
+      "startSeconds": 27.121,
+      "endSeconds": 27.201
     },
     {
       "text": "dark",
-      "startSeconds": 27.28,
-      "endSeconds": 27.44
+      "startSeconds": 27.281,
+      "endSeconds": 27.361
     },
     {
       "text": "versions.",
-      "startSeconds": 27.68,
-      "endSeconds": 28.32
+      "startSeconds": 27.441,
+      "endSeconds": 28.241
     },
     {
       "text": "[",
-      "startSeconds": 28.352,
-      "endSeconds": 28.368
+      "startSeconds": 28.25,
+      "endSeconds": 28.254
     },
     {
       "text": "warm,",
-      "startSeconds": 28.368,
-      "endSeconds": 28.448
+      "startSeconds": 28.254,
+      "endSeconds": 28.277
     },
     {
       "text": "inviting]",
-      "startSeconds": 28.48,
-      "endSeconds": 28.576
+      "startSeconds": 28.285,
+      "endSeconds": 28.312
     },
     {
       "text": "Comment",
-      "startSeconds": 28.608,
-      "endSeconds": 28.64
+      "startSeconds": 28.321,
+      "endSeconds": 28.641
     },
     {
-      "text": "WEBSITES",
-      "startSeconds": 28.68,
-      "endSeconds": 29.12
+      "text": "“",
+      "startSeconds": 28.721,
+      "endSeconds": 28.801
+    },
+    {
+      "text": "Websites”",
+      "startSeconds": 28.801,
+      "endSeconds": 29.441
     },
     {
       "text": "and",
-      "startSeconds": 29.2,
-      "endSeconds": 29.28
+      "startSeconds": 29.521,
+      "endSeconds": 29.601
     },
     {
       "text": "get",
-      "startSeconds": 29.36,
-      "endSeconds": 29.52
+      "startSeconds": 29.721,
+      "endSeconds": 29.841
     },
     {
       "text": "all",
-      "startSeconds": 29.6,
-      "endSeconds": 29.68
+      "startSeconds": 29.921,
+      "endSeconds": 30.001
     },
     {
       "text": "the",
-      "startSeconds": 29.76,
-      "endSeconds": 29.84
+      "startSeconds": 30.041,
+      "endSeconds": 30.081
     },
     {
       "text": "links",
-      "startSeconds": 29.96,
-      "endSeconds": 30.08
+      "startSeconds": 30.201,
+      "endSeconds": 30.321
     },
     {
       "text": "in",
-      "startSeconds": 30.12,
-      "endSeconds": 30.16
+      "startSeconds": 30.401,
+      "endSeconds": 30.481
     },
     {
       "text": "your",
-      "startSeconds": 30.24,
-      "endSeconds": 30.32
+      "startSeconds": 30.561,
+      "endSeconds": 30.641
     },
     {
       "text": "DMs.",
-      "startSeconds": 30.4,
-      "endSeconds": 30.904
+      "startSeconds": 30.721,
+      "endSeconds": 31.148
     }
   ]
 }

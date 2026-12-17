@@ -127,7 +127,6 @@ export function titleHook({ ep, win, items, cueIn }) {
   const [first, rest] = ep.series.title;
   const restWords = rest.split(' ');
   const gal = gallery('hook', items, L);
-  const tw = restWords.map(w => { try { return cueIn(w); } catch { return null; } });
   return composition({
     id: 'hook',
     css: `#hook-cam { position:absolute; inset:0; transform-origin: 540px 960px; }
@@ -143,7 +142,7 @@ export function titleHook({ ep, win, items, cueIn }) {
     script: `
       tl.fromTo("#hook-cam", { scale: 1 }, { scale: 1.04, duration: ${f(win.end - win.start + 0.3)}, ease: "none" }, 0);
       ${gal.script}
-      ${restWords.map((w, k) => `tl.fromTo("#hook-w${k}", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: spring }, ${f(Math.max(0.05, L(tw[k] ?? win.start + 0.2 + k * 0.15) - 0.04))});`).join('\n      ')}
+      ${restWords.map((w, k) => `tl.fromTo("#hook-w${k}", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: spring }, ${f(0.04 + k * 0.08)});`).join('\n      ')}
     `,
   });
 }

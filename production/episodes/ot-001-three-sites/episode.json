@@ -29,7 +29,7 @@
   "script": [
     {
       "scene": "hook",
-      "vo": "[excited]",
+      "vo": "[calm, confident, conversational]",
       "text": "Websites you should *know.*"
     },
     {
