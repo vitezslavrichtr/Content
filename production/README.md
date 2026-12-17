@@ -211,6 +211,27 @@ node tools/render.mjs episodes/002-swiss-style-quick --voice all --export "<cest
 
 `hyperframes check --safe-zone reels` hlídá obecné pásmo textu (y 269–1248). Titulky jsou podle tvé Figmy níž (y 1564). Render je proto vede jako **akceptované** (`check.accepted` v reportu), ne jako chybu. Ostatní text musí v pásmu zůstat. Druhá akceptovaná výjimka je `line_unread` u konce s montáží (viz výše).
 
+## Druhý formát: 3 užitečné weby (série „Open Tabs“, pracovní název)
+
+Stejná pipeline, jen jiné scény: `"format": "sites"` v `episode.json`. Ukázka je `episodes/ot-001-three-sites`, koncept a návrhy názvu v `strategie/05-open-tabs.md`.
+
+```json
+"site1": { "name": "Logosystem", "url": "logosystem.co", "nameCue": "Logosystem.", "shots": [
+  { "src": "ls-scroll.jpg", "scroll": 2200, "header": 66 },
+  { "src": "ls-filter.jpg", "cue": "filter", "clickAt": [740, 33], "zoom": 1.7, "focus": [620, 190] }
+], "clicks": [ { "cue": "download", "at": [391, 358] } ] }
+```
+
+- **Záběry:** snímky okna 1200 × 1200 z Chromu (Playwright). Dlouhé stránky se skládají z několika snímků, aby se stihly načíst obrázky.
+- **Scény `site1…n`:** „1 / 3“ + adresa, název webu a čtvercová karta prohlížeče (802 × 802).
+- **Druhy záběrů v kartě:**
+  - `scroll`: stránka jede pod lepící hlavičkou (`header` = výška hlavičky v px).
+  - `clickAt`: kurzor dojede na místo na předchozím snímku, klikne (cvaknutí z webu) a obraz se přestřihne.
+  - `zoom` + `focus`: kamera se po střihu přiblíží. Když je další cíl kliknutí mimo výřez, sama odjede zpátky.
+  - `clicks`: kliknutí bez střihu (např. stažení).
+- **Intro:** dokud série nemá logo, `series.working: true` ukáže název jako textové logo se stejným pohybem z Figmy.
+- **Cover:** titulek (`cover.title`) a tři karty webů.
+
 ## Kontrakt pro grafiku (fragmenty)
 
 - **`specimen.html`:** SVG/HTML se skupinami `data-reveal="grid|rule1|rule2|rule3"`, které se objeví na cue pravidel, a `data-anno="rule1|2|3"` pro popisky, které se objeví na zvýrazněném slově. ViewBox 1000 × 560 se `slice`; důležité prvky drž v x 110–890.

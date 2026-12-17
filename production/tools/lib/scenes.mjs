@@ -88,7 +88,19 @@ export function gallery(id, items, L) {
 }
 
 // ---------------------------------------------------------------- INTRO (Design Archive logo)
-export function intro({ win }) {
+export function intro({ win, wordmark = null }) {
+  // a series without its logo yet: the working name as a text wordmark, with the same Figma move
+  if (wordmark) return composition({
+    id: 'intro',
+    body: `
+      <div id="intro-bg" style="position:absolute;inset:0;background:#000"></div>
+      <div id="intro-logo" style="position:absolute;left:0;top:880px;width:1080px;text-align:center;font:600 150px/1 var(--font-inter);letter-spacing:-.045em;white-space:nowrap">${wordmark.split('').map(ch => `<span class="intro-ch" style="display:inline-block">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('')}</div>`,
+    script: `
+      ${INTRO_EASE_JS}
+      tl.fromTo("#intro-logo", { x: 924 }, { x: 0, duration: ${INTRO_TRAVEL}, ease: figmaEase }, 0);
+      tl.fromTo("#intro-logo .intro-ch", { x: i => (i + 1) * 22, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, stagger: 0.03, ease: figmaEase }, 0.02);
+    `,
+  });
   let svg = fs.readFileSync(path.join(TEMPLATE, 'assets/brand/design-archive-logo.svg'), 'utf8');
   let n = 0;
   svg = svg.replace(/<path /g, () => `<path class="intro-p${n < 7 ? ' intro-d' : ' intro-a'}" data-i="${n++}" `).replace(/style="display: block;"/, 'style="display:block;overflow:visible"');

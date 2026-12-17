@@ -8,6 +8,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loadEpisode, align, sceneWindows, cue, captionGroups } from './lib/script.mjs';
 import * as S from './lib/scenes.mjs';
+import * as SITES from './lib/sites.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const TEMPLATE = path.join(ROOT, 'template');
@@ -70,18 +71,23 @@ export function build(epDir, voice, { overlay = false } = {}) {
   const fragDir = path.resolve(ep.dir, ep.fragmentsDir || 'fragments');
   const frag = name => fs.readFileSync(path.join(fragDir, name), 'utf8');
 
+  // two formats share the pipeline: Design Archive (style history) and "sites" (3 useful websites)
+  const SITE_FMT = ep.format === 'sites';
   // ident cues are resolved in order (e.g. the 1st and 2nd "Style.")
   const identCues = {}; let from = 0;
-  for (const [k, phrase] of Object.entries(ep.scenes.ident.cues)) { const r = cue(words, 'ident', phrase, from); identCues[k] = r.t; from = r.i + 1; }
+  if (!SITE_FMT) for (const [k, phrase] of Object.entries(ep.scenes.ident.cues)) { const r = cue(words, 'ident', phrase, from); identCues[k] = r.t; from = r.i + 1; }
 
   const has = id => !!W[id];
   const mediaDir = path.resolve(ep.dir, ep.mediaDir || 'media');
   const hookItems = ep.scenes.hook?.gallery?.map((it, k) => { const t = cueIn('hook')(it.cue); return { ...it, src: `media/${it.src}`, t, t0: k === 0 && t < 0.35 }; }) || null;
+  const mediaSize = name => { const [w, h] = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path.join(mediaDir, name)], { encoding: 'utf8' }).trim().split(',').map(Number); return { w, h }; };
   const hook = S.hook({ ep, win: W.hook, frag, emphTimes: emphStarts('hook'), items: hookItems });
-  const introHtml = INTRO && S.intro({ win: W.intro });
-  const ident = S.ident({ ep, win: W.ident, c: identCues });
-  const origin = S.origin({ ep, win: W.origin, cueIn: cueIn('origin') });
-  const anatomy = S.anatomy({ ep, win: W.anatomy, frag, cueIn: cueIn('anatomy') });
+  const introHtml = INTRO && S.intro({ win: W.intro, wordmark: ep.series?.working ? ep.series.name : null });
+  const ident = !SITE_FMT && S.ident({ ep, win: W.ident, c: identCues });
+  const origin = !SITE_FMT && S.origin({ ep, win: W.origin, cueIn: cueIn('origin') });
+  const anatomy = !SITE_FMT && S.anatomy({ ep, win: W.anatomy, frag, cueIn: cueIn('anatomy') });
+  const siteIds = SITE_FMT ? wins.map(w => w.id).filter(id => /^site\d+$/.test(id)) : [];
+  const sites = siteIds.map((id, k) => ({ id, ...SITES.site({ id, n: k + 1, of: siteIds.length, cfg: ep.scenes[id], win: W[id], cueIn: cueIn(id), mediaSize }) }));
   const after = id => wins[wins.findIndex(w => w.id === id) + 1]?.id;
   // into the finale the contrast scene cuts hard instead of fading to black
   const contrast = has('contrast') && S.contrast({ ep, win: W.contrast, frag, cueIn: cueIn('contrast'), fadeOut: after('contrast') !== 'finale' });
@@ -89,6 +95,10 @@ export function build(epDir, voice, { overlay = false } = {}) {
   const finShots = has('finale') ? S.finaleShots(FIN, W.finale, words) : null;
   const finale = finShots && S.finale({ win: W.finale, shots: finShots });
   const groups = captionGroups(words, { skipScenes: ['ident'], lightScenes: ['contrast'], maxChars: 30 });
+  // the closing line reads as one caption when it fits (no orphaned last word)
+  const [g1, g2] = groups.slice(-2);
+  if (g1 && g2 && g1.scene === 'finale' && g2.scene === 'finale' && captionWidth([...g1.words, ...g2.words]) <= 1000) {
+    g1.words.push(...g2.words); g1.close = g2.close; groups.pop(); }
   // as in ref1, the closing line stays on screen over the montage until the cut
   const lastG = groups[groups.length - 1];
   if (lastG && has('finale')) { lastG.close = total; lastG.toEnd = true; }
@@ -107,11 +117,14 @@ export function build(epDir, voice, { overlay = false } = {}) {
     return out.slice(0, 4); };
   if (hookItems) hookItems.filter(it => !it.t0).forEach(it => add('click', it.t, 0.32));
   if (INTRO) add('click', W.intro.start + 0.72, 0.42);
-  decadeTicks(ident.rulerStart, ident.rulerDur, ident.startYear, ident.center).forEach((t, k) => add('tick', t, f(Math.max(0.08, 0.22 - k * 0.025))));
-  add('thump', identCues.title1, 0.5);
-  ident.badgeTimes.forEach(t => add('pop', t, 0.14));
-  origin.photoTimes.forEach(t => add('click', t, 0.32));   // every photo that appears = the site's click
-  anatomy.ruleTimes.slice(1).forEach(t => add('pop', t, 0.12));
+  if (ident) {
+    decadeTicks(ident.rulerStart, ident.rulerDur, ident.startYear, ident.center).forEach((t, k) => add('tick', t, f(Math.max(0.08, 0.22 - k * 0.025))));
+    add('thump', identCues.title1, 0.5);
+    ident.badgeTimes.forEach(t => add('pop', t, 0.14));
+    origin.photoTimes.forEach(t => add('click', t, 0.32));   // every photo that appears = the site's click
+    anatomy.ruleTimes.slice(1).forEach(t => add('pop', t, 0.12));
+  }
+  sites.forEach(s => { add('tick', W[s.id].start + 0.02, 0.2); add('pop', s.nameTime, 0.14); s.clickTimes.forEach(t => add('click', t, 0.34)); });
   if (contrast) add('thump', W.contrast.start, 0.35);
   if (today) { add('pop', today.times.live, 0.16); add('swish', today.times.remake, 0.26); }
   // every picture switch in the finale gets the site's click (the last one is cut short by the end)
@@ -133,13 +146,15 @@ export function build(epDir, voice, { overlay = false } = {}) {
   if (hasMusic) fs.copyFileSync(music, path.join(out, 'assets', 'music.mp3'));
   if (fs.existsSync(mediaDir)) fs.cpSync(mediaDir, path.join(out, 'assets', 'media'), { recursive: true });
 
-  const comps = { hook, ...(INTRO ? { intro: introHtml } : {}), ident: ident.html, origin: origin.html, anatomy: anatomy.html, captions: caps };
+  const comps = { hook, ...(INTRO ? { intro: introHtml } : {}), captions: caps };
+  if (ident) Object.assign(comps, { ident: ident.html, origin: origin.html, anatomy: anatomy.html });
+  sites.forEach(s => { comps[s.id] = s.html; });
   if (finale) comps.finale = finale.html;
   if (contrast) comps.contrast = contrast.html;
   if (today) comps.today = today.html;
   for (const [id, html] of Object.entries(comps)) fs.writeFileSync(path.join(out, 'compositions', `${id}.html`), typeof html === 'string' ? html : html.html);
 
-  const Z = { hook: 10, intro: 11, ident: 12, origin: 13, anatomy: 14, today: 15, contrast: 40, finale: 41 };
+  const Z = { hook: 10, intro: 11, ident: 12, origin: 13, anatomy: 14, today: 15, site1: 12, site2: 13, site3: 14, site4: 15, site5: 16, contrast: 40, finale: 41 };
   // a scene stays under the next one only while that one transitions in over it
   const OVERLAP = { contrast: 0.32 };
   const host = (id, start, dur, lane, z, kind = 'graphics') =>
@@ -164,7 +179,7 @@ export function build(epDir, voice, { overlay = false } = {}) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Design Archive Nº ${ep.no} — ${ep.style} (voice ${voice})</title>
+    <title>${ep.series?.name || 'Design Archive'} Nº ${ep.no} — ${ep.style || ep.title} (voice ${voice})</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -189,7 +204,7 @@ ${sfx.map((s, k) => `      <audio id="sfx${k}" class="clip" src="assets/sfx/${s.
 </html>
 `;
   fs.writeFileSync(path.join(out, 'index.html'), index);
-  fs.writeFileSync(path.join(out, 'meta.json'), JSON.stringify({ id: `${ep.id}-${voice}`, name: `Design Archive Nº ${ep.no} ${ep.style} (${voice})` }, null, 2));
+  fs.writeFileSync(path.join(out, 'meta.json'), JSON.stringify({ id: `${ep.id}-${voice}`, name: `${ep.series?.name || 'Design Archive'} Nº ${ep.no} ${ep.style || ep.title} (${voice})` }, null, 2));
 
   // timing report + subtitle sidecar (handy for checks; captions are burned in)
   const srt = groups.map((g, k) => { const ts = t => { const ms = Math.round(t * 1000); const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60; return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };
@@ -203,6 +218,7 @@ ${sfx.map((s, k) => `      <audio id="sfx${k}" class="clip" src="assets/sfx/${s.
 // Cover for the profile grid: a still HyperFrames composition, everything that matters inside the 3:4 crop (y 240–1680).
 export function buildCover(epDir) {
   const ep = loadEpisode(epDir);
+  if (ep.format === 'sites') return buildSitesCover(ep);
   const fragDir = path.resolve(ep.dir, ep.fragmentsDir || 'fragments');
   let spec = fs.readFileSync(path.join(fragDir, ep.cover?.specimen || 'specimen.html'), 'utf8');
   if (ep.cover?.align) spec = spec.replace(/preserveAspectRatio="[^"]*"/, `preserveAspectRatio="${ep.cover.align} slice"`);
@@ -251,4 +267,43 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const { out, report } = build(dir, voice, { overlay: args.includes('--overlay') });
   console.log(`built ${out}`);
   console.log(JSON.stringify(report, null, 2));
+}
+
+// Cover for the sites format: the title and the three sites as cards, all inside the 3:4 grid crop (y 240–1680).
+function buildSitesCover(ep) {
+  const out = path.join(ep.dir, 'build', 'cover');
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(path.join(out, 'assets', 'media'), { recursive: true });
+  fs.cpSync(path.join(TEMPLATE, 'assets', 'fonts'), path.join(out, 'assets', 'fonts'), { recursive: true });
+  const cards = (ep.cover?.cards || ep.scenes.hook.gallery.map(g => g.src)).slice(0, 3);
+  cards.forEach(c => fs.copyFileSync(path.join(ep.dir, ep.mediaDir || 'media', c), path.join(out, 'assets', 'media', c)));
+  const fonts = fs.readFileSync(path.join(TEMPLATE, 'fonts.css'), 'utf8');
+  const da = fs.readFileSync(path.join(TEMPLATE, 'design-archive.css'), 'utf8');
+  const pos = [{ x: 72, y: 760, r: -4 }, { x: 560, y: 720, r: 4 }, { x: 300, y: 900, r: 0 }];
+  fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>${ep.series?.name || ''} Nº ${ep.no} — cover</title>
+    <style>
+${fonts}
+${da}
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .cv-card { position:absolute; width:460px; height:460px; border-radius:24px; overflow:hidden; box-shadow: 0 0 0 1.5px rgba(255,255,255,.14), 0 30px 60px rgba(0,0,0,.6); }
+      .cv-card img { width:100%; height:100%; object-fit:cover; object-position: 0 0; display:block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline>
+      <div class="da" style="position:absolute;inset:0;background:#000">
+        <div style="position:absolute;left:72px;right:72px;top:300px;font:600 150px/.95 var(--font-inter);letter-spacing:-.045em">${(ep.cover?.title || ep.title).replace(/\n/g, '<br>')}</div>
+        ${cards.map((c, k) => `<div class="cv-card" data-layout-ignore style="left:${pos[k].x}px;top:${pos[k].y}px;transform:rotate(${pos[k].r}deg)"><img src="assets/media/${c}" alt=""></div>`).join('\n        ')}
+      </div>
+    </div>
+  </body>
+</html>
+`);
+  return out;
 }
