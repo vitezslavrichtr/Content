@@ -115,9 +115,9 @@ grab light and dark
 versions.
 
 30
-00:00:28,548 --> 00:00:29,720
-Comment websites and get all
+00:00:28,548 --> 00:00:29,560
+Comment “Websites” and get
 
 31
-00:00:29,720 --> 00:00:31,574
-the links in your DMs.
+00:00:29,560 --> 00:00:31,574
+all the links in your DMs.

@@ -15,7 +15,7 @@
     "codec": "aac",
     "sample_rate": 48000,
     "channels": 2,
-    "bitrateKbps": 252
+    "bitrateKbps": 250
   },
   "loudness": {
     "integratedLUFS": -14.1,
@@ -23,7 +23,7 @@
   },
   "instagramReady": true,
   "fails": [],
-  "renderSeconds": 94,
+  "renderSeconds": 104,
   "voice": "A",
   "check": {
     "errors": 0,
