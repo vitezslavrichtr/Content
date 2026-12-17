@@ -1,0 +1,73 @@
+{
+  "file": "OT-ot-001-three-sites_voice-A.mp4",
+  "sizeMB": 21.2,
+  "duration": 31.7,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "bitrateMbps": 5.4
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bitrateKbps": 252
+  },
+  "loudness": {
+    "integratedLUFS": -14.1,
+    "truePeakDBTP": -1.5
+  },
+  "instagramReady": true,
+  "fails": [],
+  "renderSeconds": 94,
+  "voice": "A",
+  "check": {
+    "errors": 0,
+    "warnings": [],
+    "accepted": [
+      "layout:outside_safe_zone #captions (Figma caption position y 1564)"
+    ]
+  },
+  "build": {
+    "episode": "ot-001-three-sites",
+    "voice": "A",
+    "total": 31.574,
+    "voiceEnd": 30.904,
+    "wpm": 166,
+    "scenes": [
+      {
+        "id": "hook",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "id": "site1",
+        "start": 2,
+        "end": 12.36
+      },
+      {
+        "id": "site2",
+        "start": 12.36,
+        "end": 17.52
+      },
+      {
+        "id": "site3",
+        "start": 17.52,
+        "end": 28.448
+      },
+      {
+        "id": "finale",
+        "start": 28.448,
+        "end": 31.574
+      }
+    ],
+    "captionGroups": 31,
+    "sfx": 16,
+    "music": false,
+    "warnings": []
+  }
+}
