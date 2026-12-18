@@ -56,3 +56,27 @@ Rychlá kontrola kolizí byla jen přes webové vyhledávání, ne na Instagramu
 
 - **Čísla se mění:** weby přidávají položky průběžně. Před publikací je zkontroluj, případně uprav text (např. „over sixteen hundred“).
 - **Záběry:** vznikly v Chromu (Playwright) 17. 12. 2026, okno 1200 × 1200 a mobil 390 px. Jsou to snímky veřejných stránek pro komentář a doporučení. Loga značek, která se na nich objevují, patří jejich vlastníkům.
+
+## 5. Popisek příspěvku (vzor)
+
+```
+Websites you should know 👀
+
+3 free sites I keep coming back to as a designer:
+
+1. <Název>: <co umí, jedna věta s číslem>
+2. <Název>: …
+3. <Název>: …
+
+Comment “Websites” and I’ll send you all the links 📩
+
+Save this for your next project.
+
+Voiceover: AI
+
+#graphicdesign #designresources #designtools #<téma dílu> #designinspiration
+```
+
+- Bez adres a @označení webů: odkazy jen do DM po komentáři.
+- **Max. 5 hashtagů** (aktuální limit Instagramu). Čtyři stálé, pátý podle tématu dílu (#logodesign, #typography, #colorpalette…).
+- „Voiceover: AI“ v textu + štítek AI info při publikování.
